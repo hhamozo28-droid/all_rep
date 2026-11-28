@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     email,
     passwordHash: hashPassword(password),
     plainPassword: password,
-    downloadLimit: 6,
+    downloadLimit: 10,
   });
   return NextResponse.json({ ok: true }, { headers: adminResponseHeaders });
 }

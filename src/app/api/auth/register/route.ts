@@ -50,7 +50,7 @@ export async function POST(req: Request) {
       plainPassword: password,
       language,
       approved: false,
-      downloadLimit: 6,
+      downloadLimit: 10,
     });
     return NextResponse.json({ ok: true, pending: true });
   } catch {

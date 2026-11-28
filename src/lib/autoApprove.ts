@@ -1,4 +1,4 @@
-import { and, eq, isNull, lte } from "drizzle-orm";
+import { and, eq, isNull, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { meta, profiles } from "@/db/schema";
 
@@ -31,7 +31,10 @@ export async function maybeAutoApprove(): Promise<number> {
   const cutoff = new Date(now - hours * 3_600_000).toISOString();
   const approved = await db
     .update(profiles)
-    .set({ approved: true })
+    .set({
+      approved: true,
+      downloadLimit: sql`CASE WHEN ${profiles.downloadLimit} = 6 THEN 10 ELSE ${profiles.downloadLimit} END`,
+    })
     .where(
       and(
         eq(profiles.approved, false),

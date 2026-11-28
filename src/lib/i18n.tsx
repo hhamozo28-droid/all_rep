@@ -60,7 +60,7 @@ const ar: Record<string, string> = {
   loginBody:
     "سجّل الدخول لعرض التخصصات وروابط التحميل.\n يُسمح بجلسة واحدة لكل حساب. \nإذا لم تجد ملفاتك يمكنك التواصل معنا لتوفيرها على صفحتكم دروسي .",
   registerTitle: "حساب جديد",
-  registerBody: "أنشئ حسابك بالبريد وكلمة المرور — تحصل على 6 تحميلات مجانية بعد موافقة المسؤول.",
+  registerBody: "أنشئ حسابك بالبريد وكلمة المرور — تحصل على 10 تحميلات مجانية بعد موافقة المسؤول.",
   noAccount: "ليس لديك حساب؟",
   registrationClosed: "التسجيل مغلق",
   registrationClosedBody:
@@ -123,10 +123,6 @@ const ar: Record<string, string> = {
   warnCols: "{n} أعمدة بدل 7",
   linkSheets: "مخططات الدروس",
   linkNotes: "مذكرات الدروس",
-  otherLinksTitle: "روابط أخرى",
-  otherLinksHint: "ملفات التخصص المرفوعة على أرشيف الإنترنت — روابط مباشرة للتحميل.",
-  otherLinksEmpty: "لا توجد ملفات مرفوعة على أرشيف الإنترنت لهذا التخصص بعد.",
-  noFilesInFolder: "لا توجد ملفات في هذا المجلد حالياً.",
   footerByline: "حقوق التصميم و النشر والمشاركة للأستاذ حمزة شعيب",
   privacyPolicy: "سياسة الخصوصية",
   androidApp: "تطبيق أندرويد",
@@ -307,7 +303,7 @@ const en: Record<string, string> = {
   loginBody:
     "Sign in to browse specialties and download links. One active session per account. If you can't find your files, contact us so we can provide them.",
   registerTitle: "New account",
-  registerBody: "Create your account with email and password — you get 6 free downloads after admin approval.",
+  registerBody: "Create your account with email and password — you get 10 free downloads after admin approval.",
   noAccount: "No account yet?",
   registrationClosed: "Registration is closed",
   registrationClosedBody:
@@ -371,10 +367,6 @@ const en: Record<string, string> = {
   warnCols: "{n} columns instead of 7",
   linkSheets: "Lesson sheets",
   linkNotes: "Lesson notes",
-  otherLinksTitle: "Other links",
-  otherLinksHint: "Specialty files hosted on Internet Archive — direct download links.",
-  otherLinksEmpty: "No files uploaded to Internet Archive for this specialty yet.",
-  noFilesInFolder: "No files in this folder yet.",
   footerByline: "Design, publication and sharing rights to Br. Hamza Shaïb",
   privacyPolicy: "Privacy policy",
   androidApp: "Android app",
@@ -556,7 +548,7 @@ const fr: Record<string, string> = {
     "Connectez-vous pour parcourir les spécialités et les liens de téléchargement. Une seule session active par compte. Si vous ne trouvez pas vos fichiers, contactez-nous pour nous les fournir.",
   registerTitle: "Nouveau compte",
   registerBody:
-    "Créez votre compte avec e-mail et mot de passe — vous recevez 6 téléchargements gratuits après approbation.",
+    "Créez votre compte avec e-mail et mot de passe — vous recevez 10 téléchargements gratuits après approbation.",
   noAccount: "Pas encore de compte ?",
   registrationClosed: "Inscription fermée",
   registrationClosedBody:
@@ -621,10 +613,6 @@ const fr: Record<string, string> = {
   warnCols: "{n} colonnes au lieu de 7",
   linkSheets: "Fiches de cours",
   linkNotes: "Notes de cours",
-  otherLinksTitle: "Autres liens",
-  otherLinksHint: "Fichiers de la spécialité hébergés sur Internet Archive — liens de téléchargement directs.",
-  otherLinksEmpty: "Aucun fichier d'hébergé sur Internet Archive pour cette spécialité.",
-  noFilesInFolder: "Aucun fichier dans ce dossier pour le moment.",
   footerByline: "Droits de conception, publication et partage à Br. Hamza Shaïb",
   privacyPolicy: "Politique de confidentialité",
   androidApp: "Application Android",
