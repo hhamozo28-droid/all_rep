@@ -42,15 +42,18 @@ export async function blockBouncedAccount(email: string): Promise<boolean> {
 
 /** Extract the failed recipient from a mailer-daemon bounce body. */
 export function parseBouncedEmail(source: string): string | null {
-  const text = source.replace(/=\r?\n/g, "").replace(/=([0-9A-F]{2})/gi, (_, hex: string) =>
+  // Ignore headers: they contain postmaster/Return-Path addresses, not the failed recipient.
+  const split = source.search(/\r?\n\r?\n/);
+  const rawBody = split >= 0 ? source.slice(split) : source;
+  const text = rawBody.replace(/=\r?\n/g, "").replace(/=([0-9A-F]{2})/gi, (_, hex: string) =>
     String.fromCharCode(parseInt(hex, 16)),
   );
   const curated = [
+    /تسليم\s+رسالتك\s+إلى\s*[:>]?\s*([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i,
     /إلى\s*[:>]?\s*([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i,
     /recipient\s*[:>]?\s*([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i,
     /failed\s+recipient[^\n]*?\b([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i,
     /could\s+not\s+be\s+delivered\s+to\s+([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i,
-    /تعذّر\s+تسليم\s+رسالتك\s+إلى\s+([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i,
   ];
   for (const re of curated) {
     const m = text.match(re);
@@ -58,9 +61,14 @@ export function parseBouncedEmail(source: string): string | null {
   }
   const all = text.match(EMAIL_RE) ?? [];
   const sender = (process.env.SMTP_USER ?? "").toLowerCase();
-  const candidate = all.find((e) => {
-    const lower = e.toLowerCase();
-    return lower !== sender && !lower.endsWith("@googlemail.com") && !lower.endsWith("@gmail.com");
+  const candidate = all.find((entry) => {
+    const lower = entry.toLowerCase();
+    return (
+      lower !== sender &&
+      !lower.startsWith("postmaster@") &&
+      !lower.startsWith("mailer-daemon@") &&
+      !lower.endsWith("@googlemail.com")
+    );
   });
   return candidate?.toLowerCase() ?? null;
 }
