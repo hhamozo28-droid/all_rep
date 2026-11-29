@@ -1,0 +1,26 @@
+flowchart TD
+  U["User / Trainee"] --> WEB["Website + Android app<br/>Vercel: UI and API only"]
+  WEB --> CARD["Specialty card"]
+  CARD --> GOFILE["GoFile links<br/>one-time grant"]
+  CARD --> OTHER["Other links tab"]
+  OTHER --> DETAIL["Specialty detail:<br/>Lesson sheets / Notebooks"]
+  DETAIL --> ARCHIVE[("Internet Archive.org<br/>direct PDF URLs")]
+  GOFILE --> ZIP["GoFile ZIP files"]
+  ARCHIVE --> DL["Direct PDF download"]
+  ADMIN["Admin panel"] --> DB[("Neon PostgreSQL<br/>specialties.links + other_links")]
+  PROD["GoFile ZIPs + Arena generator"] --> UP["Upload PDF only"]
+  UP --> ARCHIVE
+  UP --> MF["manifests/all.json"]
+  MF --> SYNC["sync-lessons-db.mjs"]
+  SYNC --> DB
+  DB --> WEB
+  DB --> REP["Word + text reports"]
+
+  classDef web fill:#e8f1ff,stroke:#2b6cb0,color:#1a365d;
+  classDef prod fill:#fff0f6,stroke:#b83280,color:#722f53;
+  classDef store fill:#eafaf1,stroke:#2f855a,color:#22543d;
+  classDef user fill:#fffbea,stroke:#b7791f,color:#744210;
+  class WEB,CARD,GOFILE,OTHER,DETAIL,DL web;
+  class PROD,UP,MF,SYNC prod;
+  class DB,ARCHIVE,REP store;
+  class U,ADMIN,ZIP user;

@@ -1,0 +1,59 @@
+flowchart TD
+  U["User / Trainee"] --> APP["Android app: Dorosi"]
+  U --> WEB["Website: allrep-theta.vercel.app"]
+
+  subgraph VERCEL["Vercel - UI and API only (no lesson files)"]
+    WEB --> AUTH["Login: one active session + download quota"]
+    AUTH --> HOME["Home page"]
+    HOME --> TAB1["Tab: Lessons and notebooks"]
+    HOME --> TAB2["Tab: Pedagogical guide"]
+    TAB1 --> CARD["Specialty card"]
+    CARD --> GLINK["GoFile links: lesson sheets / notebooks"]
+    CARD --> OLINK["Other links (file count)"]
+    OLINK --> DETAIL["Specialty detail page"]
+    DETAIL --> TP["Tab: Lesson sheets (PDF)"]
+    DETAIL --> TN["Tab: Notebooks (PDF)"]
+  end
+
+  GLINK --> GRANT["One-attempt download grant"]
+  GRANT --> GOFILE["GoFile share pages / ZIP files"]
+  TP --> ARC[("Internet Archive.org<br/>direct PDF URLs")]
+  TN --> ARC
+  ARC --> DL["Direct PDF download to device"]
+  APP --> AUTH
+  APP --> OLINK
+
+  subgraph ADMIN["Admin panel"]
+    ADM["Administrator"] --> WORD["Upload Word catalog (7 columns)"]
+    ADM --> GUIDE["Upload pedagogical guides"]
+  end
+
+  WORD --> DB[("Neon PostgreSQL<br/>specialties.links<br/>specialties.other_links")]
+  GUIDE --> DB
+
+  subgraph PROD["Content production pipeline"]
+    SRC["Original GoFile ZIPs"] --> ZIP["Download ZIP"]
+    ZIP --> UNZIP["Unzip with Arabic names"]
+    UNZIP --> UP["Upload PDF only to Archive"]
+    ARENA["Arena: regenerate when GoFile missing"] --> GEN["auto_specialty.generate / auto_memos"]
+    GEN --> PDF["Full lesson plans + notebooks (Arabic RTL fixed)"]
+    PDF --> UP
+    UP --> MAN["manifests/all.json"]
+    MAN --> SYNC["sync-lessons-db.mjs"]
+    SYNC --> DB
+  end
+
+  DB --> API["/api/specialties"]
+  API --> WEB
+  API --> APP
+  API --> GRANT
+  DB --> REP["Word + text reports"]
+
+  classDef web fill:#e8f1ff,stroke:#2b6cb0,color:#1a365d;
+  classDef prod fill:#fff0f6,stroke:#b83280,color:#722f53;
+  classDef store fill:#eafaf1,stroke:#2f855a,color:#22543d;
+  classDef user fill:#fffbea,stroke:#b7791f,color:#744210;
+  class AUTH,HOME,TAB1,TAB2,CARD,GLINK,OLINK,DETAIL,TP,TN web;
+  class SRC,ZIP,UNZIP,UP,ARENA,GEN,PDF,MAN,SYNC prod;
+  class DB,ARC,API,REP store;
+  class U,APP,ADM,WORD,GUIDE,DL,GRANT,GOFILE user;
