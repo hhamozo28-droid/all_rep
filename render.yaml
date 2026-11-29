@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: dordoc
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: GITHUB_REPO
+        value: hhamozo28-droid/all_rep
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GUIDES_DIR
+        value: guides
+      - key: LESSONS_DIR
+        value: lessons
+      # تُضاف قيمها يدوياً في لوحة Render (لا تُخزَّن في المستودع):
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # تُولَّد تلقائياً بواسطة Render:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET
+        generateValue: true
+      # اختيارية حسب الاستخدام:
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: LESSONS_PUBLIC_BASE
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
