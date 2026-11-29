@@ -7,6 +7,7 @@ import { ApiError, api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { CHUNK_SIZE, MAX_DIRECT_UPLOAD, MAX_GUIDE_FILE_BYTES, MAX_LESSON_FILE_BYTES } from "@/lib/uploadLimits";
 import type { CatalogInfo } from "@/lib/seed";
+import { COMPETENCIES_ARCHIVE_ITEM } from "@/lib/archiveCompetencies";
 
 interface Props {
   authorized: boolean;
@@ -782,6 +783,14 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
               </button>
 
             </div>
+          </section>
+
+          <section className="rounded-lg border border-primary bg-primary-soft p-4">
+            <h2 className="font-semibold text-primary-deep">{t("competenciesArchiveTitle")}</h2>
+            <p className="mt-1 text-sm text-ink">{t("competenciesArchiveHint")}</p>
+            <p className="mt-2 rounded-md bg-white px-3 py-2 font-mono text-xs text-soft" dir="ltr">
+              {COMPETENCIES_ARCHIVE_ITEM}
+            </p>
           </section>
 
           {uploadKind === "links" && (

@@ -28,8 +28,10 @@ const deleteAccountConfirm =
 const cancel = 'إلغاء';
 const confirm = 'تأكيد';
 
-const specialtiesTab = 'التخصصات';
-const guidesTab = 'الدليل البيداغوجي للمتربص';
+const competenciesTab = 'كفاءات وبرامج';
+const competenciesEmpty = 'ستتوفر ملفات كفاءات وبرامج التكوين المهني قريباً.\nمكان الرفع المحجوز: archive.org / dordoc-competencies';
+const specialtiesTab = 'دروس ومذكرات';
+const guidesTab = 'دليل المتربص';
 const loading = 'جارٍ التحميل…';
 const error = 'حدث خطأ غير متوقع';
 const retry = 'إعادة المحاولة';

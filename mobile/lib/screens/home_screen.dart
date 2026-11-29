@@ -22,7 +22,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final TabController _tabs = TabController(length: 3, vsync: this);
 
   DownloadStatus? _status;
   bool _statusError = false;
@@ -417,6 +417,7 @@ class _HomeScreenState extends State<HomeScreen>
               unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
               indicatorColor: theme.colorScheme.primary,
               tabs: const [
+                Tab(icon: Icon(Icons.school_outlined), text: competenciesTab),
                 Tab(icon: Icon(Icons.grid_view_rounded), text: specialtiesTab),
                 Tab(icon: Icon(Icons.menu_book_rounded), text: guidesTab),
               ],
@@ -426,6 +427,7 @@ class _HomeScreenState extends State<HomeScreen>
             child: TabBarView(
               controller: _tabs,
               children: [
+                const _CompetenciesTab(),
                 _SpecialtiesTab(
                   onConsumed: _refreshStatus,
                   onLimit: _showLimit,
@@ -552,6 +554,46 @@ class _HomeScreenState extends State<HomeScreen>
           ),
         ],
       ),
+    );
+  }
+}
+
+class _CompetenciesTab extends StatelessWidget {
+  const _CompetenciesTab();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(12),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primarySoft,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.school_outlined, size: 34, color: AppTheme.primary),
+                ),
+                const SizedBox(height: 14),
+                Text(competenciesTab, style: theme.textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Text(
+                  competenciesEmpty,
+                  style: theme.textTheme.bodySmall,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
