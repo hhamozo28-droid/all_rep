@@ -42,7 +42,7 @@ export default function RegisterPage() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
         const code = String(body?.error ?? "error");
-        setError(code === "email-exists" ? t("emailExists") : code === "invalid-email" ? t("invalidEmail") : code === "password-min" ? t("passwordMin") : t("error"));
+        setError(code === "email-exists" || code === "email-not-found" ? t("emailNotReal") : code === "invalid-email" ? t("invalidEmail") : code === "password-min" ? t("passwordMin") : t("error"));
         return;
       }
       setSent(true);

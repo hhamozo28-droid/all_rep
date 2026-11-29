@@ -53,3 +53,27 @@ export async function sendUserEmail(email: string, subject: string, text: string
     text,
   });
 }
+
+const WELCOME_MESSAGES = {
+  ar: {
+    subject: "مرحبًا بك في منصة دروسي",
+    text: (email: string) =>
+      `مرحبًا بك في منصة دروسي\n\nتم استلام طلب تسجيل حسابك: ${email}\nحسابك قيد المراجعة من طرف المسؤول، وستتمكن من تسجيل الدخول بعد الموافقة عليه.\n\nرصيد التحميل الأولي: 10 تحميلات.\n\nإذا لم تكن أنت من طلب هذا التسجيل، تجاهل هذه الرسالة.`,
+  },
+  fr: {
+    subject: "Bienvenue sur la plateforme Dorosi",
+    text: (email: string) =>
+      `Bienvenue sur Dorosi\n\nVotre demande d'inscription a été reçue : ${email}\nVotre compte est en attente d'approbation par l'administrateur. Vous pourrez vous connecter après validation.\n\nCrédit initial : 10 téléchargements.\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`,
+  },
+  en: {
+    subject: "Welcome to Dorosi",
+    text: (email: string) =>
+      `Welcome to Dorosi\n\nWe received your registration request: ${email}\nYour account is pending administrator approval. You can sign in once it is approved.\n\nInitial download credit: 10 downloads.\n\nIf you did not request this account, please ignore this message.`,
+  },
+} as const;
+
+/** Welcome email sent immediately after a successful registration. */
+export async function sendWelcomeEmail(email: string, language: string): Promise<void> {
+  const msg = WELCOME_MESSAGES[language as keyof typeof WELCOME_MESSAGES] ?? WELCOME_MESSAGES.ar;
+  await sendUserEmail(email, msg.subject, msg.text(email));
+}

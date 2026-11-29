@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { deletedAccounts, profiles } from "@/db/schema";
+import { deletedAccounts, meta, profiles } from "@/db/schema";
 import { hashPassword } from "@/lib/auth";
 import { ensureWelcomeColumn } from "@/lib/ensureWelcomeColumn";
 import { ensureDeletedAccountsTable } from "@/lib/accountDeletion";
 import { isLocale } from "@/lib/locales";
+import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,17 @@ export async function POST(req: Request) {
     if (existing.length > 0) {
       return NextResponse.json({ error: "email-exists" }, { status: 409 });
     }
+    const [bounceRow] = await db.select().from(meta).where(eq(meta.key, "bouncedEmails")).limit(1);
+    if (bounceRow?.value) {
+      try {
+        const bounced = JSON.parse(bounceRow.value) as string[];
+        if (bounced.some((item) => String(item).toLowerCase() === email)) {
+          return NextResponse.json({ error: "email-not-found" }, { status: 400 });
+        }
+      } catch {
+        /* ignore malformed meta */
+      }
+    }
     await ensureDeletedAccountsTable();
     const tombstone = await db.select({ email: deletedAccounts.email }).from(deletedAccounts).where(eq(deletedAccounts.email, email)).limit(1);
     if (tombstone.length > 0) {
@@ -52,6 +64,14 @@ export async function POST(req: Request) {
       approved: false,
       downloadLimit: 10,
     });
+    // Welcome email is best-effort: SMTP issues must never fail registration.
+    if (isEmailConfigured()) {
+      try {
+        await sendWelcomeEmail(email, language);
+      } catch {
+        /* logged by the mail provider; registration still succeeds */
+      }
+    }
     return NextResponse.json({ ok: true, pending: true });
   } catch {
     return NextResponse.json({ error: "internal" }, { status: 500 });

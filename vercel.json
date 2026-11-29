@@ -1,3 +1,6 @@
 {
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ':!guides/'"
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ':!guides/'",
+  "crons": [
+    { "path": "/api/cron/bounces", "schedule": "*/5 * * * *" }
+  ]
 }
