@@ -28,6 +28,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon.png
+    - assets/icons/competencies.png
+    - assets/icons/specialties.png
+    - assets/icons/guides.png
 
 flutter_launcher_icons:
   android: true
