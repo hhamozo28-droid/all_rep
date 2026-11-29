@@ -97,9 +97,10 @@ export async function scanBounces(): Promise<{ scanned: number; blocked: string[
         if (uid <= lastUid) continue;
         scanned++;
         if (uid > maxUid) maxUid = uid;
-        const fetched = await client.fetchOne(String(uid), { source: true, uid: true }, { uid: true });
+        const fetched = await client.fetchOne(String(uid), { source: true, uid: true, envelope: true }, { uid: true });
         const source = fetched && "source" in fetched ? fetched.source?.toString("utf8") ?? "" : "";
         const email = parseBouncedEmail(source);
+        console.log(`[bounce] uid=${uid} from=${JSON.stringify(fetched && "envelope" in fetched ? fetched.envelope?.from : "")} parsed=${JSON.stringify(email)} snippet=${JSON.stringify(source.slice(0, 300))}`);
         if (email && (await blockBouncedAccount(email))) blocked.push(email);
       }
     } finally {
