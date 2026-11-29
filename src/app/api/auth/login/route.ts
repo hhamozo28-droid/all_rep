@@ -11,6 +11,7 @@ import {
 import { isLocale } from "@/lib/locales";
 import { ensureWelcomeColumn } from "@/lib/ensureWelcomeColumn";
 import { maybeAutoApprove } from "@/lib/autoApprove";
+import { maybeScanBounces } from "@/lib/emailBounces";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export async function POST(req: Request) {
     }
 
     await maybeAutoApprove();
+    await maybeScanBounces();
 
     const profs = await db
       .select()

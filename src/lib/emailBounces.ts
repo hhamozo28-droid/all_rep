@@ -5,6 +5,7 @@ import { meta, profiles } from "@/db/schema";
 
 const KEY_LAST_UID = "bounceLastUid";
 const KEY_LIST = "bouncedEmails";
+const KEY_LAST_SCAN = "lastBounceScanAt";
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 
 async function metaSet(key: string, value: string): Promise<void> {
@@ -109,5 +110,17 @@ export async function scanBounces(): Promise<{ scanned: number; blocked: string[
   }
 
   if (maxUid > lastUid) await metaSet(KEY_LAST_UID, String(maxUid));
+  await metaSet(KEY_LAST_SCAN, new Date().toISOString());
   return { scanned, blocked, lastUid: maxUid };
+}
+
+/** Throttled scan used from auth flows when no cron job is available. */
+export async function maybeScanBounces(intervalMs = 5 * 60_000): Promise<void> {
+  const last = await metaGet(KEY_LAST_SCAN);
+  if (last && Date.now() - Date.parse(last) < intervalMs) return;
+  try {
+    await scanBounces();
+  } catch {
+    /* IMAP failures must never break login/registration */
+  }
 }
