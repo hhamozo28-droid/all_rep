@@ -168,7 +168,7 @@ export function serializeSpecialty(row: {
   track?: string | null;
   version: number;
   publishedAt: Date;
-}) {
+}, _opts?: { includeOtherLinks?: boolean }) {
   return {
     id: row.id,
     idx: row.idx,
