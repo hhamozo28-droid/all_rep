@@ -1,0 +1,53 @@
+{
+  "id": "lesson_behavior",
+  "title_ar": "مخطط الدرس (سلوك)",
+  "plan_type": "lesson",
+  "html": "template.html",
+  "output": { "format": "pdf", "page": "A4", "orientation": "landscape", "rtl": true },
+  "fonts": { "body": "Amiri", "bold": "Amiri-Bold", "dir": "../fonts/" },
+  "signature": ["منصة دروسي", "الأستاذ حمزة شعيب"],
+  "stages": ["السياق", "البناء", "الزعزعة", "البناء", "الإدماج", "النقل"],
+  "fields": [
+    { "key": "DOC_TITLE", "label_ar": "العنوان", "default": "مخطط الدرس (سلوك)" },
+    { "key": "MODULE_CODE_TITLE", "label_ar": "رقم وعنوان المقياس", "required": true },
+    { "key": "MODULE_HOURS", "label_ar": "مدة الكاملة للمقياس", "unit": "ساعة" },
+    { "key": "TARGET_COMPETENCE", "label_ar": "الكفاءة المستهدفة", "required": true },
+    { "key": "CHK_PRO", "label_ar": "المهنية", "type": "checkbox" },
+    { "key": "CHK_COMP", "label_ar": "المكملة", "type": "checkbox" },
+    { "key": "NEXT_COMPETENCIES", "label_ar": "ضرورية للكفاءات التالية" },
+    { "key": "PREVIOUS_COMPETENCIES", "label_ar": "مرتبطة بالكفاءات السابقة" },
+    { "key": "DATE", "label_ar": "التاريخ" },
+    { "key": "START_TIME", "label_ar": "بداية" },
+    { "key": "END_TIME", "label_ar": "النهاية" },
+    { "key": "ASSESSMENT_TYPE", "label_ar": "التقييم" },
+    { "key": "INTERMEDIATE_OBJECTIVE", "label_ar": "الغرض الوسيط" },
+    { "key": "MODULE_STAGE", "label_ar": "مرحلة المقياس" },
+    { "key": "LESSON_NUMBER", "label_ar": "رقم الدرس" },
+    { "key": "LESSON_TITLE", "label_ar": "عنوان الدرس", "required": true },
+    { "key": "LESSON_AUDIENCE", "label_ar": "الفئة / النمط" },
+    { "key": "LESSON_HOURS", "label_ar": "مدة الدرس", "unit": "ساعة" }
+  ],
+  "row_fields": [
+    { "key": "stage", "label_ar": "مرحلة", "type": "enum_stage", "merge": "vertical" },
+    { "key": "links", "label_ar": "الروابط", "hint": "اكتساب سابق / الوحدة / مصفوفة / وثيقة" },
+    { "key": "topic", "label_ar": "مواضيع التكوين", "required": true },
+    { "key": "content", "label_ar": "عناصر المحتوى", "type": "string[]" },
+    { "key": "duration_min", "label_ar": "المدة", "unit": "دقيقة" },
+    { "key": "teacher_activity", "label_ar": "ما أفعله" },
+    { "key": "trainee_activity", "label_ar": "ما يفعله المتربص" },
+    { "key": "assessment", "label_ar": "التقييم التكويني" }
+  ],
+  "footer_fields": [
+    "الإنهاء", "وظائف خارج القسم", "مواد المستعملة", "ملاحظات عن الدرس",
+    "المواد والأجهزة", "كمية المواد التعليمية", "فضاء التدريس", "الإجراء"
+  ],
+  "validation": {
+    "declared_lesson_minutes": "LESSON_HOURS * 60",
+    "rows_sum_minutes": "sum(rows.duration_min)",
+    "mismatch": "warn_only",
+    "no_empty_topic": true,
+    "assessment_vocabulary": "controlled_but_extendable",
+    "measurements_require_source_and_clarity": true,
+    "links_must_cite_program_code": true
+  }
+}

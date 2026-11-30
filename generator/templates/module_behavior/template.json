@@ -1,0 +1,39 @@
+{
+  "id": "module_behavior",
+  "title_ar": "مخطط المقياس (سلوك)",
+  "plan_type": "module",
+  "html": "template.html",
+  "output": { "format": "pdf", "page": "A4", "orientation": "landscape", "rtl": true },
+  "fonts": { "body": "Amiri", "bold": "Amiri-Bold", "dir": "../fonts/" },
+  "signature": ["منصة دروسي", "الأستاذ حمزة شعيب"],
+  "fields": [
+    { "key": "DOC_TITLE", "label_ar": "العنوان", "default": "مخطط المقياس (سلوك)" },
+    { "key": "MODULE_CODE_TITLE", "label_ar": "رقم وعنوان المقياس", "required": true },
+    { "key": "MODULE_HOURS", "label_ar": "مدة الكاملة للمقياس", "unit": "ساعة" },
+    { "key": "TARGET_COMPETENCE", "label_ar": "الكفاءة المستهدفة", "required": true },
+    { "key": "CHK_PRO", "label_ar": "المهنية", "type": "checkbox" },
+    { "key": "CHK_COMP", "label_ar": "المكملة", "type": "checkbox" },
+    { "key": "NEXT_COMPETENCIES", "label_ar": "الكفاءات التالية" },
+    { "key": "PREVIOUS_COMPETENCIES", "label_ar": "الكفاءات السابقة" },
+    { "key": "START_DATE", "label_ar": "بداية" },
+    { "key": "END_DATE", "label_ar": "النهاية" },
+    { "key": "ASSESSMENT_TYPE", "label_ar": "التقييم" }
+  ],
+  "row_fields": [
+    { "key": "objective", "label_ar": "الأغراض الوسيطة (الموضحات عن السلوك المرتقب)", "required": true },
+    { "key": "duration_h", "label_ar": "المدة", "unit": "ساعة" },
+    { "key": "content", "label_ar": "العناصر الأساسية", "type": "string[]" },
+    { "key": "activity", "label_ar": "الأنشطة البيداغوجية" },
+    { "key": "assessment", "label_ar": "التقييم التكويني" },
+    { "key": "bold", "label_ar": "إبراز الصف", "type": "boolean" }
+  ],
+  "validation": {
+    "declared_module_hours": "MODULE_HOURS",
+    "rows_sum_hours": "sum(rows.duration_h)",
+    "exam_hours": 3,
+    "rule": "rows_sum_hours - exam_hours == declared_module_hours",
+    "mismatch": "warn_only",
+    "no_empty_objective": true,
+    "measurements_require_source_and_clarity": true
+  }
+}
