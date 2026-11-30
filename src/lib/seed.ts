@@ -2,6 +2,8 @@ import { desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { meta, specialties, specialtyTrackOverrides } from "@/db/schema";
 import type { ParsedRow } from "./parseDocx";
+import type { SpecialtyOtherLink } from "@/types/specialty";
+import { trainingTypeForCode } from "@/lib/specialtyMeta";
 import { ensureSpecialtyTrack } from "./ensureSpecialtyTrack";
 import { resolveTrack } from "./specialtyTrack";
 
@@ -165,10 +167,14 @@ export function serializeSpecialty(row: {
   filesCount: number;
   sizeMb: string | number;
   links: string[];
+  otherLinks?: SpecialtyOtherLink[] | null;
   track?: string | null;
   version: number;
   publishedAt: Date;
-}, _opts?: { includeOtherLinks?: boolean }) {
+}, options?: { includeOtherLinks?: boolean }) {
+  const otherLinks = Array.isArray(row.otherLinks)
+    ? row.otherLinks.filter(isArchiveLink)
+    : [];
   return {
     id: row.id,
     idx: row.idx,
@@ -181,9 +187,33 @@ export function serializeSpecialty(row: {
     sizeMb: Number(row.sizeMb) || 0,
     // Raw external URLs never leave the server. Clients receive opaque
     // indexes and must request a one-attempt grant before downloading.
-    links: Array.isArray(row.links) ? row.links.map((_, index) => ({ index })) : [],
+    links: Array.isArray(row.links)
+      ? row.links.map((url, index) => ({ index, name: visibleLinkName(url) }))
+      : [],
+    otherLinksCount: otherLinks.length,
+    trainingType: trainingTypeForCode(row.code),
+    ...(options?.includeOtherLinks ? { otherLinks } : {}),
     track: row.track ?? null,
     version: row.version,
     publishedAt: row.publishedAt.toISOString(),
   };
+}
+
+function visibleLinkName(url: string): string | undefined {
+  try {
+    const last = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).pop() ?? "");
+    return /\.(pdf|docx?|pptx?|xlsx?|zip|rar|7z)$/i.test(last) ? last : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function isArchiveLink(link: unknown): link is SpecialtyOtherLink {
+  if (!link || typeof link !== "object") return false;
+  const value = link as { url?: unknown; name?: unknown; folder?: unknown };
+  return (
+    typeof value.url === "string" &&
+    value.url.startsWith("https://archive.org/download/") &&
+    typeof value.name === "string"
+  );
 }

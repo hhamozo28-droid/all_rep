@@ -9,11 +9,13 @@ import { formatMb } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { badgeStyle, cardStyle, iconLetter } from "@/lib/tint";
 import { specialtyName } from "@/lib/specialtyNames";
+import { otherLinksText } from "@/lib/otherLinksText";
 import { TRACK_META, normalizeTrack, trackFromCode } from "@/lib/specialtyTrack";
 
 export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const router = useRouter();
   const { t, locale } = useI18n();
+  const ot = otherLinksText(locale);
   const { canDownload, remaining } = useDownloadStatus();
   const sheetsLink = item.links.find((link) => link.index === 0);
   const notesLink = item.links.find((link) => link.index === 1);
@@ -88,6 +90,14 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
               label={t("linkNotes")}
             />
           )}
+          <button
+            type="button"
+            onClick={() => router.push(`/specialty/${item.id}#other-links`)}
+            title={ot.otherLinksHint}
+            className="whitespace-nowrap font-semibold text-primary hover:underline"
+          >
+            {ot.otherLinksTitle} ({number.format(item.otherLinksCount ?? 0)})
+          </button>
         </div>
         {!canDownload ? (
           <p className="mt-2 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>
