@@ -1,0 +1,5 @@
+{
+  "name": "dorossi",
+  "forwardPorts": [3000, 4096],
+  "postAttachCommand": "bash /workspaces/.opencode/start.sh"
+}
