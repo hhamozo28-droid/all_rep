@@ -20,6 +20,7 @@ export interface SpecialtyItem {
   /** Sent only on the detail endpoint to keep the catalog payload small. */
   otherLinks?: SpecialtyOtherLink[];
   otherLinksCount?: number;
+  trainingType?: string | null;
   version: number;
   publishedAt: string;
 }

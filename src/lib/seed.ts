@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { meta, specialties } from "@/db/schema";
 import type { ParsedRow } from "./parseDocx";
 import type { SpecialtyOtherLink } from "@/types/specialty";
+import { trainingTypeForCode } from "@/lib/specialtyMeta";
 
 type Db = Pick<typeof db, "select" | "insert" | "delete">;
 
@@ -182,6 +183,7 @@ export function serializeSpecialty(row: {
       ? row.links.map((url, index) => ({ index, name: visibleLinkName(url) }))
       : [],
     otherLinksCount: otherLinks.length,
+    trainingType: trainingTypeForCode(row.code),
     ...(options?.includeOtherLinks ? { otherLinks } : {}),
     version: row.version,
     publishedAt: row.publishedAt.toISOString(),

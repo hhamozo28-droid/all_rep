@@ -41,6 +41,11 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           <span dir="ltr" className="block truncate text-[10px] font-mono font-semibold text-primary-deep">
             {code}
           </span>
+          {item.trainingType && (
+            <span className="mt-1 inline-block rounded-full bg-primary-soft px-2 py-0.5 text-[9px] font-semibold text-primary-deep">
+              {item.trainingType}
+            </span>
+          )}
           <div className="mt-2 flex items-center gap-1.5">
             <span
               aria-hidden="true"
