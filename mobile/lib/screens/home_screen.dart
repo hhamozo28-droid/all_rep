@@ -417,9 +417,39 @@ class _HomeScreenState extends State<HomeScreen>
               unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
               indicatorColor: theme.colorScheme.primary,
               tabs: const [
-                Tab(icon: Icon(Icons.grid_view_rounded), text: specialtiesTab),
-                Tab(icon: Icon(Icons.menu_book_rounded), text: guidesTab),
-                Tab(icon: Icon(Icons.school_outlined), text: competenciesTab),
+                Tab(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.grid_view_rounded, size: 20, color: Color(0xFF0E6F5C)),
+                      SizedBox(height: 3),
+                      Text(specialtiesTab,
+                          style: TextStyle(color: Color(0xFF0E6F5C), fontSize: 12, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+                Tab(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.menu_book_rounded, size: 20, color: Color(0xFFB45309)),
+                      SizedBox(height: 3),
+                      Text(guidesTab,
+                          style: TextStyle(color: Color(0xFFB45309), fontSize: 12, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+                Tab(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.school_outlined, size: 20, color: Color(0xFF6D28D9)),
+                      SizedBox(height: 3),
+                      Text(competenciesTab,
+                          style: TextStyle(color: Color(0xFF6D28D9), fontSize: 12, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

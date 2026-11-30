@@ -173,15 +173,17 @@ export default function Home({ published = false, welcome = false }: { published
         )}
       </div>
 
-      <div className="mb-3 flex flex-wrap gap-1.5 border-b border-line" role="tablist">
+      <div className="mb-3 flex flex-wrap items-end gap-1 border-b border-line" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "specialties"}
-          className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${tab === "specialties" ? "border-primary text-ink" : "border-transparent text-soft hover:text-ink"}`}
+          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "specialties" ? "border-emerald-600 bg-emerald-50 text-emerald-700" : "border-transparent text-emerald-700/70 hover:border-emerald-200 hover:bg-emerald-50/60 hover:text-emerald-700"}`}
           onClick={() => setTab("specialties")}>{t("lessonsTab")}</button>
+        <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
         <button type="button" role="tab" aria-selected={tab === "guides"}
-          className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${tab === "guides" ? "border-primary text-ink" : "border-transparent text-soft hover:text-ink"}`}
+          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "guides" ? "border-amber-600 bg-amber-50 text-amber-700" : "border-transparent text-amber-700/70 hover:border-amber-200 hover:bg-amber-50/60 hover:text-amber-700"}`}
           onClick={() => { setTab("guides"); location.hash = "#guides"; }}>{t("guidesTab")}</button>
+        <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
         <button type="button" role="tab" aria-selected={tab === "competencies"}
-          className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${tab === "competencies" ? "border-primary text-ink" : "border-transparent text-soft hover:text-ink"}`}
+          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "competencies" ? "border-violet-600 bg-violet-50 text-violet-700" : "border-transparent text-violet-700/70 hover:border-violet-200 hover:bg-violet-50/60 hover:text-violet-700"}`}
           onClick={() => setTab("competencies")}>{t("competenciesTab")}</button>
       </div>
 
