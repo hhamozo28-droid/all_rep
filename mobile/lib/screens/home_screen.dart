@@ -417,18 +417,9 @@ class _HomeScreenState extends State<HomeScreen>
               unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
               indicatorColor: theme.colorScheme.primary,
               tabs: const [
-                Tab(
-                  icon: Image.asset('assets/icons/competencies.png', width: 26, height: 26, fit: BoxFit.contain),
-                  text: competenciesTab,
-                ),
-                Tab(
-                  icon: Image.asset('assets/icons/specialties.png', width: 26, height: 26, fit: BoxFit.contain),
-                  text: specialtiesTab,
-                ),
-                Tab(
-                  icon: Image.asset('assets/icons/guides.png', width: 26, height: 26, fit: BoxFit.contain),
-                  text: guidesTab,
-                ),
+                Tab(icon: Icon(Icons.grid_view_rounded), text: specialtiesTab),
+                Tab(icon: Icon(Icons.menu_book_rounded), text: guidesTab),
+                Tab(icon: Icon(Icons.school_outlined), text: competenciesTab),
               ],
             ),
           ),
@@ -436,7 +427,6 @@ class _HomeScreenState extends State<HomeScreen>
             child: TabBarView(
               controller: _tabs,
               children: [
-                const _CompetenciesTab(),
                 _SpecialtiesTab(
                   onConsumed: _refreshStatus,
                   onLimit: _showLimit,
@@ -447,6 +437,7 @@ class _HomeScreenState extends State<HomeScreen>
                   onLimit: _showLimit,
                   exhausted: _status?.exhausted ?? false,
                 ),
+                const _CompetenciesTab(),
               ],
             ),
           ),
