@@ -1,9 +1,9 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { meta, specialties } from "@/db/schema";
+import { meta, specialties, specialtyTrackOverrides } from "@/db/schema";
 import type { ParsedRow } from "./parseDocx";
-import type { SpecialtyOtherLink } from "@/types/specialty";
-import { trainingTypeForCode } from "@/lib/specialtyMeta";
+import { ensureSpecialtyTrack } from "./ensureSpecialtyTrack";
+import { resolveTrack } from "./specialtyTrack";
 
 type Db = Pick<typeof db, "select" | "insert" | "delete">;
 
@@ -113,10 +113,14 @@ export async function getCatalogInfo(): Promise<CatalogInfo> {
 export async function replaceCatalog(
   rows: ParsedRow[],
   source: string,
+  uploadDefault?: unknown,
 ): Promise<number> {
   const now = new Date();
+  await ensureSpecialtyTrack();
   return db.transaction(async (tx) => {
     const version = (Number(await metaValue(tx, "catalog_version") ?? "0") || 0) + 1;
+    const overrideRows = await tx.select().from(specialtyTrackOverrides);
+    const overrides = new Map(overrideRows.map((o) => [o.code, o.track]));
     await tx.delete(specialties);
     await tx.insert(specialties).values(
       rows.map((r) => ({
@@ -129,6 +133,7 @@ export async function replaceCatalog(
         filesCount: r.filesCount,
         sizeMb: String(r.sizeMb),
         links: r.links,
+        track: resolveTrack(r.code, r.track, uploadDefault, overrides.get(r.code)),
         version,
         publishedAt: now,
       })),
@@ -141,6 +146,7 @@ export async function replaceCatalog(
 
 /** First-run convenience: seed demo rows so the catalog is never empty. */
 export async function ensureSeeded(): Promise<void> {
+  await ensureSpecialtyTrack();
   const [countRow] = await db
     .select({ c: sql<number>`count(*)::int` })
     .from(specialties);
@@ -159,13 +165,10 @@ export function serializeSpecialty(row: {
   filesCount: number;
   sizeMb: string | number;
   links: string[];
-  otherLinks?: SpecialtyOtherLink[] | null;
+  track?: string | null;
   version: number;
   publishedAt: Date;
-}, options?: { includeOtherLinks?: boolean }) {
-  const otherLinks = Array.isArray(row.otherLinks)
-    ? row.otherLinks.filter(isArchiveLink)
-    : [];
+}) {
   return {
     id: row.id,
     idx: row.idx,
@@ -178,33 +181,9 @@ export function serializeSpecialty(row: {
     sizeMb: Number(row.sizeMb) || 0,
     // Raw external URLs never leave the server. Clients receive opaque
     // indexes and must request a one-attempt grant before downloading.
-    // The base name is safe to expose and makes long file lists readable.
-    links: Array.isArray(row.links)
-      ? row.links.map((url, index) => ({ index, name: visibleLinkName(url) }))
-      : [],
-    otherLinksCount: otherLinks.length,
-    trainingType: trainingTypeForCode(row.code),
-    ...(options?.includeOtherLinks ? { otherLinks } : {}),
+    links: Array.isArray(row.links) ? row.links.map((_, index) => ({ index })) : [],
+    track: row.track ?? null,
     version: row.version,
     publishedAt: row.publishedAt.toISOString(),
   };
-}
-
-function isArchiveLink(link: unknown): link is SpecialtyOtherLink {
-  if (!link || typeof link !== "object") return false;
-  const value = link as { url?: unknown; name?: unknown; folder?: unknown };
-  return (
-    typeof value.url === "string" &&
-    value.url.startsWith("https://archive.org/download/") &&
-    typeof value.name === "string"
-  );
-}
-
-function visibleLinkName(url: string): string | undefined {
-  try {
-    const last = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).pop() ?? "");
-    return /\.(pdf|docx?|pptx?|xlsx?|zip|rar|7z)$/i.test(last) ? last : undefined;
-  } catch {
-    return undefined;
-  }
 }

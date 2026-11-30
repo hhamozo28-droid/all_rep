@@ -8,6 +8,7 @@ import CompetenciesTab from "./CompetenciesTab";
 import { IconSearch } from "./icons";
 import { ApiError, apiWithOffline, formatDate } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
+import { TRACK_KEYS, TRACK_META, normalizeTrack, trackFromCode, type TrackKey } from "@/lib/specialtyTrack";
 import type { CatalogResponse } from "@/types/specialty";
 
 type State =
@@ -20,12 +21,16 @@ const normalize = (value: string) => value.toLowerCase().replace(/[\s\-_]/g, "")
 
 const sectorOf = (code: string) => (code.match(/^[A-Za-z]+/) || [])[0] || "";
 
+const trackOf = (item: { code: string; track?: string | null }): TrackKey =>
+  normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "default";
+
 export default function Home({ published = false, welcome = false }: { published?: boolean; welcome?: boolean }) {
   const router = useRouter();
   const { t, locale } = useI18n();
   const [state, setState] = useState<State>({ status: "loading" });
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState<string | null>(null);
+  const [trackFilter, setTrackFilter] = useState<TrackKey | "all">("all");
   const [tab, setTab] = useState<"competencies" | "specialties" | "guides">("specialties");
 
   useEffect(() => {
@@ -69,11 +74,17 @@ export default function Home({ published = false, welcome = false }: { published
       ? state.data.items.filter((item) => sectorOf(item.code) === sector)
       : state.data.items;
     const search = normalize(query.trim());
-    if (!search) return base;
-    return base.filter(
-      (item) => normalize(item.code).includes(search) || normalize(item.name).includes(search),
-    );
-  }, [query, sector, state]);
+    let result = base;
+    if (search) {
+      result = result.filter(
+        (item) => normalize(item.code).includes(search) || normalize(item.name).includes(search),
+      );
+    }
+    if (trackFilter !== "all") {
+      result = result.filter((item) => trackOf(item) === trackFilter);
+    }
+    return result;
+  }, [query, sector, state, trackFilter]);
 
   if (state.status === "loading") {
     return <p className="py-10 text-center text-sm text-soft">{t("loading")}</p>;
@@ -172,6 +183,37 @@ export default function Home({ published = false, welcome = false }: { published
           </select>
         )}
       </div>
+
+      {tab === "specialties" && (
+        <div className="mb-3 flex flex-wrap items-center gap-1.5" aria-label={t("trackFilter")}>
+          <button
+            type="button"
+            aria-pressed={trackFilter === "all"}
+            onClick={() => setTrackFilter("all")}
+            className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${trackFilter === "all" ? "border-primary bg-primary text-white" : "border-line bg-white text-soft hover:text-ink"}`}
+          >
+            {t("trackAll")}
+          </button>
+          {TRACK_KEYS.map((key) => {
+            const meta = TRACK_META[key];
+            const active = trackFilter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setTrackFilter(key)}
+                className="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors"
+                style={active
+                  ? { backgroundColor: meta.hex, borderColor: meta.hex, color: "#fff" }
+                  : { borderColor: meta.hex, color: meta.hex }}
+              >
+                {t(meta.labelKey)}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="mb-3 flex flex-wrap items-end gap-1 border-b border-line" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "specialties"}

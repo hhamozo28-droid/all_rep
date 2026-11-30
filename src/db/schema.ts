@@ -11,7 +11,6 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import type { SpecialtyOtherLink } from "@/types/specialty";
 
 export const specialties = pgTable(
   "specialties",
@@ -28,8 +27,8 @@ export const specialties = pgTable(
       .notNull()
       .default("0"),
     links: jsonb("links").$type<string[]>().notNull().default([]),
-    /** Public Archive.org mirrors, shown under the "other links" tab. */
-    otherLinks: jsonb("other_links").$type<SpecialtyOtherLink[]>().notNull().default([]),
+    /** Program category: app | pe | p | q | default. */
+    track: text("track"),
     version: integer("version").notNull().default(1),
     publishedAt: timestamp("published_at", { withTimezone: true })
       .notNull()
@@ -37,6 +36,13 @@ export const specialties = pgTable(
   },
   (t) => [index("specialties_code_idx").on(t.code)],
 );
+
+/** Admin edits to a specialty's category, keyed by code so catalog regeneration keeps them. */
+export const specialtyTrackOverrides = pgTable("specialty_track_overrides", {
+  code: text("code").primaryKey(),
+  track: text("track"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 /** Metadata for pedagogical PDF guides uploaded to GitHub (`guides/`). */
 export const guides = pgTable("guides", {

@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import '../api.dart';
 import '../deep_link.dart';
 import '../strings.dart';
+import '../program_track.dart';
 import '../theme.dart';
 import 'admin_settings_screen.dart';
 
@@ -646,6 +647,7 @@ class _SpecialtiesTab extends StatefulWidget {
 class _SpecialtiesTabState extends State<_SpecialtiesTab> {
   final _search = TextEditingController();
   List<Specialty>? _items;
+  String _trackFilter = 'all';
   bool _error = false;
   bool _busy = false;
 
@@ -754,6 +756,9 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
                 s.code.toLowerCase().contains(query) ||
                 s.name.toLowerCase().contains(query))
             .toList();
+    final shown = _trackFilter == 'all'
+        ? visible
+        : visible.where((s) => trackOf(s.code, s.track) == _trackFilter).toList();
     return Column(
       children: [
         Padding(
@@ -774,17 +779,38 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
             ),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Wrap(
+            spacing: 6,
+            children: [
+              ChoiceChip(
+                label: const Text(trackAll),
+                selected: _trackFilter == 'all',
+                onSelected: (_) => setState(() => _trackFilter = 'all'),
+              ),
+              ...trackKeys.map(
+                (key) => ChoiceChip(
+                  label: Text(trackLabel(key)),
+                  selected: _trackFilter == key,
+                  selectedColor: trackColor(key).withValues(alpha: 0.20),
+                  onSelected: (_) => setState(() => _trackFilter = key),
+                ),
+              ),
+            ],
+          ),
+        ),
         Expanded(
-          child: visible.isEmpty
+          child: shown.isEmpty
               ? const Center(child: Text(noResults, style: TextStyle(color: AppTheme.muted)))
               : RefreshIndicator(
                   onRefresh: () => _load(keepList: true),
                   child: ListView.separated(
                     padding: const EdgeInsets.all(12),
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: visible.length,
+                    itemCount: shown.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) => _specialtyCard(visible[index]),
+                    itemBuilder: (context, index) => _specialtyCard(shown[index]),
                   ),
                 ),
         ),
@@ -795,6 +821,8 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
   Widget _specialtyCard(Specialty item) {
     final theme = Theme.of(context);
     final links = item.links;
+    final track = trackOf(item.code, item.track);
+    final trackHex = trackColor(track);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -817,6 +845,18 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
                       color: AppTheme.primaryDark,
                       letterSpacing: 0.5,
                     ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: trackHex,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    trackLabel(track),
+                    style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
                   ),
                 ),
                 const Spacer(),

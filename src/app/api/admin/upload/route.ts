@@ -4,6 +4,7 @@ import { ADMIN_COOKIE, isAuthorizedAdmin } from "@/lib/admin-auth";
 import { adminResponseHeaders, rejectCrossOriginWrite } from "@/lib/admin-http";
 import { DocxParseError, parseDocx } from "@/lib/parseDocx";
 import { replaceCatalog } from "@/lib/seed";
+import { normalizeTrack } from "@/lib/specialtyTrack";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -30,7 +31,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: code, code }, { status: 400, headers: adminResponseHeaders });
   }
   try {
-    const version = await replaceCatalog(parsed.rows, file.name);
+    const defaultTrack = normalizeTrack(form.get("defaultTrack"));
+    const version = await replaceCatalog(parsed.rows, file.name, defaultTrack);
     return NextResponse.json({ ok: true, count: parsed.rows.length, version, warnings: parsed.warnings }, { headers: adminResponseHeaders });
   } catch {
     return fail("catalog-unavailable", 503);

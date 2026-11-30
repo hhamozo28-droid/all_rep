@@ -44,6 +44,7 @@ class Specialty {
     required this.lessons,
     required this.filesCount,
     required this.links,
+    this.track,
   });
 
   factory Specialty.fromJson(Map<String, dynamic> json) => Specialty(
@@ -53,6 +54,7 @@ class Specialty {
         modules: (json['modules'] as num?)?.toInt() ?? 0,
         lessons: (json['lessons'] as num?)?.toInt() ?? 0,
         filesCount: (json['filesCount'] as num?)?.toInt() ?? 0,
+        track: json['track'] as String?,
         links: ((json['links'] as List?) ?? const [])
             .whereType<Map<String, dynamic>>()
             .map((link) => (link['index'] as num?)?.toInt() ?? -1)
@@ -66,6 +68,7 @@ class Specialty {
   final int modules;
   final int lessons;
   final int filesCount;
+  final String? track;
   /// Opaque link indexes. The server no longer exposes raw download URLs.
   final List<int> links;
 }

@@ -9,6 +9,7 @@ import { formatMb } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { badgeStyle, cardStyle, iconLetter } from "@/lib/tint";
 import { specialtyName } from "@/lib/specialtyNames";
+import { TRACK_META, normalizeTrack, trackFromCode } from "@/lib/specialtyTrack";
 
 export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const router = useRouter();
@@ -17,6 +18,8 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const sheetsLink = item.links.find((link) => link.index === 0);
   const notesLink = item.links.find((link) => link.index === 1);
   const code = item.code.split(/\s+/)[0] || item.code;
+  const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "default";
+  const trackMeta = TRACK_META[track];
   const number = new Intl.NumberFormat(locale);
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
   // Numbers sit right next to their titles: "وحدات: 60", "دروس: 134", ...
@@ -38,14 +41,17 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           onClick={() => router.push(`/specialty/${item.id}`)}
           className="block flex-1 text-start"
         >
-          <span dir="ltr" className="block truncate text-[10px] font-mono font-semibold text-primary-deep">
-            {code}
-          </span>
-          {item.trainingType && (
-            <span className="mt-1 inline-block rounded-full bg-primary-soft px-2 py-0.5 text-[9px] font-semibold text-primary-deep">
-              {item.trainingType}
+          <div className="flex items-center gap-1.5">
+            <span dir="ltr" className="truncate text-[10px] font-mono font-semibold text-primary-deep">
+              {code}
             </span>
-          )}
+            <span
+              className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none text-white"
+              style={{ backgroundColor: trackMeta.hex }}
+            >
+              {t(trackMeta.labelKey)}
+            </span>
+          </div>
           <div className="mt-2 flex items-center gap-1.5">
             <span
               aria-hidden="true"
@@ -82,14 +88,6 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
               label={t("linkNotes")}
             />
           )}
-          <button
-            type="button"
-            onClick={() => router.push(`/specialty/${item.id}#other-links`)}
-            title={t("otherLinksHint")}
-            className="whitespace-nowrap font-semibold text-primary hover:underline"
-          >
-            {t("otherLinksTitle")} ({number.format(item.otherLinksCount ?? 0)})
-          </button>
         </div>
         {!canDownload ? (
           <p className="mt-2 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>

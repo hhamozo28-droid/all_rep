@@ -11,7 +11,6 @@ import {
 } from "react";
 
 import { LOCALES, isLocale, type Locale } from "./locales";
-import otherLinksI18n from "@/data/other-links-i18n.json";
 
 export { LOCALES, isLocale, type Locale };
 
@@ -260,7 +259,21 @@ const ar: Record<string, string> = {
   installPhone: "تثبيت برنامج الهاتف",
   installDesktop: "تثبيت برنامج الحاسوب",
   installDesktopHint: "من قائمة المتصفح اختر تثبيت التطبيق",
-  ...otherLinksI18n.ar,
+  trackAll: "الكل",
+  trackApp: "تمهين",
+  trackPe: "إقامي",
+  trackP: "معابر",
+  trackQ: "كفاءة مهنية",
+  trackDefault: "تكوين",
+  trackAuto: "تلقائي (من الكود)",
+  trackFilter: "الصنف",
+  trackAdminTitle: "أصناف التخصصات",
+  trackAdminHint: "يمكن تعديل صنف أي تخصص، ويُحفظ التعديل حتى بعد إعادة رفع البرنامج الدراسي.",
+  trackDefaultUpload: "الصنف الافتراضي عند الرفع",
+  trackSaved: "تم حفظ الصنف",
+  trackError: "تعذر حفظ الصنف",
+  trackCode: "الرمز",
+  trackCurrent: "الصنف الحالي",
 };
 
 const en: Record<string, string> = {
@@ -509,7 +522,21 @@ const en: Record<string, string> = {
   installPhone: "Install phone app",
   installDesktop: "Install desktop app",
   installDesktopHint: "Use your browser menu to install the app",
-  ...otherLinksI18n.en,
+  trackAll: "All",
+  trackApp: "Apprenticeship",
+  trackPe: "Residency",
+  trackP: "Bridge",
+  trackQ: "Professional competency",
+  trackDefault: "Training",
+  trackAuto: "Auto (from code)",
+  trackFilter: "Category",
+  trackAdminTitle: "Specialty categories",
+  trackAdminHint: "You can edit any specialty's category; edits survive program re-uploads.",
+  trackDefaultUpload: "Default category for upload",
+  trackSaved: "Category saved",
+  trackError: "Could not save category",
+  trackCode: "Code",
+  trackCurrent: "Current category",
 };
 
 const fr: Record<string, string> = {
@@ -760,7 +787,21 @@ const fr: Record<string, string> = {
   installPhone: "Installer l'application téléphone",
   installDesktop: "Installer l'application ordinateur",
   installDesktopHint: "Utilisez le menu du navigateur pour installer l'application",
-  ...otherLinksI18n.fr,
+  trackAll: "Tous",
+  trackApp: "Apprentissage",
+  trackPe: "Résidence",
+  trackP: "Passerelle",
+  trackQ: "Compétence professionnelle",
+  trackDefault: "Formation",
+  trackAuto: "Auto (depuis le code)",
+  trackFilter: "Catégorie",
+  trackAdminTitle: "Catégories des spécialités",
+  trackAdminHint: "Vous pouvez modifier la catégorie de chaque spécialité ; les modifications survivent au téléversement.",
+  trackDefaultUpload: "Catégorie par défaut lors du téléversement",
+  trackSaved: "Catégorie enregistrée",
+  trackError: "Impossible d'enregistrer la catégorie",
+  trackCode: "Code",
+  trackCurrent: "Catégorie actuelle",
 };
 
 const DICTS: Record<Locale, Record<string, string>> = { ar, en, fr };

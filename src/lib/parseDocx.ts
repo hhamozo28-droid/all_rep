@@ -1,5 +1,6 @@
 import * as cheerio from "cheerio";
 import mammoth from "mammoth";
+import { normalizeTrack } from "./specialtyTrack";
 
 export interface ParsedRow {
   idx: number;
@@ -11,6 +12,8 @@ export interface ParsedRow {
   filesCount: number;
   sizeMb: number;
   links: string[];
+  /** Optional category from the Word program table (الصنف / category). */
+  track?: string | null;
 }
 
 export interface ParseResult {
@@ -69,6 +72,8 @@ const HEADER_WORDS = [
   "links", "روابط", "رابط",
 ];
 
+const TRACK_HEADERS = ["الصنف", "category", "track"];
+
 export async function parseDocx(buffer: Buffer): Promise<ParseResult> {
   if (!buffer.length) throw new DocxParseError("empty-file", "empty-file");
 
@@ -88,11 +93,17 @@ export async function parseDocx(buffer: Buffer): Promise<ParseResult> {
   const rows: ParsedRow[] = [];
   const warnings: string[] = [];
   let rowNum = 0;
+  let trackIndex = -1;
 
   for (const tr of trs) {
     const cells = $(tr).children("td, th").toArray();
     if (cells.length === 0) continue;
     const texts = cells.map((c) => $(c).text().replace(/\s+/g, " ").trim());
+
+    if (trackIndex === -1) {
+      const found = texts.findIndex((t) => TRACK_HEADERS.includes(t.toLowerCase()));
+      if (found >= 0) trackIndex = found;
+    }
 
     const linksCell = cells[6] ?? cells[cells.length - 1];
     const linksFromAnchors = $(linksCell)
@@ -137,6 +148,10 @@ export async function parseDocx(buffer: Buffer): Promise<ParseResult> {
       pickCount(/(?:الدروس|دروس|lessons)\s*[:=]?\s*(\d+)/i) ||
       pickCount(/(\d+)\s*(?:الدروس|دروس|lessons)/i);
 
+    const rawTrack = trackIndex >= 0 ? (texts[trackIndex] ?? "").trim() : "";
+    const track = normalizeTrack(rawTrack);
+    if (rawTrack && !track) warnings.push(`row-${rowNum}: bad-track`);
+
     rows.push({
       idx: toInt(texts[0]) || rows.length + 1,
       code,
@@ -149,6 +164,7 @@ export async function parseDocx(buffer: Buffer): Promise<ParseResult> {
         Math.round(parseSizeMb(texts.join(" ") + " " + $(linksCell).text()) * 100) /
         100,
       links,
+      track,
     });
   }
 
