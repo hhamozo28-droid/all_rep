@@ -1,7 +1,7 @@
 /// Arabic UI strings for the mobile app (v1 is Arabic-first, like the web).
 const appName = 'منصة دروسي';
 const tagline = 'رفيقكم الدائم ومساعدكم الذكي';
-const appVersion = '1.5.5';
+const appVersion = '1.6.0';
 
 const loginTitle = 'أهلا بك زميلي';
 const loginBody = 'سجّل الدخول لعرض التخصصات وروابط التحميل.\n'
