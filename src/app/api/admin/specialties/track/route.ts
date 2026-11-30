@@ -51,7 +51,7 @@ export async function POST(request: Request) {
         target: specialtyTrackOverrides.code,
         set: { track, updatedAt: new Date() },
       });
-    const effective = track ?? trackFromCode(code) ?? "default";
+    const effective = track ?? trackFromCode(code) ?? "pe";
     await db
       .update(specialties)
       .set({ track: effective })
@@ -71,7 +71,7 @@ export async function DELETE(request: Request) {
   try {
     await ensureSpecialtyTrack();
     await db.delete(specialtyTrackOverrides).where(eq(specialtyTrackOverrides.code, code));
-    const derived = trackFromCode(code) ?? "default";
+    const derived = trackFromCode(code) ?? "pe";
     await db
       .update(specialties)
       .set({ track: derived })

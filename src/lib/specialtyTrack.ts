@@ -1,7 +1,7 @@
 /** Program category of a specialty, stored in `specialties.track`. */
-export type TrackKey = "app" | "pe" | "p" | "q" | "default";
+export type TrackKey = "app" | "pe" | "p" | "q";
 
-export const TRACK_KEYS: TrackKey[] = ["app", "pe", "p", "q", "default"];
+export const TRACK_KEYS: TrackKey[] = ["app", "pe", "p", "q"];
 
 /** Color and i18n key for each category (inline styles keep Tailwind JIT happy). */
 export const TRACK_META: Record<TrackKey, { hex: string; labelKey: string }> = {
@@ -9,7 +9,6 @@ export const TRACK_META: Record<TrackKey, { hex: string; labelKey: string }> = {
   pe: { hex: "#7C3AED", labelKey: "trackPe" },
   p: { hex: "#EA580C", labelKey: "trackP" },
   q: { hex: "#059669", labelKey: "trackQ" },
-  default: { hex: "#64748B", labelKey: "trackDefault" },
 };
 
 const ALIASES: Record<string, TrackKey> = {
@@ -19,6 +18,10 @@ const ALIASES: Record<string, TrackKey> = {
   pe: "pe",
   "إقامي": "pe",
   "اقامي": "pe",
+  "default": "pe",
+  "تكوين": "pe",
+  "formation": "pe",
+  "عادي": "pe",
   "residence": "pe",
   p: "p",
   "معابر": "p",
@@ -27,10 +30,6 @@ const ALIASES: Record<string, TrackKey> = {
   "كفاءة مهنية": "q",
   "competence": "q",
   "competency": "q",
-  default: "default",
-  "تكوين": "default",
-  "formation": "default",
-  "عادي": "default",
 };
 
 /** Accept stored keys, Arabic labels, or the suffix written in the Word column. */
@@ -67,7 +66,7 @@ export function trackFromCode(code: string): TrackKey | null {
   }
 }
 
-/** Priority: admin override > Word column > upload default > code > fallback. */
+/** Priority: admin override > Word column > upload default > code > residency. */
 export function resolveTrack(
   code: string,
   parsed: unknown,
@@ -79,6 +78,6 @@ export function resolveTrack(
     normalizeTrack(parsed) ??
     normalizeTrack(uploadDefault) ??
     trackFromCode(code) ??
-    "default"
+    "pe"
   );
 }

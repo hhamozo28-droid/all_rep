@@ -14,7 +14,7 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
   const router = useRouter();
   const { t, locale } = useI18n();
   const number = new Intl.NumberFormat(locale);
-  const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "default";
+  const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
   const { canDownload, remaining } = useDownloadStatus();
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");

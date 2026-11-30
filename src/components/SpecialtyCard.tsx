@@ -18,7 +18,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const sheetsLink = item.links.find((link) => link.index === 0);
   const notesLink = item.links.find((link) => link.index === 1);
   const code = item.code.split(/\s+/)[0] || item.code;
-  const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "default";
+  const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
   const number = new Intl.NumberFormat(locale);
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");

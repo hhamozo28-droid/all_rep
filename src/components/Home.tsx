@@ -22,7 +22,7 @@ const normalize = (value: string) => value.toLowerCase().replace(/[\s\-_]/g, "")
 const sectorOf = (code: string) => (code.match(/^[A-Za-z]+/) || [])[0] || "";
 
 const trackOf = (item: { code: string; track?: string | null }): TrackKey =>
-  normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "default";
+  normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
 
 export default function Home({ published = false, welcome = false }: { published?: boolean; welcome?: boolean }) {
   const router = useRouter();

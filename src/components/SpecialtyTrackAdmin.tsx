@@ -76,7 +76,7 @@ export default function SpecialtyTrackAdmin() {
             {items.map((item) => {
               const code = item.code.trim().split(/\s+/)[0] || item.code;
               const effective =
-                normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "default";
+                normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
               const meta = TRACK_META[effective];
               const selected = Object.prototype.hasOwnProperty.call(overrides, code)
                 ? (overrides[code] ?? "")

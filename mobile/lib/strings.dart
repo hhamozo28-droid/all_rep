@@ -37,7 +37,6 @@ const trackApp = 'تمهين';
 const trackPe = 'إقامي';
 const trackP = 'معابر';
 const trackQ = 'كفاءة مهنية';
-const trackDefault = 'تكوين';
 const loading = 'جارٍ التحميل…';
 const error = 'حدث خطأ غير متوقع';
 const retry = 'إعادة المحاولة';

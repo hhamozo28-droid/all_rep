@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'strings.dart';
 
 /// Program category keys shared with the web platform.
-const trackKeys = ['app', 'pe', 'p', 'q', 'default'];
+const trackKeys = ['app', 'pe', 'p', 'q'];
 
 const Map<String, String> _aliases = {
   'app': 'app',
@@ -11,13 +11,13 @@ const Map<String, String> _aliases = {
   'pe': 'pe',
   'إقامي': 'pe',
   'اقامي': 'pe',
+  'default': 'pe',
+  'تكوين': 'pe',
+  'عادي': 'pe',
   'p': 'p',
   'معابر': 'p',
   'q': 'q',
   'كفاءة مهنية': 'q',
-  'default': 'default',
-  'تكوين': 'default',
-  'عادي': 'default',
 };
 
 String? normalizeTrack(dynamic value) {
@@ -46,7 +46,7 @@ String? trackFromCode(String code) {
 }
 
 String trackOf(String code, String? stored) =>
-    normalizeTrack(stored) ?? trackFromCode(code) ?? 'default';
+    normalizeTrack(stored) ?? trackFromCode(code) ?? 'pe';
 
 Color trackColor(String key) {
   switch (key) {
@@ -59,7 +59,7 @@ Color trackColor(String key) {
     case 'q':
       return const Color(0xFF059669);
     default:
-      return const Color(0xFF64748B);
+      return const Color(0xFF7C3AED);
   }
 }
 
@@ -74,6 +74,6 @@ String trackLabel(String key) {
     case 'q':
       return trackQ;
     default:
-      return trackDefault;
+      return trackPe;
   }
 }
