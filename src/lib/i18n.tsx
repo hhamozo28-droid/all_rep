@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { LOCALES, isLocale, type Locale } from "./locales";
+import otherLinksI18n from "@/data/other-links-i18n.json";
 
 export { LOCALES, isLocale, type Locale };
 
@@ -259,6 +260,7 @@ const ar: Record<string, string> = {
   installPhone: "تثبيت برنامج الهاتف",
   installDesktop: "تثبيت برنامج الحاسوب",
   installDesktopHint: "من قائمة المتصفح اختر تثبيت التطبيق",
+  ...otherLinksI18n.ar,
 };
 
 const en: Record<string, string> = {
@@ -507,6 +509,7 @@ const en: Record<string, string> = {
   installPhone: "Install phone app",
   installDesktop: "Install desktop app",
   installDesktopHint: "Use your browser menu to install the app",
+  ...otherLinksI18n.en,
 };
 
 const fr: Record<string, string> = {
@@ -757,6 +760,7 @@ const fr: Record<string, string> = {
   installPhone: "Installer l'application téléphone",
   installDesktop: "Installer l'application ordinateur",
   installDesktopHint: "Utilisez le menu du navigateur pour installer l'application",
+  ...otherLinksI18n.fr,
 };
 
 const DICTS: Record<Locale, Record<string, string>> = { ar, en, fr };

@@ -1,0 +1,20 @@
+{
+  "ar": {
+    "otherLinksTitle": "روابط أخرى",
+    "otherLinksHint": "ملفات التخصص المرفوعة على أرشيف الإنترنت — روابط مباشرة للتحميل.",
+    "otherLinksEmpty": "لا توجد ملفات مرفوعة على أرشيف الإنترنت لهذا التخصص بعد.",
+    "noFilesInFolder": "لا توجد ملفات في هذا المجلد حالياً."
+  },
+  "en": {
+    "otherLinksTitle": "Other links",
+    "otherLinksHint": "Specialty files hosted on Internet Archive — direct download links.",
+    "otherLinksEmpty": "No files uploaded to Internet Archive for this specialty yet.",
+    "noFilesInFolder": "No files in this folder yet."
+  },
+  "fr": {
+    "otherLinksTitle": "Autres liens",
+    "otherLinksHint": "Fichiers de la spécialité hébergés sur Internet Archive — liens de téléchargement directs.",
+    "otherLinksEmpty": "Aucun fichier hébergé sur Internet Archive pour cette spécialité.",
+    "noFilesInFolder": "Aucun fichier dans ce dossier pour le moment."
+  }
+}
