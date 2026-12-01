@@ -95,29 +95,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
               label={t("linkNotes")}
             />
           )}
-          {hasPlanTabs ? (
-            <>
-              {[
-                { folder: "مخططات المقاييس", label: ot.folderModulePlans },
-                { folder: "مخططات الدروس", label: ot.folderLessonPlans },
-                { folder: "المذكرات", label: ot.folderNotes },
-              ].map((tab) => (
-                <button
-                  key={tab.folder}
-                  type="button"
-                  onClick={() =>
-                    router.push(
-                      `/specialty/${item.id}?tab=${encodeURIComponent(tab.folder)}#other-links`,
-                    )
-                  }
-                  title={tab.label}
-                  className="whitespace-nowrap rounded-full border border-line px-1.5 py-0.5 text-[8px] font-semibold text-primary hover:underline"
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </>
-          ) : (
+          {!hasPlanTabs && (
             <button
               type="button"
               onClick={() => router.push(`/specialty/${item.id}#other-links`)}
@@ -128,6 +106,29 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
             </button>
           )}
         </div>
+        {hasPlanTabs && (
+          <div className="mt-1 flex flex-col items-start gap-0.5">
+            {[
+              { folder: "مخططات المقاييس", label: ot.folderModulePlans },
+              { folder: "مخططات الدروس", label: ot.folderLessonPlans },
+              { folder: "المذكرات", label: ot.folderNotes },
+            ].map((tab) => (
+              <button
+                key={tab.folder}
+                type="button"
+                onClick={() =>
+                  router.push(
+                    `/specialty/${item.id}?tab=${encodeURIComponent(tab.folder)}#other-links`,
+                  )
+                }
+                title={tab.label}
+                className="w-full whitespace-nowrap rounded border border-line px-1 text-[8px] font-semibold leading-tight text-primary hover:underline"
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
         {!canDownload ? (
           <p className="mt-2 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>
         ) : remaining !== null && remaining > 0 ? (
