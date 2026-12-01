@@ -24,19 +24,24 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const trackMeta = TRACK_META[track];
   const trainingType = String(item.trainingType ?? "").trim();
   const number = new Intl.NumberFormat(locale);
+  // New-style has "مخططات المقاييس", old-style has "المخططات" + "المemorats"
+  const isNewStyle = (item.otherLinksFolders ?? []).includes("مخططات المقاييس");
+  // Old-style folders: "المخططات", "المemorats", "روابط أخرى"
+  const oldStyleFolders = ["المخططات", "المemorats", "روابط أخرى"];
+  // New-style folders: "مخططات المقاييس", "مخططات الدروس"
   const newPlanFolders = ["مخططات المقاييس", "مخططات الدروس"];
-  const hasPlanTabs = newPlanFolders.some((folder) =>
-    (item.otherLinksFolders ?? []).includes(folder),
-  );
+  // For old-style: show 3 vertical buttons; for new-style: show 3 colored buttons
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
-  // Numbers sit right next to their titles: "وحدات: 60", "دروس: 134", ...
+
+  const hasPlanTabs = isNewStyle
+    ? newPlanFolders.some((folder) => (item.otherLinksFolders ?? []).includes(folder))
+    : oldStyleFolders.some((folder) => (item.otherLinksFolders ?? []).includes(folder));
   const stats: { label: string; value: string }[] = [
     { label: `${t("modules")}:`, value: showCount(item.modules) },
     { label: `${t("lessons")}:`, value: showCount(item.lessons) },
     { label: `${t("files")}:`, value: number.format(item.filesCount) },
     { label: `${t("size")}:`, value: formatMb(item.sizeMb, locale) },
   ];
-
   return (
     <div
       className="relative flex h-[5.5cm] w-full flex-col overflow-hidden rounded-lg border border-line p-2.5 text-start sm:h-[6.5cm] sm:w-[4.6cm]"
@@ -80,38 +85,40 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
             </div>
           ))}
         </div>
-        <div className={`flex items-center gap-3 ${hasPlanTabs ? "" : "mt-2"}`}>
-          {sheetsLink && (
-            <DownloadLink
-              specialtyId={item.id}
-              linkIndex={sheetsLink.index}
-              label={t("linkSheets")}
-            />
-          )}
-          {notesLink && (
-            <DownloadLink
-              specialtyId={item.id}
-              linkIndex={notesLink.index}
-              label={t("linkNotes")}
-            />
-          )}
-          {!hasPlanTabs && (
+        {/* Old-style: 3 vertical buttons; New-style: 3 colored buttons (existing) */}
+        {!hasPlanTabs && (
+          <div className="mt-2 flex flex-col items-start gap-2">
             <button
               type="button"
               onClick={() => router.push(`/specialty/${item.id}#other-links`)}
               title={ot.otherLinksHint}
-              className="whitespace-nowrap font-semibold text-primary hover:underline"
+              className="w-full whitespace-nowrap rounded border px-2 py-1.5 text-[9px] font-bold text-primary shadow-sm hover:opacity-90"
             >
               {ot.otherLinksTitle} ({number.format(item.otherLinksCount ?? 0)})
             </button>
-          )}
-        </div>
+            <button
+              type="button"
+              onClick={() => router.push(`/specialty/${item.id}?tab=المخططات#other-links`)}
+              title={t("folderLessonPlans")}
+              className="w-full whitespace-nowrap rounded border px-2 py-1.5 text-[9px] font-bold text-secondary shadow-sm hover:opacity-90"
+            >
+              {t("folderLessonPlans")}
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push(`/specialty/${item.id}?tab=المmemorats#other-links`)}
+              title={t("folderNotes")}
+              className="w-full whitespace-nowrap rounded border px-2 py-1.5 text-[9px] font-bold text-secondary shadow-sm hover:opacity-90"
+            >
+              {t("folderNotes")}
+            </button>
+          </div>
+        )}
         {hasPlanTabs && (
           <div className="mt-1 flex flex-col items-start gap-[1cm]">
-            {[
-              { folder: "مخططات المقاييس", label: ot.folderModulePlans, color: "#059669" },
+            {[  { folder: "مخططات المقاييس", label: ot.folderModulePlans, color: "#059669" },
               { folder: "مخططات الدروس", label: ot.folderLessonPlans, color: "#2563EB" },
-              { folder: "المذكرات", label: ot.folderNotes, color: "#EA580C" },
+              { folder: "المmemorats", label: ot.folderNotes, color: "#EA580C" },
             ].map((tab) => (
               <button
                 key={tab.folder}
