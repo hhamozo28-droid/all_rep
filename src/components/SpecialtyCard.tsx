@@ -59,20 +59,20 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
               {trainingType || t(trackMeta.labelKey)}
             </span>
           </div>
-          <div className="mt-1 flex items-center gap-1.5">
+          <div className="mt-0 flex items-center gap-1.5">
             <span
               aria-hidden="true"
-              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold"
+              className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-extrabold"
               style={badgeStyle(item.code)}
             >
               {iconLetter(item.code)}
             </span>
-            <span className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink">
+            <span className="min-w-0 flex-1 truncate text-[12px] font-bold text-ink">
               {specialtyName(item, locale)}
             </span>
           </div>
         </button>
-        <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px]">
+        <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-0 text-[9px]">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center gap-1.5">
               <span className="text-soft">{s.label}</span>
@@ -123,7 +123,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
                 }
                 title={tab.label}
                 style={{ backgroundColor: tab.color, borderColor: tab.color }}
-                className="w-full whitespace-nowrap rounded border px-0.5 py-0.5 text-[8px] font-bold leading-none text-white shadow-sm hover:opacity-90"
+                className="w-full whitespace-nowrap rounded border px-0.5 py-0 text-[7px] font-bold leading-none text-white shadow-sm hover:opacity-90"
               >
                 {tab.label}
               </button>
@@ -131,9 +131,9 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           </div>
         )}
         {!canDownload ? (
-          <p className="mt-1 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>
+          <p className="mt-1 text-[9px] font-medium text-danger">{t("downloadLimitMessage")}</p>
         ) : remaining !== null && remaining > 0 ? (
-          <p className="mt-1 text-[10px] text-brown">
+          <p className="mt-1 text-[9px] text-brown">
             {t("downloadsRemainingLabel").replace("%d", String(remaining))}
           </p>
         ) : null}
