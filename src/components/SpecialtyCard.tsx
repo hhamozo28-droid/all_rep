@@ -59,7 +59,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
               {trainingType || t(trackMeta.labelKey)}
             </span>
           </div>
-          <div className="mt-2 flex items-center gap-1.5">
+          <div className="mt-1 flex items-center gap-1.5">
             <span
               aria-hidden="true"
               className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold"
@@ -72,7 +72,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
             </span>
           </div>
         </button>
-        <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[10px]">
+        <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px]">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center gap-1.5">
               <span className="text-soft">{s.label}</span>
@@ -80,7 +80,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
             </div>
           ))}
         </div>
-        <div className="mt-2 flex items-center gap-3">
+        <div className={`flex items-center gap-3 ${hasPlanTabs ? "" : "mt-2"}`}>
           {sheetsLink && (
             <DownloadLink
               specialtyId={item.id}
@@ -107,11 +107,11 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           )}
         </div>
         {hasPlanTabs && (
-          <div className="mt-1 flex flex-col items-start gap-1">
+          <div className="mt-1 flex flex-col items-start gap-[1cm]">
             {[
-              { folder: "مخططات المقاييس", label: ot.folderModulePlans },
-              { folder: "مخططات الدروس", label: ot.folderLessonPlans },
-              { folder: "المذكرات", label: ot.folderNotes },
+              { folder: "مخططات المقاييس", label: ot.folderModulePlans, color: "#059669" },
+              { folder: "مخططات الدروس", label: ot.folderLessonPlans, color: "#2563EB" },
+              { folder: "المذكرات", label: ot.folderNotes, color: "#EA580C" },
             ].map((tab) => (
               <button
                 key={tab.folder}
@@ -122,7 +122,8 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
                   )
                 }
                 title={tab.label}
-                className="w-full whitespace-nowrap rounded border border-line px-1 text-[8px] font-semibold leading-tight text-primary hover:underline"
+                style={{ backgroundColor: tab.color, borderColor: tab.color }}
+                className="w-full whitespace-nowrap rounded border px-0.5 py-0.5 text-[8px] font-bold leading-none text-white shadow-sm hover:opacity-90"
               >
                 {tab.label}
               </button>
@@ -130,9 +131,9 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           </div>
         )}
         {!canDownload ? (
-          <p className="mt-2 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>
+          <p className="mt-1 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>
         ) : remaining !== null && remaining > 0 ? (
-          <p className="mt-2 text-[10px] text-brown">
+          <p className="mt-1 text-[10px] text-brown">
             {t("downloadsRemainingLabel").replace("%d", String(remaining))}
           </p>
         ) : null}
