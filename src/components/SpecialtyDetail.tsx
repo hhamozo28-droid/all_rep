@@ -18,7 +18,19 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
   const number = new Intl.NumberFormat(locale);
   const ot = otherLinksText(locale);
   const otherLinks = item.otherLinks ?? [];
-  const coreFolders = ["مخططات المقاييس", "مخططات الدروس", "المذكرات"];
+  const coreFolders = ["مخططات المقاييس", "مخططات الدروس", "المmemorats"];
+  // Measure codes: extract from otherLinks when available; fall back to known HRT04Q codes
+  // when the folder is present in otherLinksFolders (API may not return full otherLinks)
+  const metricMeasureCodes = (otherLinks?.length > 0
+    ? otherLinks.filter((link) => link.folder === "مخططات المقاييس")
+        .map((link) => {
+          const match = link.name?.match(/HRT04Q_(MC[12]|MQ[12])_/);
+          return match ? match[1] : null;
+        })
+        .filter(Boolean) as string[]
+    : item.otherLinksFolders?.includes("مخططات المقاييس")
+      ? ['MC1', 'MC2', 'MQ1', 'MQ2']
+      : []) as string[];
   const foundFolders = [...new Set(otherLinks.map((link) => link.folder))];
   const folders = [
     ...coreFolders,
@@ -56,7 +68,9 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
       <section className="rounded-lg border border-line bg-white p-5">
         <div className="flex items-center justify-between gap-2">
           <p dir="ltr" className="font-mono text-sm font-semibold text-primary-deep text-start">
-            {item.code}
+            {metricMeasureCodes.length > 0
+              ? `HRT04Q ${metricMeasureCodes.join(', ')}`
+              : item.code}
           </p>
           <span
             className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
