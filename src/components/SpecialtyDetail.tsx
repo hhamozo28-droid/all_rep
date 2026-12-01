@@ -170,7 +170,7 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
               {shownLinks.map((link) => (
                 <li key={link.url} className="flex items-center justify-between gap-3 py-3">
                   <span className="min-w-0 truncate text-sm text-soft" dir="auto">
-                    {link.name.includes("/") ? link.name.split("/").pop() : link.name}
+                    {link.title ?? (link.name.includes("/") ? link.name.split("/").pop() : link.name)}
                   </span>
                   <a
                     href={link.url}

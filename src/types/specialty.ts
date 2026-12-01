@@ -1,6 +1,7 @@
 /** Archive.org mirror exposed in the "other links" tab. */
 export interface SpecialtyOtherLink {
   name: string;
+  title?: string;
   folder: string;
   url: string;
 }
