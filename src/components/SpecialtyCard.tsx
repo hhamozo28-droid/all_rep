@@ -42,11 +42,11 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
       className="relative flex h-[5.5cm] w-full flex-col overflow-hidden rounded-lg border border-line p-2.5 text-start sm:h-[6.5cm] sm:w-[4.6cm]"
       style={cardStyle(item.code)}
     >
-      <div className="flex h-full flex-col">
+      <div className="flex h-full flex-col justify-between">
         <button
           type="button"
           onClick={() => router.push(`/specialty/${item.id}`)}
-          className="block flex-1 text-start"
+          className="block shrink-0 text-start"
         >
           <div className="flex items-center gap-1.5">
             <span dir="ltr" className="truncate text-[10px] font-mono font-semibold text-primary-deep">
@@ -107,7 +107,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           )}
         </div>
         {hasPlanTabs && (
-          <div className="mt-1 flex flex-col items-start gap-0.5">
+          <div className="mt-1 flex flex-col items-start gap-1">
             {[
               { folder: "مخططات المقاييس", label: ot.folderModulePlans },
               { folder: "مخططات الدروس", label: ot.folderLessonPlans },
