@@ -24,8 +24,8 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const trackMeta = TRACK_META[track];
   const trainingType = String(item.trainingType ?? "").trim();
   const number = new Intl.NumberFormat(locale);
-  const planFolders = ["مخططات المقاييس", "مخططات الدروس", "المذكرات"];
-  const hasPlanTabs = planFolders.some((folder) =>
+  const newPlanFolders = ["مخططات المقاييس", "مخططات الدروس"];
+  const hasPlanTabs = newPlanFolders.some((folder) =>
     (item.otherLinksFolders ?? []).includes(folder),
   );
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
