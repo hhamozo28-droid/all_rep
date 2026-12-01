@@ -1,7 +1,7 @@
 {
   "ar": {
     "otherLinksTitle": "روابط أخرى",
-    "otherLinksHint": "ملفات التخصص المرفوعة على أرشيف الإنترنت — روابط مباشرة للتحميل.",
+    "otherLinksHint": "ملفات التخصص المرفوعة على أرشيف الإنترنت — المعاينة والتحميل تمران عبر رصيد التحميل.",
     "otherLinksEmpty": "لا توجد ملفات مرفوعة على أرشيف الإنترنت لهذا التخصص بعد.",
     "noFilesInFolder": "لا توجد ملفات في هذا المجلد حالياً.",
     "folderModulePlans": "مخططات المقاييس",
@@ -10,7 +10,7 @@
   },
   "en": {
     "otherLinksTitle": "Other links",
-    "otherLinksHint": "Specialty files hosted on Internet Archive — direct download links.",
+    "otherLinksHint": "Specialty files hosted on Internet Archive — previews and downloads go through the download balance.",
     "otherLinksEmpty": "No files uploaded to Internet Archive for this specialty yet.",
     "noFilesInFolder": "No files in this folder yet.",
     "folderModulePlans": "Module plans",
@@ -19,7 +19,7 @@
   },
   "fr": {
     "otherLinksTitle": "Autres liens",
-    "otherLinksHint": "Fichiers de la spécialité hébergés sur Internet Archive — liens de téléchargement directs.",
+    "otherLinksHint": "Fichiers de la spécialité hébergés sur Internet Archive — aperçus et téléchargement passent par le solde de téléchargement.",
     "otherLinksEmpty": "Aucun fichier hébergé sur Internet Archive pour cette spécialité.",
     "noFilesInFolder": "Aucun fichier dans ce dossier pour le moment.",
     "folderModulePlans": "Plans de modules",

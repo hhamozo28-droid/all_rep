@@ -23,6 +23,8 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => null)) as {
       specialtyId?: string;
       linkIndex?: number;
+      source?: "specialty" | "other";
+      mode?: "open" | "download";
     } | null;
     const s = await getSessionState();
     if (s.status !== "ok") return fail("unauthorized", 401);
@@ -32,6 +34,8 @@ export async function POST(request: Request) {
 
     const specialtyId = body?.specialtyId;
     const linkIndex = body?.linkIndex;
+    const source = body?.source === "other" ? "other" : "specialty";
+    const mode = body?.mode === "open" ? "open" : "download";
     if (
       !specialtyId ||
       !UUID_RE.test(specialtyId) ||
@@ -49,19 +53,26 @@ export async function POST(request: Request) {
       .limit(1);
     if (!row) return fail("not-found", 404);
 
-    const [hosted] = await db
-      .select({ id: hostedFiles.id })
-      .from(hostedFiles)
-      .where(
-        and(
-          eq(hostedFiles.kind, "specialty"),
-          eq(hostedFiles.itemId, specialtyId),
-          eq(hostedFiles.linkIndex, linkIndex as number),
-        ),
-      )
-      .limit(1);
-    const legacyExists = Array.isArray(row.links) && (linkIndex as number) < row.links.length;
-    if (!hosted && !legacyExists) return fail("bad-request", 400);
+    if (source === "other") {
+      // Archive mirrors used to be direct, quota-free anchors. Both previewing
+      // and downloading them must now consume the same balance as other files.
+      const link = row.otherLinks?.[linkIndex as number];
+      if (!link || !/^https?:\/\//i.test(link.url)) return fail("bad-request", 400);
+    } else {
+      const [hosted] = await db
+        .select({ id: hostedFiles.id })
+        .from(hostedFiles)
+        .where(
+          and(
+            eq(hostedFiles.kind, "specialty"),
+            eq(hostedFiles.itemId, specialtyId),
+            eq(hostedFiles.linkIndex, linkIndex as number),
+          ),
+        )
+        .limit(1);
+      const legacyExists = Array.isArray(row.links) && (linkIndex as number) < row.links.length;
+      if (!hosted && !legacyExists) return fail("bad-request", 400);
+    }
 
     const ok = await consumeUserDownload(s.user.id);
     if (!ok) return fail("download-limit", 403);
@@ -69,10 +80,10 @@ export async function POST(request: Request) {
     await recordSpecialtyDownload(s.user.id, specialtyId);
     const grant = await createGrant({
       userId: s.user.id,
-      kind: "specialty",
+      kind: source,
       itemId: specialtyId,
       linkIndex: linkIndex as number,
-      mode: "download",
+      mode,
     });
     return NextResponse.json(
       { ok: true, url: grant.url, expiresAt: grant.expiresAt },

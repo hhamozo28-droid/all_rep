@@ -18,36 +18,31 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
   const number = new Intl.NumberFormat(locale);
   const ot = otherLinksText(locale);
   const otherLinks = item.otherLinks ?? [];
-  const coreFolders = ["مخططات المقاييس", "مخططات الدروس"];
-  // Measure codes: extract from otherLinks when available; fall back to known HRT04Q codes
-  // when the folder is present in otherLinksFolders (API may not return full otherLinks)
-  const metricMeasureCodes = (otherLinks?.length > 0
-    ? otherLinks.filter((link) => link.folder === "مخططات المقاييس")
-        .map((link) => {
-          const match = link.name?.match(/HRT04Q_(MC[12]|MQ[12])_/);
-          return match ? match[1] : null;
-        })
-        .filter(Boolean) as string[]
-    : item.otherLinksFolders?.includes("مخططات المقاييس")
-      ? ['MC1', 'MC2', 'MQ1', 'MQ2']
-      : []) as string[];
-  const foundFolders = [...new Set(otherLinks.map((link) => link.folder))];
-  const folders = [
-    ...coreFolders,
-    ...foundFolders.filter((folder) => !coreFolders.includes(folder)),
-  ];
-  const defaultFolder =
-    coreFolders.find((folder) => foundFolders.includes(folder)) ??
-    foundFolders[0] ??
-    coreFolders[0] ??
-    "";
+  const plansFolder = "المخططات";
+  const entries = otherLinks.map((link, index) => ({ link, index }));
+  const planEntries = entries.filter((entry) => entry.link.folder === plansFolder);
+  const archivedEntries = entries.filter((entry) => entry.link.folder !== plansFolder);
+  const foundFolders = [...new Set(archivedEntries.map((entry) => entry.link.folder))];
+  const folders = [...foundFolders];
+  const defaultFolder = folders[0] ?? "";
   const [activeFolder, setActiveFolder] = useState(defaultFolder);
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("tab");
     if (requested && folders.includes(requested)) setActiveFolder(requested);
   }, [folders.join("|")]);
   const currentFolder = folders.includes(activeFolder) ? activeFolder : defaultFolder;
-  const shownLinks = otherLinks.filter((link) => link.folder === currentFolder);
+  const shownEntries = archivedEntries.filter((entry) => entry.link.folder === currentFolder);
+  const metricMeasureCodes = (otherLinks.length > 0
+    ? otherLinks
+        .filter((link) => link.folder === "مخططات المقاييس")
+        .map((link) => {
+          const match = (link.title ?? link.name)?.match(/HRT04Q_(MC[12]|MQ[12])_/);
+          return match ? match[1] : null;
+        })
+        .filter(Boolean) as string[]
+    : item.otherLinksFolders?.includes("مخططات المقاييس")
+      ? ["MC1", "MC2", "MQ1", "MQ2"]
+      : []) as string[];
   const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
   const { canDownload, remaining } = useDownloadStatus();
@@ -59,6 +54,32 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
     [`${t("size")}`, formatMb(item.sizeMb, locale)],
   ];
 
+  const actionClass =
+    "rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary-deep";
+
+  const openAction = (specialtyId: string, linkIndex: number) => (
+    <DownloadLink
+      specialtyId={specialtyId}
+      linkIndex={linkIndex}
+      source="other"
+      mode="open"
+      label={t("guideOpen")}
+      className={actionClass}
+    />
+  );
+  const downloadAction = (specialtyId: string, linkIndex: number) => (
+    <DownloadLink
+      specialtyId={specialtyId}
+      linkIndex={linkIndex}
+      source="other"
+      mode="download"
+      label={t("download")}
+      className={actionClass}
+    />
+  );
+  const linkLabel = (link: { title?: string; name: string }) =>
+    link.title ?? (link.name.includes("/") ? link.name.split("/").pop() : link.name);
+
   return (
     <div className="space-y-4">
       <button onClick={() => router.back()} className="text-sm text-primary">
@@ -68,9 +89,7 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
       <section className="rounded-lg border border-line bg-white p-5">
         <div className="flex items-center justify-between gap-2">
           <p dir="ltr" className="font-mono text-sm font-semibold text-primary-deep text-start">
-            {metricMeasureCodes.length > 0
-              ? `HRT04Q ${metricMeasureCodes.join(', ')}`
-              : item.code}
+            {metricMeasureCodes.length > 0 ? `HRT04Q ${metricMeasureCodes.join(", ")}` : item.code}
           </p>
           <span
             className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
@@ -126,15 +145,48 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
                         ? t("linkNotes")
                         : t("hostedFile"))}
                 </span>
-                <DownloadLink
-                  specialtyId={item.id}
-                  linkIndex={link.index}
-                  label={t("download")}
-                  className="shrink-0 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary-deep"
-                />
+                <div className="flex shrink-0 items-center gap-2">
+                  {link.index === 0 ? (
+                    <DownloadLink
+                      specialtyId={item.id}
+                      linkIndex={link.index}
+                      source="specialty"
+                      mode="open"
+                      label={t("guideOpen")}
+                      className={actionClass}
+                    />
+                  ) : null}
+                  <DownloadLink
+                    specialtyId={item.id}
+                    linkIndex={link.index}
+                    source="specialty"
+                    mode="download"
+                    label={t("download")}
+                    className={actionClass}
+                  />
+                </div>
               </li>
             ))}
           </ol>
+        )}
+        {planEntries.length > 0 && (
+          <div className="mt-6">
+            <h3 className="font-semibold text-ink">{t("linkSheets")}</h3>
+            <p className="mt-1 text-sm text-soft">{t("openHint")}</p>
+            <ol className="mt-3 divide-y divide-line">
+              {planEntries.map(({ link, index }) => (
+                <li key={`${link.url}-${index}`} className="flex items-center justify-between gap-3 py-3">
+                  <span className="min-w-0 truncate text-sm text-soft" dir="auto">
+                    {linkLabel(link)}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {openAction(item.id, index)}
+                    {downloadAction(item.id, index)}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
         {canDownload && remaining !== null && remaining > 0 && (
           <p className="mt-3 text-sm text-brown">{t("downloadsRemainingLabel").replace("%d", String(remaining))}</p>
@@ -146,47 +198,62 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
         <p className="mt-1 text-sm text-soft">{ot.otherLinksHint}</p>
         {otherLinks.length === 0 ? (
           <p className="mt-3 text-sm text-soft">{ot.otherLinksEmpty}</p>
-        ) : (
+        ) : archivedEntries.length > 0 ? (
           <>
-            <div className="mt-3 flex flex-wrap gap-1.5 border-b border-line" role="tablist">
-              {folders.map((folder) => (
-                <button
-                  key={folder}
-                  type="button"
-                  role="tab"
-                  aria-selected={currentFolder === folder}
-                  onClick={() => setActiveFolder(folder)}
-                  className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${
-                    currentFolder === folder
-                      ? "border-primary text-ink"
-                      : "border-transparent text-soft hover:text-ink"
-                  }`}
-                >
-                  {folder} ({number.format(otherLinks.filter((link) => link.folder === folder).length)})
-                </button>
-              ))}
-            </div>
-            <ol className="mt-3 divide-y divide-line">
-              {shownLinks.map((link) => (
-                <li key={link.url} className="flex items-center justify-between gap-3 py-3">
-                  <span className="min-w-0 truncate text-sm text-soft" dir="auto">
-                    {link.title ?? (link.name.includes("/") ? link.name.split("/").pop() : link.name)}
-                  </span>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 rounded-md border border-line px-3 py-2 text-sm font-semibold text-primary hover:bg-paper"
+            {folders.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5 border-b border-line" role="tablist">
+                {folders.map((folder) => (
+                  <button
+                    key={folder}
+                    type="button"
+                    role="tab"
+                    aria-selected={currentFolder === folder}
+                    onClick={() => setActiveFolder(folder)}
+                    className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${
+                      currentFolder === folder
+                        ? "border-primary text-ink"
+                        : "border-transparent text-soft hover:text-ink"
+                    }`}
                   >
-                    {t("download")}
-                  </a>
+                    {folder} ({number.format(otherLinks.filter((link) => link.folder === folder).length)})
+                  </button>
+                ))}
+              </div>
+            )}
+            <ol className="mt-3 divide-y divide-line">
+              {shownEntries.map(({ link, index }) => (
+                <li key={`${link.url}-${index}`} className="flex items-center justify-between gap-3 py-3">
+                  <span className="min-w-0 truncate text-sm text-soft" dir="auto">
+                    {linkLabel(link)}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {openAction(item.id, index)}
+                    {downloadAction(item.id, index)}
+                  </div>
                 </li>
               ))}
             </ol>
-            {shownLinks.length === 0 && (
+            {shownEntries.length === 0 && (
               <p className="mt-3 text-sm text-soft">{ot.noFilesInFolder}</p>
             )}
           </>
+        ) : (
+          <ol className="mt-3 divide-y divide-line">
+            {archivedEntries.map(({ link, index }) => (
+              <li key={`${link.url}-${index}`} className="flex items-center justify-between gap-3 py-3">
+                <span className="min-w-0 truncate text-sm text-soft" dir="auto">
+                  {linkLabel(link)}
+                </span>
+                <div className="flex shrink-0 items-center gap-2">
+                  {openAction(item.id, index)}
+                  {downloadAction(item.id, index)}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+        {otherLinks.length > 0 && archivedEntries.length === 0 && (
+          <p className="mt-3 text-sm text-soft">{ot.noFilesInFolder}</p>
         )}
       </section>
     </div>

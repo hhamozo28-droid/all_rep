@@ -13,11 +13,22 @@ type Props = {
   linkIndex: number;
   label: string;
   className?: string;
+  /** `other` = Archive mirror in specialties.other_links. */
+  source?: "specialty" | "other";
+  /** Both modes consume one balance unit; `open` only changes the grant flag. */
+  mode?: "open" | "download";
 };
 
 type GrantResponse = { url: string };
 
-export default function DownloadLink({ specialtyId, linkIndex, label, className = "" }: Props) {
+export default function DownloadLink({
+  specialtyId,
+  linkIndex,
+  label,
+  className = "",
+  source = "specialty",
+  mode = "download",
+}: Props) {
   const { t } = useI18n();
   const appOnly = useAppOnlyDownloads();
   const { canDownload, refresh } = useDownloadStatus();
@@ -40,7 +51,7 @@ export default function DownloadLink({ specialtyId, linkIndex, label, className 
     try {
       const grant = await api<GrantResponse>("/api/specialties/track", {
         method: "POST",
-        body: JSON.stringify({ specialtyId, linkIndex }),
+        body: JSON.stringify({ specialtyId, linkIndex, source, mode }),
       });
       if (tab) tab.location.assign(grant.url);
       else window.location.assign(grant.url);

@@ -40,7 +40,28 @@ export async function deliverGrant(
   if (!grant) return errorResponse(410, "link-used-or-expired");
   if (grant.kind === "guide") return deliverGuide(grant);
   if (grant.kind === "lesson") return deliverLesson(grant);
+  if (grant.kind === "other") return deliverOtherLink(grant);
   return deliverSpecialty(grant);
+}
+
+/** Archive.org mirrors are quota-gated too: the raw URL never leaves the
+ * server until a single-attempt grant is presented by the same session. */
+async function deliverOtherLink(grant: GrantRow): Promise<NextResponse> {
+  const [row] = await db
+    .select()
+    .from(specialties)
+    .where(eq(specialties.id, grant.itemId))
+    .limit(1);
+  const index = grant.linkIndex ?? -1;
+  const link = row?.otherLinks?.[index];
+  if (!link || !/^https?:\/\//i.test(link.url)) {
+    await refundGrant(grant);
+    return errorResponse(404, "file-unavailable");
+  }
+  return NextResponse.redirect(link.url, {
+    status: 302,
+    headers: storageHeaders,
+  });
 }
 
 async function deliverGuide(grant: GrantRow): Promise<NextResponse> {
