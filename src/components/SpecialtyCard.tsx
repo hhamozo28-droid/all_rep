@@ -22,6 +22,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const code = item.code.split(/\s+/)[0] || item.code;
   const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
+  const trainingType = String(item.trainingType ?? "").trim();
   const number = new Intl.NumberFormat(locale);
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
   // Numbers sit right next to their titles: "وحدات: 60", "دروس: 134", ...
@@ -49,9 +50,9 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
             </span>
             <span
               className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none text-white"
-              style={{ backgroundColor: trackMeta.hex }}
+              style={{ backgroundColor: trainingType ? "#0F766E" : trackMeta.hex }}
             >
-              {t(trackMeta.labelKey)}
+              {trainingType || t(trackMeta.labelKey)}
             </span>
           </div>
           <div className="mt-2 flex items-center gap-1.5">
