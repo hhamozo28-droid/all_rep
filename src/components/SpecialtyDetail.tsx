@@ -25,7 +25,7 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
     ...foundFolders.filter((folder) => !coreFolders.includes(folder)),
   ];
   const defaultFolder =
-    foundFolders.find((folder) => coreFolders.includes(folder)) ??
+    coreFolders.find((folder) => foundFolders.includes(folder)) ??
     foundFolders[0] ??
     coreFolders[0] ??
     "";
