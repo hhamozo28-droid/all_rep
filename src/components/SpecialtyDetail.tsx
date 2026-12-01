@@ -18,14 +18,17 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
   const number = new Intl.NumberFormat(locale);
   const ot = otherLinksText(locale);
   const otherLinks = item.otherLinks ?? [];
-  const coreFolders = ["المخططات", "المذكرات"];
+  const coreFolders = ["مخططات المقاييس", "مخططات الدروس", "المذكرات"];
   const foundFolders = [...new Set(otherLinks.map((link) => link.folder))];
   const folders = [
     ...coreFolders,
     ...foundFolders.filter((folder) => !coreFolders.includes(folder)),
   ];
   const defaultFolder =
-    coreFolders.find((folder) => foundFolders.includes(folder)) ?? folders[0] ?? "";
+    foundFolders.find((folder) => coreFolders.includes(folder)) ??
+    foundFolders[0] ??
+    coreFolders[0] ??
+    "";
   const [activeFolder, setActiveFolder] = useState(defaultFolder);
   const currentFolder = folders.includes(activeFolder) ? activeFolder : defaultFolder;
   const shownLinks = otherLinks.filter((link) => link.folder === currentFolder);

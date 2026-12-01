@@ -101,15 +101,24 @@ function encodePath(relativePath) {
 }
 
 function folderOf(name, url) {
-  const value = String(name ?? "");
-  if (/مذكرات/.test(value)) return "المذكرات";
-  if (/مخططات/.test(value)) return "المخططات";
+  const KNOWN = ["مخططات المقاييس", "مخططات الدروس", "المذكرات", "المخططات"];
   try {
-    const first = decodeURIComponent(new URL(String(url)).pathname.split("/")[3] ?? "");
-    if (first === "المخططات" || first === "المذكرات") return first;
+    const parts = new URL(String(url))
+      .pathname.split("/")
+      .filter(Boolean)
+      .map((part) => {
+        try { return decodeURIComponent(part); } catch { return part; }
+      });
+    const folder = parts[2] ?? "";
+    if (KNOWN.includes(folder)) return folder;
   } catch {
     /* ignore */
   }
+  const value = String(name ?? "");
+  if (value.includes("مخططات المقاييس")) return "مخططات المقاييس";
+  if (value.includes("مخططات الدروس")) return "مخططات الدروس";
+  if (value.includes("مذكرات")) return "المذكرات";
+  if (value.includes("مخططات")) return "المخططات";
   return "المذكرات";
 }
 

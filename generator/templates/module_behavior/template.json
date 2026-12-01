@@ -6,6 +6,7 @@
   "output": { "format": "pdf", "page": "A4", "orientation": "landscape", "rtl": true },
   "fonts": { "body": "Amiri", "bold": "Amiri-Bold", "dir": "../fonts/" },
   "signature": ["منصة دروسي", "الأستاذ حمزة شعيب"],
+  "signature_line": "منصة دروسي / الأستاذ : حمزة شعيب",
   "fields": [
     { "key": "DOC_TITLE", "label_ar": "العنوان", "default": "مخطط المقياس (سلوك)" },
     { "key": "MODULE_CODE_TITLE", "label_ar": "رقم وعنوان المقياس", "required": true },

@@ -94,6 +94,15 @@ if (!merged.SIGN_LINE_1 && Array.isArray(meta.signature)) {
   merged.SIGN_LINE_2 = meta.signature[1] ?? "";
 }
 if (!merged.DOC_TITLE && meta.title_ar) merged.DOC_TITLE = meta.title_ar;
+if (!merged.SIGNATURE && meta.signature_line) merged.SIGNATURE = meta.signature_line;
+
+// Generic repeatable blocks (e.g. {{#SECTIONS}} … {{/SECTIONS}}).
+for (const [key, arr] of Object.entries(merged)) {
+  if (key === "rows" || !Array.isArray(arr)) continue;
+  const re = new RegExp(`\\{\\{#${key}\\}\\}([\\s\\S]*?)\\{\\{\\/${key}\\}\\}`, "g");
+  html = html.replace(re, (_, body) => arr.map((item) => fill(body, item)).join("\n"));
+}
+
 html = fill(html, merged);
 
 const pdf = path.resolve(outPath);

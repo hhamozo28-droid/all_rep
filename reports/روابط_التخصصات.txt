@@ -90,9 +90,10 @@
 ├── المخططات/   https://archive.org/download/ele0713/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA/
 └── المذكرات/   https://archive.org/download/ele0713/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/
 
-مخططات فقط/HRT04Q/
-├── المخططات/   https://archive.org/download/hrt04q/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA/
-└── المذكرات/   (لا توجد ملفات)
+مخططات + مذكرات/HRT04Q/
+├── مخططات المقاييس/   https://archive.org/download/hrt04q/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/
+├── مخططات الدروس/   https://archive.org/download/hrt04q/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/
+└── المذكرات/   https://archive.org/download/hrt04q/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/
 
 مخططات + مذكرات/HRT0701/
 ├── المخططات/   https://archive.org/download/hrt0701/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA/
