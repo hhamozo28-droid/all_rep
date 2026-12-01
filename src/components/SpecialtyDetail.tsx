@@ -18,7 +18,7 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
   const number = new Intl.NumberFormat(locale);
   const ot = otherLinksText(locale);
   const otherLinks = item.otherLinks ?? [];
-  const coreFolders = ["مخططات المقاييس", "مخططات الدروس", "المmemorats"];
+  const coreFolders = ["مخططات المقاييس", "مخططات الدروس"];
   // Measure codes: extract from otherLinks when available; fall back to known HRT04Q codes
   // when the folder is present in otherLinksFolders (API may not return full otherLinks)
   const metricMeasureCodes = (otherLinks?.length > 0
