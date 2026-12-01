@@ -19,6 +19,7 @@ export interface SpecialtyItem {
   links: { index: number; name?: string }[];
   otherLinks?: SpecialtyOtherLink[];
   otherLinksCount?: number;
+  otherLinksFolders?: string[];
   trainingType?: string | null;
   /** Program category: app | pe | p | q | default. */
   track: string | null;

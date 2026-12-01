@@ -24,6 +24,10 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const trackMeta = TRACK_META[track];
   const trainingType = String(item.trainingType ?? "").trim();
   const number = new Intl.NumberFormat(locale);
+  const planFolders = ["مخططات المقاييس", "مخططات الدروس", "المذكرات"];
+  const hasPlanTabs = planFolders.some((folder) =>
+    (item.otherLinksFolders ?? []).includes(folder),
+  );
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
   // Numbers sit right next to their titles: "وحدات: 60", "دروس: 134", ...
   const stats: { label: string; value: string }[] = [
@@ -91,14 +95,38 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
               label={t("linkNotes")}
             />
           )}
-          <button
-            type="button"
-            onClick={() => router.push(`/specialty/${item.id}#other-links`)}
-            title={ot.otherLinksHint}
-            className="whitespace-nowrap font-semibold text-primary hover:underline"
-          >
-            {ot.otherLinksTitle} ({number.format(item.otherLinksCount ?? 0)})
-          </button>
+          {hasPlanTabs ? (
+            <>
+              {[
+                { folder: "مخططات المقاييس", label: ot.folderModulePlans },
+                { folder: "مخططات الدروس", label: ot.folderLessonPlans },
+                { folder: "المذكرات", label: ot.folderNotes },
+              ].map((tab) => (
+                <button
+                  key={tab.folder}
+                  type="button"
+                  onClick={() =>
+                    router.push(
+                      `/specialty/${item.id}?tab=${encodeURIComponent(tab.folder)}#other-links`,
+                    )
+                  }
+                  title={tab.label}
+                  className="whitespace-nowrap rounded-full border border-line px-1.5 py-0.5 text-[8px] font-semibold text-primary hover:underline"
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => router.push(`/specialty/${item.id}#other-links`)}
+              title={ot.otherLinksHint}
+              className="whitespace-nowrap font-semibold text-primary hover:underline"
+            >
+              {ot.otherLinksTitle} ({number.format(item.otherLinksCount ?? 0)})
+            </button>
+          )}
         </div>
         {!canDownload ? (
           <p className="mt-2 text-[10px] font-medium text-danger">{t("downloadLimitMessage")}</p>

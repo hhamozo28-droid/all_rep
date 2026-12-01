@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import DownloadLink from "@/components/DownloadLink";
 import { useDownloadStatus } from "@/components/DownloadStatusProvider";
@@ -30,6 +30,10 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
     coreFolders[0] ??
     "";
   const [activeFolder, setActiveFolder] = useState(defaultFolder);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    if (requested && folders.includes(requested)) setActiveFolder(requested);
+  }, [folders.join("|")]);
   const currentFolder = folders.includes(activeFolder) ? activeFolder : defaultFolder;
   const shownLinks = otherLinks.filter((link) => link.folder === currentFolder);
   const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";

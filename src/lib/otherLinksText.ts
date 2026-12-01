@@ -5,6 +5,9 @@ type Strings = {
   otherLinksHint: string;
   otherLinksEmpty: string;
   noFilesInFolder: string;
+  folderModulePlans: string;
+  folderLessonPlans: string;
+  folderNotes: string;
 };
 
 const dict = data as Record<string, Strings>;

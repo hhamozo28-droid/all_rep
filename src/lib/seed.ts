@@ -191,6 +191,7 @@ export function serializeSpecialty(row: {
       ? row.links.map((url, index) => ({ index, name: visibleLinkName(url) }))
       : [],
     otherLinksCount: otherLinks.length,
+    otherLinksFolders: [...new Set(otherLinks.map((link) => link.folder))],
     trainingType: trainingTypeForCode(row.code),
     ...(options?.includeOtherLinks ? { otherLinks } : {}),
     track: row.track ?? null,
