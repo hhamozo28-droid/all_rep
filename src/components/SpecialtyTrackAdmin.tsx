@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/client";
+import DataTable from "@/components/admin/DataTable";
 import { useI18n } from "@/lib/i18n";
 import { TRACK_KEYS, TRACK_META, normalizeTrack, trackFromCode } from "@/lib/specialtyTrack";
 
@@ -62,56 +63,77 @@ export default function SpecialtyTrackAdmin() {
       <h2 className="font-semibold text-ink">{t("trackAdminTitle")}</h2>
       <p className="mt-1 text-sm text-soft">{t("trackAdminHint")}</p>
       {message && <p role="status" className="mt-2 text-sm text-primary">{message}</p>}
-      <div className="mt-3 max-h-80 overflow-auto rounded-lg border border-line bg-white">
-        <table className="w-full text-start text-xs">
-          <thead className="sticky top-0 bg-paper text-soft">
-            <tr>
-              <th className="p-2 text-start">{t("trackCode")}</th>
-              <th className="p-2 text-start">{t("specialties")}</th>
-              <th className="p-2 text-start">{t("trackCurrent")}</th>
-              <th className="p-2 text-start">{t("trackFilter")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((item) => {
+      <DataTable
+        rows={items}
+        rowKey={(item) => item.code}
+        pageSize={50}
+        maxHeight={400}
+        minWidth={520}
+        emptyLabel={t("tableEmpty")}
+        columns={[
+          {
+            key: "code",
+            header: t("trackCode"),
+            className: "text-start font-mono",
+            title: (item) => item.code.trim().split(/\s+/)[0] || item.code,
+            cell: (item) => (
+              <span className="block truncate" dir="ltr">
+                {item.code.trim().split(/\s+/)[0] || item.code}
+              </span>
+            ),
+          },
+          {
+            key: "name",
+            header: t("specialties"),
+            className: "text-start",
+            title: (item) => item.name,
+            cell: (item) => <span className="block truncate">{item.name}</span>,
+          },
+          {
+            key: "current",
+            header: t("trackCurrent"),
+            className: "text-start",
+            cell: (item) => {
               const code = item.code.trim().split(/\s+/)[0] || item.code;
-              const effective =
-                normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
+              const effective = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
               const meta = TRACK_META[effective];
+              return (
+                <span
+                  className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+                  style={{ backgroundColor: meta.hex }}
+                  title={code}
+                >
+                  {t(meta.labelKey)}
+                </span>
+              );
+            },
+          },
+          {
+            key: "filter",
+            header: t("trackFilter"),
+            className: "text-start",
+            cell: (item) => {
+              const code = item.code.trim().split(/\s+/)[0] || item.code;
               const selected = Object.prototype.hasOwnProperty.call(overrides, code)
                 ? (overrides[code] ?? "")
                 : "";
               return (
-                <tr key={item.code} className="border-t border-line">
-                  <td className="p-2 font-mono" dir="ltr">{code}</td>
-                  <td className="p-2">{item.name}</td>
-                  <td className="p-2">
-                    <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                      style={{ backgroundColor: meta.hex }}
-                    >
-                      {t(meta.labelKey)}
-                    </span>
-                  </td>
-                  <td className="p-2">
-                    <select
-                      value={selected}
-                      disabled={busy === code}
-                      onChange={(event) => void change(item, event.target.value)}
-                      className="w-full rounded-md border border-line bg-white px-2 py-1 text-xs text-ink"
-                    >
-                      <option value="">{t("trackAuto")}</option>
-                      {TRACK_KEYS.map((key) => (
-                        <option key={key} value={key}>{t(TRACK_META[key].labelKey)}</option>
-                      ))}
-                    </select>
-                  </td>
-                </tr>
+                <select
+                  value={selected}
+                  disabled={busy === code}
+                  onChange={(event) => void change(item, event.target.value)}
+                  className="w-full rounded-md border border-line bg-white px-2 py-1 text-xs text-ink"
+                >
+                  <option value="">{t("trackAuto")}</option>
+                  {TRACK_KEYS.map((key) => (
+                    <option key={key} value={key}>{t(TRACK_META[key].labelKey)}</option>
+                  ))}
+                </select>
               );
-            })}
-          </tbody>
-        </table>
-      </div>
+            },
+          },
+        ]}
+      />
     </section>
   );
 }

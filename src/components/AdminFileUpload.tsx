@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import { ApiError, api } from "@/lib/client";
+import DataTable from "@/components/admin/DataTable";
 
 type SpecialtyEntry = {
   id: string;
@@ -173,6 +174,13 @@ S3_KEY_PREFIX`}
     );
   }
 
+  const specialtyIndex = new Map(
+    manifest.specialtyEntries.map((entry, index) => [
+      rowKey("specialty", entry.id, entry.linkIndex),
+      index + 1,
+    ]),
+  );
+
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-8">
       <Link href="/admin" className="text-sm font-semibold text-primary hover:underline">← العودة للوحة الإدارة</Link>
@@ -198,103 +206,160 @@ S3_KEY_PREFIX`}
 
       <section className="mt-6 rounded-lg border border-line bg-white p-4">
         <h2 className="font-semibold text-ink">ملفات التخصصات ({totals.specialty})</h2>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-right text-xs text-soft">
-                <th className="py-2">#</th>
-                <th className="py-2">التخصص</th>
-                <th className="py-2">الرابط الأصلي</th>
-                <th className="py-2">الحالة</th>
-                <th className="py-2">الملف</th>
-                <th className="py-2"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {manifest.specialtyEntries.map((entry, index) => {
+        <DataTable
+          rows={manifest.specialtyEntries}
+          rowKey={(entry) => rowKey("specialty", entry.id, entry.linkIndex)}
+          pageSize={50}
+          maxHeight={480}
+          minWidth={680}
+          columns={[
+            {
+              key: "index",
+              header: "#",
+              className: "text-center",
+              cell: (entry) => specialtyIndex.get(rowKey("specialty", entry.id, entry.linkIndex)) ?? "",
+            },
+            {
+              key: "code",
+              header: "التخصص",
+              className: "text-start",
+              title: (entry) => `${entry.code} #${entry.linkIndex + 1}`,
+              cell: (entry) => (
+                <span className="block truncate font-mono text-xs" dir="ltr">
+                  {entry.code} #{entry.linkIndex + 1}
+                </span>
+              ),
+            },
+            {
+              key: "source",
+              header: "الرابط الأصلي",
+              className: "text-start text-xs",
+              title: (entry) => host(entry.source),
+              cell: (entry) => (
+                <span className="block truncate" dir="ltr">
+                  {host(entry.source)}
+                </span>
+              ),
+            },
+            {
+              key: "status",
+              header: "الحالة",
+              className: "text-start text-xs",
+              cell: (entry) =>
+                entry.hosted ? (
+                  <span className="font-semibold text-primary">مستضاف · {mb(entry.size)}</span>
+                ) : (
+                  <span className="text-soft">مطلوب</span>
+                ),
+            },
+            {
+              key: "file",
+              header: "الملف",
+              className: "text-start",
+              cell: (entry) => {
                 const key = rowKey("specialty", entry.id, entry.linkIndex);
                 return (
-                  <tr key={key} className="border-t border-line align-middle">
-                    <td className="py-2 pl-2 text-soft">{index + 1}</td>
-                    <td className="py-2 pl-2" dir="ltr">{entry.code} #{entry.linkIndex + 1}</td>
-                    <td className="py-2 pl-2 text-xs text-soft" dir="ltr">{host(entry.source)}</td>
-                    <td className="py-2 pl-2 text-xs">
-                      {entry.hosted ? <span className="font-semibold text-primary">مستضاف · {mb(entry.size)}</span> : <span className="text-soft">مطلوب</span>}
-                    </td>
-                    <td className="py-2 pl-2">
-                      <input
-                        type="file"
-                        aria-label={`ملف ${entry.code} ${entry.linkIndex + 1}`}
-                        onChange={(event) => pick(key, event)}
-                        className="w-full text-xs"
-                        disabled={entry.hosted || busy === key}
-                      />
-                    </td>
-                    <td className="py-2">
-                      <button
-                        type="button"
-                        disabled={entry.hosted || busy === key || !files[key]}
-                        onClick={() => void upload("specialty", entry.id, entry.linkIndex)}
-                        className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
-                      >
-                        {busy === key ? "جارٍ…" : "رفع"}
-                      </button>
-                    </td>
-                  </tr>
+                  <input
+                    type="file"
+                    aria-label={`ملف ${entry.code} ${entry.linkIndex + 1}`}
+                    onChange={(event) => pick(key, event)}
+                    className="w-full text-xs"
+                    disabled={entry.hosted || busy === key}
+                  />
                 );
-              })}
-            </tbody>
-          </table>
-        </div>
+              },
+            },
+            {
+              key: "actions",
+              header: "",
+              className: "text-center",
+              cell: (entry) => {
+                const key = rowKey("specialty", entry.id, entry.linkIndex);
+                return (
+                  <button
+                    type="button"
+                    disabled={entry.hosted || busy === key || !files[key]}
+                    onClick={() => void upload("specialty", entry.id, entry.linkIndex)}
+                    className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
+                  >
+                    {busy === key ? "جارٍ…" : "رفع"}
+                  </button>
+                );
+              },
+            },
+          ]}
+        />
       </section>
 
       <section className="mt-6 rounded-lg border border-line bg-white p-4">
         <h2 className="font-semibold text-ink">الأدلة البيداغوجية ({totals.guide})</h2>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-right text-xs text-soft">
-                <th className="py-2">الدليل</th>
-                <th className="py-2">الحالة</th>
-                <th className="py-2">الملف</th>
-                <th className="py-2"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {manifest.guideEntries.map((entry) => {
+        <DataTable
+          rows={manifest.guideEntries}
+          rowKey={(entry) => rowKey("guide", entry.id)}
+          pageSize={50}
+          maxHeight={480}
+          minWidth={560}
+          columns={[
+            {
+              key: "title",
+              header: "الدليل",
+              className: "text-start",
+              title: (entry) => entry.title || entry.fileName,
+              cell: (entry) => (
+                <span className="block truncate" dir="ltr">
+                  {entry.title || entry.fileName}
+                </span>
+              ),
+            },
+            {
+              key: "status",
+              header: "الحالة",
+              className: "text-start text-xs",
+              cell: (entry) =>
+                entry.hosted ? (
+                  <span className="font-semibold text-primary">مستضاف · {mb(entry.size)}</span>
+                ) : (
+                  <span className="text-soft">مطلوب</span>
+                ),
+            },
+            {
+              key: "file",
+              header: "الملف",
+              className: "text-start",
+              cell: (entry) => {
                 const key = rowKey("guide", entry.id);
                 return (
-                  <tr key={key} className="border-t border-line align-middle">
-                    <td className="py-2 pl-2" dir="ltr">{entry.title || entry.fileName}</td>
-                    <td className="py-2 pl-2 text-xs">
-                      {entry.hosted ? <span className="font-semibold text-primary">مستضاف · {mb(entry.size)}</span> : <span className="text-soft">مطلوب</span>}
-                    </td>
-                    <td className="py-2 pl-2">
-                      <input
-                        type="file"
-                        accept="application/pdf,.pdf"
-                        aria-label={`ملف ${entry.title}`}
-                        onChange={(event) => pick(key, event)}
-                        className="w-full text-xs"
-                        disabled={entry.hosted || busy === key}
-                      />
-                    </td>
-                    <td className="py-2">
-                      <button
-                        type="button"
-                        disabled={entry.hosted || busy === key || !files[key]}
-                        onClick={() => void upload("guide", entry.id)}
-                        className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
-                      >
-                        {busy === key ? "جارٍ…" : "رفع"}
-                      </button>
-                    </td>
-                  </tr>
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    aria-label={`ملف ${entry.title}`}
+                    onChange={(event) => pick(key, event)}
+                    className="w-full text-xs"
+                    disabled={entry.hosted || busy === key}
+                  />
                 );
-              })}
-            </tbody>
-          </table>
-        </div>
+              },
+            },
+            {
+              key: "actions",
+              header: "",
+              className: "text-center",
+              cell: (entry) => {
+                const key = rowKey("guide", entry.id);
+                return (
+                  <button
+                    type="button"
+                    disabled={entry.hosted || busy === key || !files[key]}
+                    onClick={() => void upload("guide", entry.id)}
+                    className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
+                  >
+                    {busy === key ? "جارٍ…" : "رفع"}
+                  </button>
+                );
+              },
+            },
+          ]}
+        />
       </section>
     </main>
   );

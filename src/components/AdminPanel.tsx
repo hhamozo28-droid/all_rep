@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SpecialtyTrackAdmin from "@/components/SpecialtyTrackAdmin";
+import DataTable from "@/components/admin/DataTable";
 import { ApiError, api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { CHUNK_SIZE, MAX_DIRECT_UPLOAD, MAX_GUIDE_FILE_BYTES, MAX_LESSON_FILE_BYTES } from "@/lib/uploadLimits";
@@ -885,33 +886,55 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
             ) : guides.length === 0 ? (
               <p className="mt-3 text-sm text-soft">{t("adminGuidesNoFiles")}</p>
             ) : (
-              <div className="mt-3 overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-line text-right text-xs font-semibold text-soft">
-                      <th className="py-2 pl-3 font-medium">{t("adminGuidesPath")}</th>
-                      <th className="py-2 text-center font-medium">{t("name")}</th>
-                      <th className="py-2 text-center font-medium">{t("size")}</th>
-                      <th className="py-2 pl-3 font-medium">{t("adminTableActions")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {guides.map((g) => (
-                      <tr key={g.id} className="border-t border-line">
-                        <td className="py-2 pl-3 text-ink" dir="ltr" title={g.path}>{g.path}</td>
-                        <td className="py-2 text-center text-soft">{g.title}</td>
-                        <td className="py-2 text-center text-soft">{n(g.size)}</td>
-                        <td className="py-2 pl-3 text-end">
-                          <button type="button" onClick={() => setGuideDeleteTarget(g.id)} disabled={guideDeleteBusy}
-                            className="font-medium text-danger hover:underline disabled:opacity-50">
-                            {t("adminGuidesDeleteOk")}
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DataTable
+                rows={guides}
+                rowKey={(g) => g.id}
+                pageSize={50}
+                maxHeight={520}
+                minWidth={560}
+                emptyLabel={t("adminGuidesNoFiles")}
+                columns={[
+                  {
+                    key: "path",
+                    header: t("adminGuidesPath"),
+                    className: "text-start",
+                    title: (g) => g.path,
+                    cell: (g) => (
+                      <span className="block truncate font-mono text-xs" dir="ltr">
+                        {g.path}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "name",
+                    header: t("name"),
+                    className: "text-center",
+                    title: (g) => g.title,
+                    cell: (g) => <span className="block truncate">{g.title}</span>,
+                  },
+                  {
+                    key: "size",
+                    header: t("size"),
+                    className: "text-center",
+                    cell: (g) => n(g.size),
+                  },
+                  {
+                    key: "actions",
+                    header: t("adminTableActions"),
+                    className: "text-end",
+                    cell: (g) => (
+                      <button
+                        type="button"
+                        onClick={() => setGuideDeleteTarget(g.id)}
+                        disabled={guideDeleteBusy}
+                        className="font-medium text-danger hover:underline disabled:opacity-50"
+                      >
+                        {t("adminGuidesDeleteOk")}
+                      </button>
+                    ),
+                  },
+                ]}
+              />
             )}
             {guideDeleteTarget && (
               <ConfirmDialog
@@ -1171,109 +1194,131 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                 aria-label={t("search")}
                 className="mt-3 w-full rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-primary"
               />
-              <div className="mt-2 overflow-x-auto">
-                <table className="w-full table-auto text-sm">
-                  <thead>
-                    <tr className="border-b border-line text-center text-xs font-semibold text-soft">
-                      <th className="px-2 py-2 font-medium">
-                        <button type="button" onClick={() => toggleUserSort("email")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                          {t("email")} {userSort.key === "email" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
-                        </button>
-                      </th>
-                      <th className="px-2 py-2 font-medium">
-                        <button type="button" onClick={() => toggleUserSort("createdAt")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                          {t("registrationDate")} {userSort.key === "createdAt" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
-                        </button>
-                      </th>
-                      <th className="px-2 py-2 font-medium">{t("adminTablePassword")}</th>
-                      <th className="px-2 py-2 font-medium">
-                        <button type="button" onClick={() => toggleUserSort("downloads")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                          {t("adminTableDownloads")} {userSort.key === "downloads" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
-                        </button>
-                      </th>
-                      <th className="px-2 py-2 font-medium">{t("adminLimit")}</th>
-                      <th className="px-2 py-2 font-medium">{t("adminTableActions")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredUsers.map((row) => (
-                      <tr
-                        key={row.id}
-                        onClick={() => setSelectedUser(row.id)}
-                        className={`cursor-pointer border-t border-line ${selectedUser === row.id ? "bg-primary-soft font-medium" : "odd:bg-paper/40 even:bg-white hover:bg-primary-soft"}`}
+              <DataTable
+                rows={filteredUsers}
+                rowKey={(row) => row.id}
+                pageSize={50}
+                maxHeight={560}
+                minWidth={760}
+                onRowClick={(row) => setSelectedUser(row.id)}
+                isRowSelected={(row) => selectedUser === row.id}
+                emptyLabel={
+                  accountsTab === "requests"
+                    ? t("adminNoRequests")
+                    : accountsTab === "archived"
+                      ? t("adminNoArchived")
+                      : t("tableEmpty")
+                }
+                columns={[
+                  {
+                    key: "email",
+                    header: (
+                      <button type="button" onClick={() => toggleUserSort("email")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
+                        {t("email")} {userSort.key === "email" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                      </button>
+                    ),
+                    className: "text-center",
+                    title: (row) => row.email,
+                    cell: (row) => (
+                      <span className="flex items-center justify-center gap-1.5">
+                        <span className="truncate">{row.email}</span>
+                        {row.deletedAt && (
+                          <span className="shrink-0 rounded-full bg-danger-soft px-1.5 py-0.5 text-[10px] font-semibold text-danger">
+                            {t("adminDeletedSelf")}
+                          </span>
+                        )}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "createdAt",
+                    header: (
+                      <button type="button" onClick={() => toggleUserSort("createdAt")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
+                        {t("registrationDate")} {userSort.key === "createdAt" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                      </button>
+                    ),
+                    className: "text-center text-xs",
+                    cell: (row) => (
+                      <span dir="ltr">
+                        {new Date(row.createdAt).toLocaleDateString("en-GB").replace(/\//g, "-")}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "password",
+                    header: t("adminTablePassword"),
+                    className: "text-center font-mono text-xs",
+                    title: (row) => row.passwordHash,
+                    cell: (row) => <span dir="ltr">{row.plainPassword ?? "—"}</span>,
+                  },
+                  {
+                    key: "downloads",
+                    header: (
+                      <button type="button" onClick={() => toggleUserSort("downloads")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
+                        {t("adminTableDownloads")} {userSort.key === "downloads" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                      </button>
+                    ),
+                    className: "text-center",
+                    cell: (row) => n(row.downloads),
+                  },
+                  {
+                    key: "limit",
+                    header: t("adminLimit"),
+                    className: "text-center",
+                    cell: (row) => (
+                      <select
+                        value={row.downloadLimit ?? ""}
+                        onChange={(event) => setLimit(row.id, event.target.value === "" ? null : Number(event.target.value))}
+                        disabled={row.deletedAt !== null || limitBusy === row.id}
+                        aria-label={t("adminLimit")}
+                        className="w-full rounded-md border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-primary disabled:opacity-50"
                       >
-                        <td className="max-w-[16rem] break-words px-2 py-2 text-center text-ink">
-                          {row.email}
-                          {row.deletedAt && (
-                            <span className="ms-2 rounded-full bg-danger-soft px-2 py-0.5 text-[10px] font-semibold text-danger">
-                              {t("adminDeletedSelf")}
-                            </span>
-                          )}
-                        </td>
-                        <td className="break-all px-2 py-2 text-center text-xs text-soft" dir="ltr">
-                          {new Date(row.createdAt).toLocaleDateString("en-GB").replace(/\//g, "-")}
-                        </td>
-                        <td className="break-all px-2 py-2 text-center font-mono text-xs text-soft" dir="ltr" title={row.passwordHash}>
-                          {row.plainPassword ?? "—"}
-                        </td>
-                        <td className="py-2 text-center text-soft">{n(row.downloads)}</td>
-                        <td className="py-2 text-center">
-                          <select
-                            value={row.downloadLimit ?? ""}
-                            onChange={(event) => setLimit(row.id, event.target.value === "" ? null : Number(event.target.value))}
-                            disabled={row.deletedAt !== null || limitBusy === row.id}
-                            aria-label={t("adminLimit")}
-                            className="w-full rounded-md border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-primary disabled:opacity-50"
+                        <option value="">{t("adminLimitUnlimited")}</option>
+                        <option value="3">{t("adminLimit3")}</option>
+                        <option value="10">{t("adminLimit10")}</option>
+                        <option value="20">{t("adminLimit20")}</option>
+                        <option value="50">{t("adminLimit50")}</option>
+                        <option value="150">{t("adminLimit150")}</option>
+                      </select>
+                    ),
+                  },
+                  {
+                    key: "actions",
+                    header: t("adminTableActions"),
+                    className: "text-center",
+                    cell: (row) => (
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        {!row.approved && row.deletedAt === null && (
+                          <button
+                            type="button"
+                            onClick={() => void approveAccount(row.id)}
+                            disabled={approveBusy === row.id}
+                            className="font-semibold text-success hover:underline disabled:opacity-50"
                           >
-                            <option value="">{t("adminLimitUnlimited")}</option>
-                            <option value="3">{t("adminLimit3")}</option>
-                            <option value="10">{t("adminLimit10")}</option>
-                            <option value="20">{t("adminLimit20")}</option>
-                            <option value="50">{t("adminLimit50")}</option>
-                            <option value="150">{t("adminLimit150")}</option>
-                          </select>
-                        </td>
-                        <td className="px-2 py-2">
-                          <div className="flex flex-wrap items-center justify-center gap-2">
-                            {!row.approved && row.deletedAt === null && (
-                              <button
-                                type="button"
-                                onClick={() => void approveAccount(row.id)}
-                                disabled={approveBusy === row.id}
-                                className="font-semibold text-success hover:underline disabled:opacity-50"
-                              >
-                                {t("approveAccount")}
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => setBlockTarget({ id: row.id, blocked: !row.blocked })}
-                              disabled={row.deletedAt !== null || blockBusy === row.id}
-                              className="font-medium text-primary hover:underline disabled:opacity-50"
-                            >
-                              {row.blocked ? t("adminUnblock") : t("adminBlock")}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setDeleteTarget(row.id)}
-                              disabled={deleteBusy}
-                              className="font-medium text-danger hover:underline disabled:opacity-50"
-                            >
-                              {t("adminDelete")}
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {filteredUsers.length === 0 && accountsTab === "requests" && (
-                  <p className="mt-2 text-sm text-soft">{t("adminNoRequests")}</p>
-                )}
-                {filteredUsers.length === 0 && accountsTab === "archived" && (
-                  <p className="mt-2 text-sm text-soft">{t("adminNoArchived")}</p>
-                )}
-              </div>
+                            {t("approveAccount")}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setBlockTarget({ id: row.id, blocked: !row.blocked })}
+                          disabled={row.deletedAt !== null || blockBusy === row.id}
+                          className="font-medium text-primary hover:underline disabled:opacity-50"
+                        >
+                          {row.blocked ? t("adminUnblock") : t("adminBlock")}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(row.id)}
+                          disabled={deleteBusy}
+                          className="font-medium text-danger hover:underline disabled:opacity-50"
+                        >
+                          {t("adminDelete")}
+                        </button>
+                      </div>
+                    ),
+                  },
+                ]}
+              />
               </>
               )}
               {approvedMsg && (
