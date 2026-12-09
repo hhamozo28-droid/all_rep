@@ -148,7 +148,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
   const [guides, setGuides] = useState<AdminGuideRow[] | null>(null);
   const [guideFiles, setGuideFiles] = useState<File[]>([]);
   const [guideProgress, setGuideProgress] = useState(0);
-  const [uploadKind, setUploadKind] = useState<"links" | "guide">("links");
+  const [uploadKind, setUploadKind] = useState<"links" | "guide" | "program">("links");
   const [defaultTrack, setDefaultTrack] = useState("");
   const [guideUploading, setGuideUploading] = useState(false);
   const [guideAdded, setGuideAdded] = useState(false);
@@ -667,7 +667,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
           ? [stat(
               t("adminStatsTopSpecialty"),
               <>
-                {`${stats.topSpecialty.code} — ${stats.topSpecialty.name} (`}
+                {`${stats.topSpecialty.code} ÔÇö ${stats.topSpecialty.name} (`}
                 <b className="font-semibold text-danger">{n(stats.topSpecialty.downloads)}</b>
                 {")"}
               </>,
@@ -686,7 +686,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
       ]
     : [];
 
-  const switchUploadKind = (kind: "links" | "guide") => {
+  const switchUploadKind = (kind: "links" | "guide" | "program") => {
     setUploadKind(kind);
     setPublished(null);
     setErrorKey("");
@@ -787,11 +787,20 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
               >
                 {t("adminUploadKindGuide")}
               </button>
-
+              <button
+                type="button"
+                aria-pressed={uploadKind === "program"}
+                onClick={() => switchUploadKind("program")}
+                className={uploadKind === "program"
+                  ? "rounded-md bg-primary px-4 py-2.5 font-semibold text-white"
+                  : "rounded-md border border-line bg-card px-4 py-2.5 font-semibold text-primary hover:bg-paper"}
+              >
+                {t("adminUploadKindProgram")}
+              </button>
             </div>
           </section>
 
-          <ProgramsAdminUpload />
+          {uploadKind === "program" && <ProgramsAdminUpload />}
 
           {uploadKind === "links" && (
           <section className="rounded-lg border border-line bg-card p-4">
@@ -833,7 +842,12 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
           </section>
           )}
 
-          <SpecialtyTrackAdmin />
+          <details className="rounded-lg border border-line bg-card p-4">
+            <summary className="cursor-pointer select-none font-semibold text-ink">{t("trackAdminTitle")}</summary>
+            <div className="mt-3">
+              <SpecialtyTrackAdmin />
+            </div>
+          </details>
 
           {uploadKind === "guide" && (
           <section className="rounded-lg border border-line bg-card p-4">
@@ -951,7 +965,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                 <p className="mt-3 text-sm text-soft">
                   {statItems.map((item, i) => (
                     <span key={i}>
-                      {i > 0 ? " · " : null}
+                      {i > 0 ? " ┬À " : null}
                       {item.label} {item.value}
                     </span>
                   ))}
@@ -999,7 +1013,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                   className="variable-input mt-1 w-full rounded-md border border-line px-3 py-2 text-sm outline-none focus:border-primary"
                 />
               </label>
-              <p className="variable-hint">{t("variableHint")}: {'{email}'} · {'{limit}'}</p>
+              <p className="variable-hint">{t("variableHint")}: {'{email}'} ┬À {'{limit}'}</p>
 
               <label className="mt-3 flex items-center gap-2 text-sm font-medium text-ink">
                 <input
@@ -1110,7 +1124,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                 <button type="submit" disabled={notifyBusy || !notifyMessage.trim()} className={buttonClass}>
                   {notifyBusy ? t("loading") : t("sendNotification")}
                 </button>
-                {notifySent && <p className="text-sm text-success">✓</p>}
+                {notifySent && <p className="text-sm text-success">Ô£ô</p>}
               </form>
 
               <form onSubmit={addAccount} className="mt-3 space-y-3">
@@ -1209,7 +1223,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     key: "email",
                     header: (
                       <button type="button" onClick={() => toggleUserSort("email")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                        {t("email")} {userSort.key === "email" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                        {t("email")} {userSort.key === "email" ? (userSort.dir === "asc" ? "Ôåæ" : "Ôåô") : ""}
                       </button>
                     ),
                     className: "text-center",
@@ -1229,7 +1243,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     key: "createdAt",
                     header: (
                       <button type="button" onClick={() => toggleUserSort("createdAt")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                        {t("registrationDate")} {userSort.key === "createdAt" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                        {t("registrationDate")} {userSort.key === "createdAt" ? (userSort.dir === "asc" ? "Ôåæ" : "Ôåô") : ""}
                       </button>
                     ),
                     className: "text-center text-xs",
@@ -1244,13 +1258,13 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     header: t("adminTablePassword"),
                     className: "text-center font-mono text-xs",
                     title: (row) => row.passwordHash,
-                    cell: (row) => <span dir="ltr">{row.plainPassword ?? "—"}</span>,
+                    cell: (row) => <span dir="ltr">{row.plainPassword ?? "ÔÇö"}</span>,
                   },
                   {
                     key: "downloads",
                     header: (
                       <button type="button" onClick={() => toggleUserSort("downloads")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                        {t("adminTableDownloads")} {userSort.key === "downloads" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                        {t("adminTableDownloads")} {userSort.key === "downloads" ? (userSort.dir === "asc" ? "Ôåæ" : "Ôåô") : ""}
                       </button>
                     ),
                     className: "text-center",
@@ -1317,7 +1331,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
               </>
               )}
               {approvedMsg && (
-                <p className="mt-3 text-sm text-success">{t("approveAccount")} ✓</p>
+                <p className="mt-3 text-sm text-success">{t("approveAccount")} Ô£ô</p>
               )}
               {deletedMsg && (
                 <p className="mt-3 text-sm text-success">{t("adminDeleted")}</p>
