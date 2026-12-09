@@ -24,18 +24,19 @@ const sectorOf = (code: string) => (code.match(/^[A-Za-z]+/) || [])[0] || "";
 const trackOf = (item: { code: string; track?: string | null }): TrackKey =>
   normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
 
-export default function Home({ published = false, welcome = false }: { published?: boolean; welcome?: boolean }) {
+export default function Home({ published = false, welcome = false, isAdmin = false }: { published?: boolean; welcome?: boolean; isAdmin?: boolean }) {
   const router = useRouter();
   const { t, locale } = useI18n();
   const [state, setState] = useState<State>({ status: "loading" });
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackKey | "all">("all");
-  const [tab, setTab] = useState<"competencies" | "specialties" | "guides">("specialties");
+  const [tab, setTab] = useState<"programs" | "specialties" | "guides">("specialties");
 
   useEffect(() => {
     if (location.hash === "#guides") setTab("guides");
     else if (location.hash === "#lessons") setTab("specialties");
+    else if (location.hash === "#programs") setTab("programs");
   }, []);
 
   const load = useCallback(async () => {
@@ -224,13 +225,13 @@ export default function Home({ published = false, welcome = false }: { published
           className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "guides" ? "border-amber-600 bg-amber-50 text-amber-700" : "border-transparent text-amber-700/70 hover:border-amber-200 hover:bg-amber-50/60 hover:text-amber-700"}`}
           onClick={() => { setTab("guides"); location.hash = "#guides"; }}>{t("guidesTab")}</button>
         <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
-        <button type="button" role="tab" aria-selected={tab === "competencies"}
-          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "competencies" ? "border-violet-600 bg-violet-50 text-violet-700" : "border-transparent text-violet-700/70 hover:border-violet-200 hover:bg-violet-50/60 hover:text-violet-700"}`}
-          onClick={() => setTab("competencies")}>{t("competenciesTab")}</button>
+        <button type="button" role="tab" aria-selected={tab === "programs"}
+          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "programs" ? "border-violet-600 bg-violet-50 text-violet-700" : "border-transparent text-violet-700/70 hover:border-violet-200 hover:bg-violet-50/60 hover:text-violet-700"}`}
+          onClick={() => setTab("programs")}>{t("programsTab")}</button>
       </div>
 
-      {tab === "competencies" ? (
-        <CompetenciesTab />
+      {tab === "programs" ? (
+        <CompetenciesTab isAdmin={isAdmin} />
       ) : tab === "specialties" ? (
         data.items.length === 0 ? (
           <p className="rounded-lg border border-line bg-white p-5 text-sm text-soft">{t("emptyTitle")}</p>

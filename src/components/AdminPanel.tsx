@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SpecialtyTrackAdmin from "@/components/SpecialtyTrackAdmin";
+import ProgramsAdminUpload from "@/components/admin/ProgramsAdminUpload";
 import DataTable from "@/components/admin/DataTable";
 import { ApiError, api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
@@ -790,13 +791,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
             </div>
           </section>
 
-          <section className="rounded-lg border border-primary bg-primary-soft p-4">
-            <h2 className="font-semibold text-primary-deep">{t("competenciesArchiveTitle")}</h2>
-            <p className="mt-1 text-sm text-ink">{t("competenciesArchiveHint")}</p>
-            <p className="mt-2 rounded-md bg-white px-3 py-2 font-mono text-xs text-soft" dir="ltr">
-              {COMPETENCIES_ARCHIVE_ITEM}
-            </p>
-          </section>
+          <ProgramsAdminUpload />
 
           {uploadKind === "links" && (
           <section className="rounded-lg border border-line bg-card p-4">

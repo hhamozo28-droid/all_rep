@@ -1,0 +1,66 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { sql } from "drizzle-orm";
+import { ADMIN_COOKIE, isAuthorizedAdmin } from "@/lib/admin-auth";
+import { adminResponseHeaders, rejectCrossOriginWrite } from "@/lib/admin-http";
+import { db } from "@/db";
+import { isArchiveConfigured, uploadToArchive } from "@/lib/archiveUpload";
+import {
+  PROGRAMS_ARCHIVE_ITEM,
+  ensureTrainingProgramsTable,
+  extractProgramCode,
+  programKindFromText,
+} from "@/lib/trainingPrograms";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+const MAX_SIZE = 15 * 1024 * 1024;
+const fail = (error: string, status: number) =>
+  NextResponse.json({ error }, { status, headers: adminResponseHeaders });
+
+export async function POST(request: Request) {
+  const forbidden = rejectCrossOriginWrite(request);
+  if (forbidden) return forbidden;
+  if (!isAuthorizedAdmin((await cookies()).get(ADMIN_COOKIE)?.value)) return fail("unauthorized", 401);
+  if (!isArchiveConfigured()) return fail("archive-not-configured", 503);
+
+  const form = await request.formData().catch(() => null);
+  if (!form) return fail("bad-request", 400);
+  const file = form.get("file");
+  if (!(file instanceof File) || !/\.pdf$/i.test(file.name)) return fail("bad-file", 400);
+  if (file.size === 0) return fail("empty-file", 400);
+  if (file.size > MAX_SIZE) return fail("file-too-big", 413);
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  if (buffer.subarray(0, 5).toString("latin1") !== "%PDF-") return fail("bad-file", 400);
+
+  const code = extractProgramCode(file.name);
+  if (!code) return fail("no-code", 400);
+
+  const kind = programKindFromText(String(form.get("kind") ?? ""));
+  const safeCode = code.replace(/\s+/g, "");
+  const safeName = file.name.replace(/[^\w.\-]+/g, "_");
+  const key = `programs/${kind}/${safeCode}/${code}_${safeName}`;
+
+  let uploaded: { url: string };
+  try {
+    uploaded = await uploadToArchive(PROGRAMS_ARCHIVE_ITEM, key, buffer, "application/pdf");
+  } catch {
+    return fail("archive-upload-failed", 502);
+  }
+
+  try {
+    await ensureTrainingProgramsTable();
+    const result = await db.execute(sql`
+      INSERT INTO training_programs (code, title, kind, file_name, archive_path, archive_url, size)
+      VALUES (${code}, ${code}, ${kind}, ${file.name}, ${key}, ${uploaded.url}, ${buffer.length})
+      RETURNING id
+    `);
+    const id = (result as unknown as { rows?: { id: string }[] }).rows?.[0]?.id ?? null;
+    return NextResponse.json({ ok: true, id, code, kind, url: uploaded.url }, { headers: adminResponseHeaders });
+  } catch {
+    return fail("internal", 500);
+  }
+}
