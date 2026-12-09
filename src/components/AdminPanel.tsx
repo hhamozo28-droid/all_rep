@@ -667,7 +667,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
           ? [stat(
               t("adminStatsTopSpecialty"),
               <>
-                {`${stats.topSpecialty.code} ÔÇö ${stats.topSpecialty.name} (`}
+                {`${stats.topSpecialty.code} — ${stats.topSpecialty.name} (`}
                 <b className="font-semibold text-danger">{n(stats.topSpecialty.downloads)}</b>
                 {")"}
               </>,
@@ -965,7 +965,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                 <p className="mt-3 text-sm text-soft">
                   {statItems.map((item, i) => (
                     <span key={i}>
-                      {i > 0 ? " ┬À " : null}
+                      {i > 0 ? " · " : null}
                       {item.label} {item.value}
                     </span>
                   ))}
@@ -1013,7 +1013,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                   className="variable-input mt-1 w-full rounded-md border border-line px-3 py-2 text-sm outline-none focus:border-primary"
                 />
               </label>
-              <p className="variable-hint">{t("variableHint")}: {'{email}'} ┬À {'{limit}'}</p>
+              <p className="variable-hint">{t("variableHint")}: {'{email}'} · {'{limit}'}</p>
 
               <label className="mt-3 flex items-center gap-2 text-sm font-medium text-ink">
                 <input
@@ -1124,7 +1124,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                 <button type="submit" disabled={notifyBusy || !notifyMessage.trim()} className={buttonClass}>
                   {notifyBusy ? t("loading") : t("sendNotification")}
                 </button>
-                {notifySent && <p className="text-sm text-success">Ô£ô</p>}
+                {notifySent && <p className="text-sm text-success">✓</p>}
               </form>
 
               <form onSubmit={addAccount} className="mt-3 space-y-3">
@@ -1223,7 +1223,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     key: "email",
                     header: (
                       <button type="button" onClick={() => toggleUserSort("email")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                        {t("email")} {userSort.key === "email" ? (userSort.dir === "asc" ? "Ôåæ" : "Ôåô") : ""}
+                        {t("email")} {userSort.key === "email" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
                       </button>
                     ),
                     className: "text-center",
@@ -1243,7 +1243,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     key: "createdAt",
                     header: (
                       <button type="button" onClick={() => toggleUserSort("createdAt")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                        {t("registrationDate")} {userSort.key === "createdAt" ? (userSort.dir === "asc" ? "Ôåæ" : "Ôåô") : ""}
+                        {t("registrationDate")} {userSort.key === "createdAt" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
                       </button>
                     ),
                     className: "text-center text-xs",
@@ -1258,13 +1258,13 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     header: t("adminTablePassword"),
                     className: "text-center font-mono text-xs",
                     title: (row) => row.passwordHash,
-                    cell: (row) => <span dir="ltr">{row.plainPassword ?? "ÔÇö"}</span>,
+                    cell: (row) => <span dir="ltr">{row.plainPassword ?? "—"}</span>,
                   },
                   {
                     key: "downloads",
                     header: (
                       <button type="button" onClick={() => toggleUserSort("downloads")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
-                        {t("adminTableDownloads")} {userSort.key === "downloads" ? (userSort.dir === "asc" ? "Ôåæ" : "Ôåô") : ""}
+                        {t("adminTableDownloads")} {userSort.key === "downloads" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
                       </button>
                     ),
                     className: "text-center",
@@ -1331,7 +1331,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
               </>
               )}
               {approvedMsg && (
-                <p className="mt-3 text-sm text-success">{t("approveAccount")} Ô£ô</p>
+                <p className="mt-3 text-sm text-success">{t("approveAccount")} ✓</p>
               )}
               {deletedMsg && (
                 <p className="mt-3 text-sm text-success">{t("adminDeleted")}</p>
