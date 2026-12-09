@@ -62,7 +62,7 @@ function LoginForm() {
         <p className="mb-3 rounded-md bg-accent-soft p-3 text-sm text-ink" role="status">{t("idleLoggedOut")}</p>
       )}
 
-      <section className="relative rounded-lg border border-line bg-white p-5">
+      <section className="relative rounded-lg border border-line bg-white p-5 main-container">
         <h1 className="text-xl font-bold text-ink">{t("loginTitle")}</h1>
         <p className="mt-1 whitespace-pre-line text-sm text-soft">{t("loginBody")}</p>
         <form onSubmit={submit} className="mt-5 space-y-3">
