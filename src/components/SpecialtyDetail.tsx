@@ -193,35 +193,52 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
         )}
       </section>
 
-      <section id="other-links" className="scroll-mt-4 rounded-lg border border-line bg-white p-5">
-        <h2 className="font-semibold text-ink">{ot.otherLinksTitle}</h2>
-        <p className="mt-1 text-sm text-soft">{ot.otherLinksHint}</p>
-        {otherLinks.length === 0 ? (
-          <p className="mt-3 text-sm text-soft">{ot.otherLinksEmpty}</p>
-        ) : archivedEntries.length > 0 ? (
-          <>
-            {folders.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1.5 border-b border-line" role="tablist">
-                {folders.map((folder) => (
-                  <button
-                    key={folder}
-                    type="button"
-                    role="tab"
-                    aria-selected={currentFolder === folder}
-                    onClick={() => setActiveFolder(folder)}
-                    className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${
-                      currentFolder === folder
-                        ? "border-primary text-ink"
-                        : "border-transparent text-soft hover:text-ink"
-                    }`}
-                  >
-                    {folder} ({number.format(otherLinks.filter((link) => link.folder === folder).length)})
-                  </button>
+      {otherLinks.length > 0 && (
+        <section id="other-links" className="scroll-mt-4 rounded-lg border border-line bg-white p-5">
+          <h2 className="font-semibold text-ink">{ot.otherLinksTitle}</h2>
+          <p className="mt-1 text-sm text-soft">{ot.otherLinksHint}</p>
+          {archivedEntries.length > 0 ? (
+            <>
+              {folders.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5 border-b border-line" role="tablist">
+                  {folders.map((folder) => (
+                    <button
+                      key={folder}
+                      type="button"
+                      role="tab"
+                      aria-selected={currentFolder === folder}
+                      onClick={() => setActiveFolder(folder)}
+                      className={`rounded-t-lg border-b-2 pb-2 text-sm font-medium ${
+                        currentFolder === folder
+                          ? "border-primary text-ink"
+                          : "border-transparent text-soft hover:text-ink"
+                      }`}
+                    >
+                      {folder} ({number.format(otherLinks.filter((link) => link.folder === folder).length)})
+                    </button>
+                  ))}
+                </div>
+              )}
+              <ol className="mt-3 divide-y divide-line">
+                {shownEntries.map(({ link, index }) => (
+                  <li key={`${link.url}-${index}`} className="flex items-center justify-between gap-3 py-3">
+                    <span className="min-w-0 truncate text-sm text-soft" dir="auto">
+                      {linkLabel(link)}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {openAction(item.id, index)}
+                      {downloadAction(item.id, index)}
+                    </div>
+                  </li>
                 ))}
-              </div>
-            )}
+              </ol>
+              {shownEntries.length === 0 && (
+                <p className="mt-3 text-sm text-soft">{ot.noFilesInFolder}</p>
+              )}
+            </>
+          ) : (
             <ol className="mt-3 divide-y divide-line">
-              {shownEntries.map(({ link, index }) => (
+              {archivedEntries.map(({ link, index }) => (
                 <li key={`${link.url}-${index}`} className="flex items-center justify-between gap-3 py-3">
                   <span className="min-w-0 truncate text-sm text-soft" dir="auto">
                     {linkLabel(link)}
@@ -233,29 +250,12 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
                 </li>
               ))}
             </ol>
-            {shownEntries.length === 0 && (
-              <p className="mt-3 text-sm text-soft">{ot.noFilesInFolder}</p>
-            )}
-          </>
-        ) : (
-          <ol className="mt-3 divide-y divide-line">
-            {archivedEntries.map(({ link, index }) => (
-              <li key={`${link.url}-${index}`} className="flex items-center justify-between gap-3 py-3">
-                <span className="min-w-0 truncate text-sm text-soft" dir="auto">
-                  {linkLabel(link)}
-                </span>
-                <div className="flex shrink-0 items-center gap-2">
-                  {openAction(item.id, index)}
-                  {downloadAction(item.id, index)}
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-        {otherLinks.length > 0 && archivedEntries.length === 0 && (
-          <p className="mt-3 text-sm text-soft">{ot.noFilesInFolder}</p>
-        )}
-      </section>
+          )}
+          {archivedEntries.length === 0 && (
+            <p className="mt-3 text-sm text-soft">{ot.noFilesInFolder}</p>
+          )}
+        </section>
+      )}
     </div>
   );
 }
