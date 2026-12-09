@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import { apiWithOffline, api } from "@/lib/client";
+import { apiWithOffline } from "@/lib/client";
 import { TRACK_KEYS } from "@/lib/specialtyTrack";
 import { useRouter } from "next/navigation";
 
@@ -24,8 +24,6 @@ export default function CompetenciesTab({ isAdmin = false }: { isAdmin?: boolean
   const [programs, setPrograms] = useState<ProgramItem[]>([]);
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState<"pe" | "peapp" | "all">("all");
-  const [importing, setImporting] = useState(false);
-  const [importError, setImportError] = useState<string | null>(null);
 
   const loadPrograms = useCallback(async () => {
     try {
@@ -51,83 +49,6 @@ export default function CompetenciesTab({ isAdmin = false }: { isAdmin?: boolean
       return matchesQuery && matchesKind;
     });
   }, [programs, query, kindFilter]);
-
-  const handleFileChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      const fileName = file.name;
-      let extractedCode = "";
-
-      const match = fileName.match(/^([A-Z]+\s*\d+)/i);
-      if (match) {
-        extractedCode = match[1].trim();
-      } else {
-        const fallbackMatch = fileName.match(/^([A-Z]+ \d+[A-Z0-9]*)/i);
-        if (fallbackMatch) {
-          extractedCode = fallbackMatch[1].trim();
-        }
-      }
-
-      setImportError(null);
-
-      const formData = new FormData();
-      formData.append("file", file);
-      const kind = extractedCode && /^PE/i.test(extractedCode) ? "pe" : "peapp";
-      formData.append("kind", kind);
-
-      importProgram(file, formData, extractedCode, event);
-    },
-    []
-  );
-
-  const importProgram = useCallback(
-    async (file: File, formData: FormData, extractedCode: string, event: React.ChangeEvent<HTMLInputElement>) => {
-      setImporting(true);
-      setImportError(null);
-
-      try {
-        const result: { ok: boolean; error?: string } = await api("/api/admin/programs/upload", {
-          method: "POST",
-          body: formData,
-        });
-
-        if (result.ok) {
-          await loadPrograms();
-          setQuery("");
-          const input = event.target;
-          if (input) {
-            input.value = "";
-          }
-          alert(t("uploadSuccess") || "تم الرفع بنجاح");
-        } else {
-          const errorMsg = result.error || t("uploadError") || "حدث خطأ أثناء الرفع";
-          setImportError(errorMsg);
-          alert(errorMsg);
-        }
-      } catch (error) {
-        setImportError(t("uploadError") || "حدث خطأ أثناء الرفع");
-        console.error("Import error:", error);
-        alert(t("uploadError") || "حدث خطأ أثناء الرفع");
-      } finally {
-        setImporting(false);
-      }
-    },
-    []
-  );
-
-  const deleteProgram = useCallback(async (id: string) => {
-    if (!confirm(t("confirmDelete") || "هل أنت متأكد من الحذف؟")) return;
-    try {
-      await api(`/api/admin/programs/${id}`, {
-        method: "DELETE",
-      });
-      await loadPrograms();
-    } catch (error) {
-      setImportError(t("deleteError") || "حدث خطأ أثناء الحذف");
-    }
-  }, []);
 
   return (
     <section className="rounded-lg border border-line bg-white p-5">
