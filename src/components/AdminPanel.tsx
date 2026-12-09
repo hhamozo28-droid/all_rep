@@ -148,7 +148,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
   const [guides, setGuides] = useState<AdminGuideRow[] | null>(null);
   const [guideFiles, setGuideFiles] = useState<File[]>([]);
   const [guideProgress, setGuideProgress] = useState(0);
-  const [uploadKind, setUploadKind] = useState<"links" | "guide">("links");
+  const [uploadKind, setUploadKind] = useState<"links" | "guide" | "program">("links");
   const [defaultTrack, setDefaultTrack] = useState("");
   const [guideUploading, setGuideUploading] = useState(false);
   const [guideAdded, setGuideAdded] = useState(false);
@@ -686,7 +686,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
       ]
     : [];
 
-  const switchUploadKind = (kind: "links" | "guide") => {
+  const switchUploadKind = (kind: "links" | "guide" | "program") => {
     setUploadKind(kind);
     setPublished(null);
     setErrorKey("");
@@ -787,11 +787,20 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
               >
                 {t("adminUploadKindGuide")}
               </button>
-
+              <button
+                type="button"
+                aria-pressed={uploadKind === "program"}
+                onClick={() => switchUploadKind("program")}
+                className={uploadKind === "program"
+                  ? "rounded-md bg-primary px-4 py-2.5 font-semibold text-white"
+                  : "rounded-md border border-line bg-card px-4 py-2.5 font-semibold text-primary hover:bg-paper"}
+              >
+                {t("adminUploadKindProgram")}
+              </button>
             </div>
           </section>
 
-          <ProgramsAdminUpload />
+          {uploadKind === "program" && <ProgramsAdminUpload />}
 
           {uploadKind === "links" && (
           <section className="rounded-lg border border-line bg-card p-4">
@@ -833,7 +842,12 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
           </section>
           )}
 
-          <SpecialtyTrackAdmin />
+          <details className="rounded-lg border border-line bg-card p-4">
+            <summary className="cursor-pointer select-none font-semibold text-ink">{t("trackAdminTitle")}</summary>
+            <div className="mt-3">
+              <SpecialtyTrackAdmin />
+            </div>
+          </details>
 
           {uploadKind === "guide" && (
           <section className="rounded-lg border border-line bg-card p-4">
