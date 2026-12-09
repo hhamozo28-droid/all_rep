@@ -7,14 +7,6 @@ import { useI18n } from "@/lib/i18n";
 const buttonClass =
   "w-full rounded-md bg-primary px-4 py-2.5 font-semibold text-white hover:bg-primary-deep disabled:opacity-50";
 
-const codeFromName = (name: string): string => {
-  const base = name.replace(/\.pdf$/i, "").trim();
-  const spaced = base.match(/^([A-Z]{2,6})\s*(\d{2,4})\b/i);
-  if (spaced) return `${spaced[1].toUpperCase()} ${spaced[2]}`;
-  const compact = base.match(/^([A-Z]{2,6}\d{2,4}[A-Z]?)\b/i);
-  return compact ? compact[1].toUpperCase() : "";
-};
-
 export default function ProgramsAdminUpload() {
   const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -22,9 +14,7 @@ export default function ProgramsAdminUpload() {
   const [kind, setKind] = useState<"pe" | "peapp">("pe");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState<{ code: string; url: string } | null>(null);
-
-  const code = file ? codeFromName(file.name) : "";
+  const [done, setDone] = useState<{ url: string } | null>(null);
 
   async function submit() {
     if (!file) return;
@@ -35,12 +25,12 @@ export default function ProgramsAdminUpload() {
       const form = new FormData();
       form.append("file", file);
       form.append("kind", kind);
-      const result = await api<{ ok: boolean; code?: string; url?: string }>(
+      const result = await api<{ ok: boolean; url?: string }>(
         "/api/admin/programs/upload",
         { method: "POST", body: form },
       );
       if (result.ok && result.url) {
-        setDone({ code: result.code ?? code, url: result.url });
+        setDone({ url: result.url });
         setFile(null);
         if (inputRef.current) inputRef.current.value = "";
       } else {
@@ -90,15 +80,14 @@ export default function ProgramsAdminUpload() {
       />
 
       {file && (
-        <p className="mt-2 text-xs text-soft">
-          {t("code")}: <span className="font-mono text-ink">{code || t("notUploaded")}</span>
+        <p className="mt-2 truncate text-xs text-soft" dir="auto">
+          {file.name}
         </p>
       )}
       {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
       {done && (
         <div role="status" className="mt-3 rounded-md bg-success-soft p-3 text-sm text-success">
           <p className="font-semibold">{t("uploadSuccess")}</p>
-          <p className="mt-1 font-mono text-xs" dir="ltr">{done.code}</p>
           <a href={done.url} target="_blank" rel="noopener noreferrer" className="mt-1 block truncate text-xs underline" dir="ltr">
             {done.url}
           </a>
