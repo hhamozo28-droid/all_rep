@@ -8,7 +8,6 @@ import { isArchiveConfigured, uploadToArchive } from "@/lib/archiveUpload";
 import {
   PROGRAMS_ARCHIVE_ITEM,
   ensureTrainingProgramsTable,
-  extractProgramCode,
   programKindFromText,
 } from "@/lib/trainingPrograms";
 
@@ -36,13 +35,10 @@ export async function POST(request: Request) {
   const buffer = Buffer.from(await file.arrayBuffer());
   if (buffer.subarray(0, 5).toString("latin1") !== "%PDF-") return fail("bad-file", 400);
 
-  const code = extractProgramCode(file.name);
-  if (!code) return fail("no-code", 400);
-
   const kind = programKindFromText(String(form.get("kind") ?? ""));
-  const safeCode = code.replace(/\s+/g, "");
+  const title = file.name.replace(/\.pdf$/i, "").trim() || file.name;
   const safeName = file.name.replace(/[^\w.\-]+/g, "_");
-  const key = `programs/${kind}/${safeCode}/${code}_${safeName}`;
+  const key = `programs/${kind}/${safeName}`;
 
   let uploaded: { url: string };
   try {
@@ -55,11 +51,11 @@ export async function POST(request: Request) {
     await ensureTrainingProgramsTable();
     const result = await db.execute(sql`
       INSERT INTO training_programs (code, title, kind, file_name, archive_path, archive_url, size)
-      VALUES (${code}, ${code}, ${kind}, ${file.name}, ${key}, ${uploaded.url}, ${buffer.length})
+      VALUES (${title}, ${title}, ${kind}, ${file.name}, ${key}, ${uploaded.url}, ${buffer.length})
       RETURNING id
     `);
     const id = (result as unknown as { rows?: { id: string }[] }).rows?.[0]?.id ?? null;
-    return NextResponse.json({ ok: true, id, code, kind, url: uploaded.url }, { headers: adminResponseHeaders });
+    return NextResponse.json({ ok: true, id, title, kind, url: uploaded.url }, { headers: adminResponseHeaders });
   } catch {
     return fail("internal", 500);
   }
