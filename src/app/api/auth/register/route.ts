@@ -7,7 +7,7 @@ import { ensureWelcomeColumn } from "@/lib/ensureWelcomeColumn";
 import { ensureDeletedAccountsTable } from "@/lib/accountDeletion";
 import { isLocale } from "@/lib/locales";
 import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email";
-import { checkRegistrationEmail, isValidEmailSyntax } from "@/lib/emailVerification";
+import { checkRegistrationEmail, isValidEmailSyntax, normalizeEmailAddress } from "@/lib/emailVerification";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       password?: string;
       language?: string;
     } | null;
-    const email = String(body?.email ?? "").trim().toLowerCase();
+    const email = normalizeEmailAddress(String(body?.email ?? ""));
     const password = String(body?.password ?? "");
     const language = isLocale(body?.language) ? body.language! : "ar";
 
@@ -35,15 +35,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "password-min" }, { status: 400 });
     }
 
-    const existing = await db.select({ id: profiles.id }).from(profiles).where(eq(profiles.email, email)).limit(1);
-    if (existing.length > 0) {
+    const registered = await db.select({ email: profiles.email }).from(profiles);
+    if (registered.some((row) => normalizeEmailAddress(row.email) === email)) {
       return NextResponse.json({ error: "email-exists" }, { status: 409 });
     }
     const [bounceRow] = await db.select().from(meta).where(eq(meta.key, "bouncedEmails")).limit(1);
     if (bounceRow?.value) {
       try {
         const bounced = JSON.parse(bounceRow.value) as string[];
-        if (bounced.some((item) => String(item).toLowerCase() === email)) {
+        if (bounced.some((item) => normalizeEmailAddress(String(item)) === email)) {
           return NextResponse.json({ error: "email-not-found" }, { status: 400 });
         }
       } catch {
@@ -51,8 +51,8 @@ export async function POST(req: Request) {
       }
     }
     await ensureDeletedAccountsTable();
-    const tombstone = await db.select({ email: deletedAccounts.email }).from(deletedAccounts).where(eq(deletedAccounts.email, email)).limit(1);
-    if (tombstone.length > 0) {
+    const tombstones = await db.select({ email: deletedAccounts.email }).from(deletedAccounts);
+    if (tombstones.some((row) => normalizeEmailAddress(row.email) === email)) {
       return NextResponse.json({ error: "email-exists" }, { status: 409 });
     }
 

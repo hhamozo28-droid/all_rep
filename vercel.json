@@ -1,3 +1,9 @@
 {
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ':!guides/'"
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ':!guides/'",
+  "crons": [
+    {
+      "path": "/api/cron/refresh-disposable-email-domains",
+      "schedule": "0 0 * * 0"
+    }
+  ]
 }
