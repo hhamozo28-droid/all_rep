@@ -32,6 +32,7 @@ type ProfileRow = {
   blocked: boolean;
   approved: boolean;
   emailCheck: RegistrationEmailCheck | null;
+  isDisposableDomain: boolean;
   downloads: number;
   downloadLimit: number | null;
   deletedAt: string | null;
@@ -636,6 +637,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
     } catch (cause) {
       const body = cause instanceof ApiError ? cause.body : null;
       const key = body?.error === "email-exists" ? "emailExists"
+        : body?.error === "email-disposable" ? "emailDisposable"
         : body?.error === "invalid-email" ? "invalidEmail"
         : body?.error === "email-not-real" ? "emailNotReal"
         : body?.error === "password-min" ? "passwordMin"
@@ -1262,15 +1264,19 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     className: "text-center",
                     cell: (row) => {
                       const check = row.emailCheck;
-                      if (!check) {
+                      const disposable = row.isDisposableDomain || check?.isDisposable === true;
+                      if (!check && !disposable) {
                         return <span className="text-xs text-soft" title={t("emailCheckHint")}>{t("emailCheckUnchecked")}</span>;
                       }
+                      const status = check?.status ?? "unknown";
+                      const labelKey = disposable ? "emailCheckRisky" : EMAIL_CHECK_LABEL_KEYS[status];
+                      const tone = disposable ? EMAIL_CHECK_TONE.risky : EMAIL_CHECK_TONE[status];
                       return (
                         <span
-                          className={`inline-flex max-w-32 items-center justify-center rounded-full px-2 py-1 text-[10px] font-semibold ${EMAIL_CHECK_TONE[check.status]}`}
-                          title={`${check.checkedAt} — ${t("emailCheckHint")}`}
+                          className={`inline-flex max-w-32 items-center justify-center rounded-full px-2 py-1 text-[10px] font-semibold ${tone}`}
+                          title={`${check?.checkedAt ?? ""} — ${t("emailCheckHint")}`.trim()}
                         >
-                          {t(EMAIL_CHECK_LABEL_KEYS[check.status])}
+                          {t(labelKey)}
                         </span>
                       );
                     },

@@ -59,6 +59,9 @@ export async function POST(req: Request) {
     // Registration remains open when DNS cannot answer. The result is saved
     // for administrator review; invalid syntax is rejected above.
     const emailCheck = await checkRegistrationEmail(email);
+    if (emailCheck.isDisposable) {
+      return NextResponse.json({ error: "email-disposable" }, { status: 400 });
+    }
 
     await db.insert(profiles).values({
       email,

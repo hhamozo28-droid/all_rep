@@ -216,7 +216,7 @@ export async function refreshDisposableEmailDomains(): Promise<number> {
   }
 }
 
-async function checkDisposableEmailDomain(email: string): Promise<boolean> {
+export async function checkDisposableEmailDomain(email: string): Promise<boolean> {
   const at = email.lastIndexOf("@");
   if (at < 0) return false;
   const domain = email.slice(at + 1);

@@ -6,6 +6,7 @@ import { adminResponseHeaders } from "@/lib/admin-http";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { ensureWelcomeColumn } from "@/lib/ensureWelcomeColumn";
+import { checkDisposableEmailDomain } from "@/lib/emailVerification";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +20,9 @@ export async function GET() {
     .select()
     .from(profiles)
     .orderBy(desc(profiles.createdAt), desc(profiles.email));
-  return NextResponse.json(rows, { headers: adminResponseHeaders });
+  const checkedRows = await Promise.all(rows.map(async (row) => ({
+    ...row,
+    isDisposableDomain: (await checkDisposableEmailDomain(row.email)) || row.emailCheck?.isDisposable === true,
+  })));
+  return NextResponse.json(checkedRows, { headers: adminResponseHeaders });
 }
