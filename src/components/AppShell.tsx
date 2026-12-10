@@ -70,14 +70,21 @@ export default function AppShell({ children, user }: Props) {
 
   const closeNotificationPopup = () => {
     if (!popupNotification) return;
-    setDismissedNotification(popupNotification.id);
+    const id = popupNotification.id;
+    setDismissedNotification(id);
     setPopupNotification(null);
-    void markNotificationsRead();
+    // The popup notification was just read: delete it from this account.
+    void markNotificationsRead(id);
   };
 
-  const markNotificationsRead = async () => {
+  const markNotificationsRead = async (notificationId?: string) => {
     try {
-      await fetch("/api/notifications/read", { method: "POST", credentials: "same-origin" });
+      await fetch("/api/notifications/read", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(notificationId ? { id: notificationId } : {}),
+      });
       await loadNotifications();
     } catch { /* offline */ }
   };
