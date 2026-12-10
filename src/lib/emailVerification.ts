@@ -18,7 +18,15 @@ export type RegistrationEmailCheck = {
 
 /** Open-source disposable/temporary providers, bundled locally; no paid API is used. */
 const DISPOSABLE_DOMAINS = new Set(
-  [...disposableDomains, ...wildcardDisposableDomains]
+  [
+    ...disposableDomains,
+    ...wildcardDisposableDomains,
+    // Common providers not present in every release of the open-source list.
+    "disposablemail.com",
+    "emailnator.com",
+    "fake-mail.com",
+    "temp-mail.io",
+  ]
     .map((domain) => domain.trim().toLowerCase().replace(/^\*\./, "").replace(/\.$/, ""))
     .filter(Boolean),
 );
