@@ -267,7 +267,7 @@ const ar: Record<string, string> = {
   unblockConfirm: "هل تريد إلغاء حظر هذا الحساب؟",
   registrationDate: "تاريخ التسجيل",
   adminEmailCheck: "فحص البريد",
-  emailCheckOk: "صيغة + MX سليمان",
+  emailCheckOk: "صيغة + MX سليمة",
   emailCheckRisky: "نطاق مؤقت",
   emailCheckInvalid: "غير صالح",
   emailCheckUnknown: "تعذّر الفحص",
