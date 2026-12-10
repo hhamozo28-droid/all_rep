@@ -7,10 +7,10 @@ import { ensureWelcomeColumn } from "@/lib/ensureWelcomeColumn";
 import { ensureDeletedAccountsTable } from "@/lib/accountDeletion";
 import { isLocale } from "@/lib/locales";
 import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email";
+import { checkRegistrationEmail, isValidEmailSyntax } from "@/lib/emailVerification";
 
 export const dynamic = "force-dynamic";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const runtime = "nodejs";
 
 /**
  * Public self-registration creates a *pending* account. No session is issued;
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const password = String(body?.password ?? "");
     const language = isLocale(body?.language) ? body.language! : "ar";
 
-    if (!EMAIL_RE.test(email)) {
+    if (!isValidEmailSyntax(email)) {
       return NextResponse.json({ error: "invalid-email" }, { status: 400 });
     }
     if (password.length < 6) {
@@ -56,6 +56,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "email-exists" }, { status: 409 });
     }
 
+    // Registration remains open when DNS cannot answer. The result is saved
+    // for administrator review; invalid syntax is rejected above.
+    const emailCheck = await checkRegistrationEmail(email);
+
     await db.insert(profiles).values({
       email,
       passwordHash: hashPassword(password),
@@ -63,6 +67,7 @@ export async function POST(req: Request) {
       language,
       approved: false,
       downloadLimit: 10,
+      emailCheck,
     });
     // Welcome email is best-effort: SMTP issues must never fail registration.
     if (isEmailConfigured()) {

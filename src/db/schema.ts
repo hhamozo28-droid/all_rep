@@ -12,6 +12,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import type { SpecialtyOtherLink } from "@/types/specialty";
+import type { RegistrationEmailCheck } from "@/lib/emailVerification";
 
 export const specialties = pgTable(
   "specialties",
@@ -104,6 +105,8 @@ export const profiles = pgTable("profiles", {
   downloadLimit: integer("download_limit"),
   // Set when a user has seen the admin's welcome message at login (once per account).
   welcomeShown: boolean("welcome_shown").notNull().default(false),
+  // Free registration checks: syntax, MX records and disposable-domain signal.
+  emailCheck: jsonb("email_check").$type<RegistrationEmailCheck>(),
   // New self-registered accounts wait for admin approval before they can sign in.
   approved: boolean("approved").notNull().default(true),
   // Self-deleted from the app: the row stays (admin keeps the credentials) but

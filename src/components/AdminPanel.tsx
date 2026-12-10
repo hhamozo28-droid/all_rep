@@ -12,6 +12,7 @@ import { CHUNK_SIZE, MAX_DIRECT_UPLOAD, MAX_GUIDE_FILE_BYTES, MAX_LESSON_FILE_BY
 import type { CatalogInfo } from "@/lib/seed";
 import { COMPETENCIES_ARCHIVE_ITEM } from "@/lib/archiveCompetencies";
 import { TRACK_KEYS, TRACK_META } from "@/lib/specialtyTrack";
+import type { RegistrationEmailCheck, RegistrationEmailCheckStatus } from "@/lib/emailVerification";
 
 interface Props {
   authorized: boolean;
@@ -30,6 +31,7 @@ type ProfileRow = {
   language: string;
   blocked: boolean;
   approved: boolean;
+  emailCheck: RegistrationEmailCheck | null;
   downloads: number;
   downloadLimit: number | null;
   deletedAt: string | null;
@@ -78,6 +80,21 @@ type AdminGuideRow = {
 };
 
 const buttonClass = "w-full rounded-md bg-primary px-4 py-2.5 font-semibold text-white hover:bg-primary-deep disabled:opacity-50";
+
+const EMAIL_CHECK_LABEL_KEYS: Record<RegistrationEmailCheckStatus, string> = {
+  ok: "emailCheckOk",
+  risky: "emailCheckRisky",
+  invalid: "emailCheckInvalid",
+  unknown: "emailCheckUnknown",
+};
+
+const EMAIL_CHECK_TONE: Record<RegistrationEmailCheckStatus, string> = {
+  ok: "bg-success-soft text-success",
+  risky: "bg-amber-100 text-amber-800",
+  invalid: "bg-danger-soft text-danger",
+  unknown: "bg-paper text-soft",
+};
+
 const fileErrors: Record<string, string> = {
   "bad-file": "badFile", "empty-file": "unreadable", unreadable: "unreadable",
   "file-too-big": "fileTooBig", "no-table": "noTable", "no-rows": "noRows",
@@ -1208,7 +1225,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                 rowKey={(row) => row.id}
                 pageSize={50}
                 maxHeight={560}
-                minWidth={760}
+                minWidth={880}
                 onRowClick={(row) => setSelectedUser(row.id)}
                 isRowSelected={(row) => selectedUser === row.id}
                 emptyLabel={
@@ -1238,6 +1255,25 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                         )}
                       </span>
                     ),
+                  },
+                  {
+                    key: "emailCheck",
+                    header: t("adminEmailCheck"),
+                    className: "text-center",
+                    cell: (row) => {
+                      const check = row.emailCheck;
+                      if (!check) {
+                        return <span className="text-xs text-soft" title={t("emailCheckHint")}>{t("emailCheckUnchecked")}</span>;
+                      }
+                      return (
+                        <span
+                          className={`inline-flex max-w-32 items-center justify-center rounded-full px-2 py-1 text-[10px] font-semibold ${EMAIL_CHECK_TONE[check.status]}`}
+                          title={`${check.checkedAt} — ${t("emailCheckHint")}`}
+                        >
+                          {t(EMAIL_CHECK_LABEL_KEYS[check.status])}
+                        </span>
+                      );
+                    },
                   },
                   {
                     key: "createdAt",
