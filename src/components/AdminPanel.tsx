@@ -23,6 +23,25 @@ interface Props {
 
 type Summary = { state: "loading" | "error" } | { state: "ready"; info: CatalogInfo };
 type Published = { count: number; version: number; warnings: string[] };
+type EmailCheckFilter = "all" | RegistrationEmailCheckStatus | "unchecked" | "disposable";
+
+function profileEmailCheckDisposable(row: ProfileRow): boolean {
+  return row.isDisposableDomain || row.emailCheck?.isDisposable === true;
+}
+
+function profileEmailCheckState(row: ProfileRow): RegistrationEmailCheckStatus | "unchecked" {
+  return row.emailCheck?.status ?? "unchecked";
+}
+
+function profileEmailCheckRank(row: ProfileRow): number {
+  const status = profileEmailCheckState(row);
+  if (status === "invalid") return 0;
+  if (status === "risky" || profileEmailCheckDisposable(row)) return 1;
+  if (status === "unknown") return 2;
+  if (status === "ok") return 3;
+  return 4;
+}
+
 type ProfileRow = {
   id: string;
   email: string;
@@ -159,7 +178,8 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
   const [published, setPublished] = useState<Published | null>(null);
   const [users, setUsers] = useState<ProfileRow[] | null>(null);
   const [userQuery, setUserQuery] = useState("");
-  const [userSort, setUserSort] = useState<{ key: "email" | "createdAt" | "downloads"; dir: "asc" | "desc" }>({ key: "createdAt", dir: "desc" });
+  const [emailCheckFilter, setEmailCheckFilter] = useState<EmailCheckFilter>("all");
+  const [userSort, setUserSort] = useState<{ key: "email" | "createdAt" | "downloads" | "emailCheck"; dir: "asc" | "desc" }>({ key: "createdAt", dir: "desc" });
   const [usersError, setUsersError] = useState(false);
   const [accountsTab, setAccountsTab] = useState<"accounts" | "requests" | "archived">("accounts");
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
@@ -234,13 +254,23 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
       : (users ?? []).filter((row) => row.approved && !row.blocked && row.deletedAt === null);
   const filteredUsers = tabUsers
     .filter((row) => row.email.toLowerCase().includes(userQuery.trim().toLowerCase()))
+    .filter((row) => {
+      if (emailCheckFilter === "all") return true;
+      if (emailCheckFilter === "disposable") return profileEmailCheckDisposable(row);
+      if (emailCheckFilter === "unchecked") return profileEmailCheckState(row) === "unchecked";
+      return profileEmailCheckState(row) === emailCheckFilter;
+    })
     .sort((a, b) => {
       const dir = userSort.dir === "asc" ? 1 : -1;
       if (userSort.key === "email") return a.email.localeCompare(b.email) * dir;
       if (userSort.key === "downloads") return (a.downloads - b.downloads) * dir;
+      if (userSort.key === "emailCheck") {
+        const ranked = (profileEmailCheckRank(a) - profileEmailCheckRank(b)) * dir;
+        return ranked || a.email.localeCompare(b.email);
+      }
       return (new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()) * dir;
     });
-  const toggleUserSort = (key: "email" | "createdAt" | "downloads") => {
+  const toggleUserSort = (key: "email" | "createdAt" | "downloads" | "emailCheck") => {
     setUserSort((prev) => prev.key === key
       ? { key, dir: prev.dir === "asc" ? "desc" : "asc" }
       : { key, dir: "asc" });
@@ -1214,14 +1244,30 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                   <span className="ms-1 rounded-full bg-danger-soft px-1.5 py-0.5 text-[10px] text-danger">{archivedUsers.length}</span>
                 </button>
               </div>
-              <input
-                type="search"
-                value={userQuery}
-                onChange={(event) => setUserQuery(event.target.value)}
-                placeholder={t("search")}
-                aria-label={t("search")}
-                className="mt-3 w-full rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-primary"
-              />
+              <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_220px]">
+                <input
+                  type="search"
+                  value={userQuery}
+                  onChange={(event) => setUserQuery(event.target.value)}
+                  placeholder={t("search")}
+                  aria-label={t("search")}
+                  className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-primary"
+                />
+                <select
+                  value={emailCheckFilter}
+                  onChange={(event) => setEmailCheckFilter(event.target.value as EmailCheckFilter)}
+                  aria-label={t("emailCheckFilter")}
+                  className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-primary"
+                >
+                  <option value="all">{t("emailCheckAll")}</option>
+                  <option value="ok">{t("emailCheckOk")}</option>
+                  <option value="risky">{t("emailCheckRisky")}</option>
+                  <option value="invalid">{t("emailCheckInvalid")}</option>
+                  <option value="unknown">{t("emailCheckUnknown")}</option>
+                  <option value="unchecked">{t("emailCheckUnchecked")}</option>
+                  <option value="disposable">{t("emailCheckDisposable")}</option>
+                </select>
+              </div>
               <DataTable
                 rows={filteredUsers}
                 rowKey={(row) => row.id}
@@ -1260,7 +1306,11 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                   },
                   {
                     key: "emailCheck",
-                    header: t("adminEmailCheck"),
+                    header: (
+                      <button type="button" onClick={() => toggleUserSort("emailCheck")} className="inline-flex items-center justify-center gap-1 hover:text-primary">
+                        {t("adminEmailCheck")} {userSort.key === "emailCheck" ? (userSort.dir === "asc" ? "↑" : "↓") : ""}
+                      </button>
+                    ),
                     className: "text-center",
                     cell: (row) => {
                       const check = row.emailCheck;
