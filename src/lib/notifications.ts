@@ -1,4 +1,4 @@
-import { desc, eq, isNull, or, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, notInArray, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { notificationReads, notifications } from "@/db/schema";
 
@@ -38,30 +38,50 @@ export type UserNotification = {
 
 export async function listNotifications(userId: string): Promise<UserNotification[]> {
   await ensureNotificationTables();
-  const [rows, reads] = await Promise.all([
-    db.select().from(notifications)
-      .where(or(isNull(notifications.userId), eq(notifications.userId, userId)))
-      .orderBy(desc(notifications.createdAt))
-      .limit(50),
-    db.select({ notificationId: notificationReads.notificationId })
-      .from(notificationReads)
-      .where(eq(notificationReads.userId, userId)),
-  ]);
-  const readIds = new Set(reads.map((r) => r.notificationId));
+  const reads = await db.select({ notificationId: notificationReads.notificationId })
+    .from(notificationReads)
+    .where(eq(notificationReads.userId, userId));
+  const readIds = reads.map((r) => r.notificationId);
+  // Notifications already read by this user are deleted from their account:
+  // private ones are removed outright on read, broadcasts are excluded here.
+  const conditions = [or(isNull(notifications.userId), eq(notifications.userId, userId))];
+  if (readIds.length > 0) conditions.push(notInArray(notifications.id, readIds));
+  const rows = await db.select().from(notifications)
+    .where(and(...conditions))
+    .orderBy(desc(notifications.createdAt))
+    .limit(50);
   return rows.map((row) => ({
     id: row.id,
     message: row.message,
     createdAt: row.createdAt.toISOString(),
-    read: readIds.has(row.id),
+    read: false,
   }));
 }
 
-export async function markNotificationsRead(userId: string): Promise<void> {
+/**
+ * Reading a notification deletes it from this user's account.
+ * A single id deletes only that notification; without an id, all visible ones.
+ * Broadcasts remain for other users (read row = deleted for this user only),
+ * while private notifications are deleted outright.
+ */
+export async function markNotificationsRead(userId: string, notificationId?: string): Promise<void> {
   await ensureNotificationTables();
-  const rows = await db.select({ id: notifications.id }).from(notifications)
-    .where(or(isNull(notifications.userId), eq(notifications.userId, userId)));
+  const visible = notificationId
+    ? and(eq(notifications.id, notificationId), or(isNull(notifications.userId), eq(notifications.userId, userId)))
+    : or(isNull(notifications.userId), eq(notifications.userId, userId));
+  const rows = await db.select({ id: notifications.id, userId: notifications.userId })
+    .from(notifications)
+    .where(visible);
   if (rows.length === 0) return;
-  await db.insert(notificationReads).values(
-    rows.map((row) => ({ userId, notificationId: row.id })),
-  ).onConflictDoNothing();
+  const broadcast = rows.filter((row) => row.userId === null);
+  if (broadcast.length > 0) {
+    await db.insert(notificationReads).values(
+      broadcast.map((row) => ({ userId, notificationId: row.id })),
+    ).onConflictDoNothing();
+  }
+  if (notificationId) {
+    await db.delete(notifications).where(and(eq(notifications.id, notificationId), eq(notifications.userId, userId)));
+  } else {
+    await db.delete(notifications).where(eq(notifications.userId, userId));
+  }
 }
