@@ -217,8 +217,16 @@ export default function AppShell({ children, user }: Props) {
                         {notifications.length === 0 ? (
                           <p className="text-xs text-soft">{t("noNotifications")}</p>
                         ) : notifications.map((item) => (
-                          <div key={item.id} className={`rounded-md border p-2 text-xs ${item.read ? "border-line text-soft" : "border-primary bg-primary-soft text-ink"}`}>
-                            {item.message}
+                          <div key={item.id} className={`flex items-start justify-between gap-2 rounded-md border p-2 text-xs ${item.read ? "border-line text-soft" : "border-primary bg-primary-soft text-ink"}`}>
+                            <span className="min-w-0">{item.message}</span>
+                            <button
+                              type="button"
+                              onClick={() => void markNotificationsRead(item.id)}
+                              aria-label={t("close")}
+                              className="shrink-0 rounded-md p-1 text-soft hover:bg-paper hover:text-ink"
+                            >
+                              <IconX width={12} height={12} aria-hidden="true" />
+                            </button>
                           </div>
                         ))}
                       </div>
