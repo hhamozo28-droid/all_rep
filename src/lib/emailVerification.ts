@@ -1,4 +1,6 @@
 import { promises as dns } from "node:dns";
+import disposableDomains from "disposable-email-domains/index.json";
+import wildcardDisposableDomains from "disposable-email-domains/wildcard.json";
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -14,29 +16,12 @@ export type RegistrationEmailCheck = {
   isDisposable: boolean;
 };
 
-/** Known disposable/temporary providers. Kept local so no paid API or external data is needed. */
-const DISPOSABLE_DOMAINS = new Set([
-  "10minutemail.com",
-  "dispostable.com",
-  "emailondeck.com",
-  "fakeinbox.com",
-  "getnada.com",
-  "guerrillamail.com",
-  "guerrillamailblock.com",
-  "mailinator.com",
-  "maildrop.cc",
-  "mohmal.com",
-  "nada.eva.vn",
-  "sharklasers.com",
-  "temp-mail.org",
-  "tempmailo.com",
-  "tempmail.com",
-  "throwawaymail.com",
-  "tmail.gg",
-  "tmail.ws",
-  "trashmail.com",
-  "yopmail.com",
-]);
+/** Open-source disposable/temporary providers, bundled locally; no paid API is used. */
+const DISPOSABLE_DOMAINS = new Set(
+  [...disposableDomains, ...wildcardDisposableDomains]
+    .map((domain) => domain.trim().toLowerCase().replace(/^\*\./, "").replace(/\.$/, ""))
+    .filter(Boolean),
+);
 
 const MX_TIMEOUT_MS = 3000;
 
