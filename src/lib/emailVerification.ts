@@ -1,6 +1,7 @@
 import { promises as dns } from "node:dns";
 import disposableDomains from "disposable-email-domains/index.json";
 import wildcardDisposableDomains from "disposable-email-domains/wildcard.json";
+import additionalDisposableDomains from "./additional-disposable-domains.json";
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -21,11 +22,7 @@ const DISPOSABLE_DOMAINS = new Set(
   [
     ...disposableDomains,
     ...wildcardDisposableDomains,
-    // Common providers not present in every release of the open-source list.
-    "disposablemail.com",
-    "emailnator.com",
-    "fake-mail.com",
-    "temp-mail.io",
+    ...additionalDisposableDomains,
   ]
     .map((domain) => domain.trim().toLowerCase().replace(/^\*\./, "").replace(/\.$/, ""))
     .filter(Boolean),
