@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
@@ -446,7 +447,7 @@ class _HomeScreenState extends State<HomeScreen>
                     children: [
                       Icon(Icons.school_outlined, size: 20, color: Color(0xFF6D28D9)),
                       SizedBox(height: 3),
-                      Text(competenciesTab,
+                      Text(programsTab,
                           style: TextStyle(color: Color(0xFF6D28D9), fontSize: 12, fontWeight: FontWeight.w600)),
                     ],
                   ),
@@ -468,7 +469,7 @@ class _HomeScreenState extends State<HomeScreen>
                   onLimit: _showLimit,
                   exhausted: _status?.exhausted ?? false,
                 ),
-                const _CompetenciesTab(),
+                const _ProgramsTab(),
               ],
             ),
           ),
@@ -589,42 +590,304 @@ class _HomeScreenState extends State<HomeScreen>
   }
 }
 
-class _CompetenciesTab extends StatelessWidget {
-  const _CompetenciesTab();
+class _ProgramsTab extends StatefulWidget {
+  const _ProgramsTab();
+
+  @override
+  State<_ProgramsTab> createState() => _ProgramsTabState();
+}
+
+class _ProgramsTabState extends State<_ProgramsTab> {
+  final _search = TextEditingController();
+  List<Program> _programs = [];
+  String _kindFilter = 'all';
+  bool _error = false;
+  bool _loading = true;
+  bool _isAdmin = false;
+  final Set<String> _busyIds = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = false;
+    });
+    try {
+      final programs = await Api.instance.programs();
+      if (!mounted) return;
+      final admin = await Api.instance.hasAdminSession();
+      if (!mounted) return;
+      setState(() {
+        _programs = programs;
+        _loading = false;
+        _isAdmin = admin;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = true;
+        _loading = false;
+      });
+    }
+  }
+
+  List<Program> _visible() {
+    final query = _search.text.trim().toLowerCase();
+    return _programs.where((p) {
+      final matchesQuery = query.isEmpty ||
+          [p.title, p.code, p.fileName]
+              .any((v) => v.toLowerCase().contains(query));
+      final matchesKind = _kindFilter == 'all' || p.kind == _kindFilter;
+      return matchesQuery && matchesKind;
+    }).toList();
+  }
+
+  void _snack(String message) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _openArchive(Program program) async {
+    final uri = Uri.tryParse(program.archiveUrl);
+    if (uri == null || !await canLaunchUrl(uri)) {
+      if (mounted) _snack(saveFailed);
+      return;
+    }
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  Future<void> _copyLink(Program program) async {
+    await Clipboard.setData(ClipboardData(text: program.archiveUrl));
+    if (mounted) _snack(copiedLink);
+  }
+
+  Future<void> _deleteProgram(Program program) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(deleteConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(confirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    setState(() {
+      _busyIds.add(program.id);
+    });
+    try {
+      await Api.instance.deleteProgram(program.id);
+      if (!mounted) return;
+      setState(() {
+        _programs = _programs.where((p) => p.id != program.id).toList();
+      });
+    } catch (_) {
+      if (!mounted) return;
+      _snack(networkError);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busyIds.remove(program.id);
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(12),
+    if (_error && _programs.isEmpty) {
+      return _ErrorView(onRetry: _load);
+    }
+    final items = _visible();
+    return Column(
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primarySoft,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Icon(Icons.school_outlined, size: 34, color: AppTheme.primary),
-                ),
-                const SizedBox(height: 14),
-                Text(competenciesTab, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Text(
-                  competenciesEmpty,
-                  style: theme.textTheme.bodySmall,
-                  textAlign: TextAlign.center,
-                ),
-              ],
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          child: TextField(
+            controller: _search,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: programsSearchHint,
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: _search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: close,
+                      onPressed: () => setState(() => _search.clear()),
+                      icon: const Icon(Icons.close, size: 18),
+                    ),
             ),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Wrap(
+            spacing: 6,
+            children: [
+              ChoiceChip(
+                label: const Text(kindAll),
+                selected: _kindFilter == 'all',
+                onSelected: (_) => setState(() => _kindFilter = 'all'),
+              ),
+              ChoiceChip(
+                label: const Text(peKind),
+                selected: _kindFilter == 'pe',
+                onSelected: (_) => setState(() => _kindFilter = 'pe'),
+              ),
+              ChoiceChip(
+                label: const Text(peappKind),
+                selected: _kindFilter == 'peapp',
+                onSelected: (_) => setState(() => _kindFilter = 'peapp'),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : items.isEmpty
+                  ? _EmptyView(
+                      text: _programs.isEmpty ? noProgramsYet : noResults,
+                      onRefresh: _load,
+                    )
+                  : RefreshIndicator(
+                      onRefresh: _load,
+                      child: ListView.separated(
+                        padding: const EdgeInsets.all(12),
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        itemCount: items.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 10),
+                        itemBuilder: (context, index) => _programCard(items[index]),
+                      ),
+                    ),
+        ),
       ],
+    );
+  }
+
+  Widget _programCard(Program program) {
+    final theme = Theme.of(context);
+    final busy = _busyIds.contains(program.id);
+    final kindLabel = program.kind == 'peapp' ? peappKind : peKind;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primarySoft,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    program.code,
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.primaryDark,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primarySoft,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    kindLabel,
+                    style: const TextStyle(
+                      color: AppTheme.primaryDark,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                if (busy)
+                  const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                else if (_isAdmin)
+                  IconButton(
+                    tooltip: deleteConfirm,
+                    onPressed: () => _deleteProgram(program),
+                    icon: const Icon(
+                      Icons.delete_outline,
+                      size: 20,
+                      color: AppTheme.danger,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              program.title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              program.fileName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              program.size > 0 ? formatBytes(program.size) : unknownSize,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => _openArchive(program),
+                  icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                  label: const Text(viewLink),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  onPressed: () => _copyLink(program),
+                  icon: const Icon(Icons.link_rounded, size: 18),
+                  label: const Text(copyLink),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

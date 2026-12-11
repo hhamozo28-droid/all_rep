@@ -1,7 +1,7 @@
 /// Arabic UI strings for the mobile app (v1 is Arabic-first, like the web).
 const appName = 'منصة دروسي';
 const tagline = 'رفيقكم الدائم ومساعدكم الذكي';
-const appVersion = '1.6.1';
+const appVersion = '1.7.0';
 
 const loginTitle = 'أهلا بك زميلي';
 const loginBody = 'سجّل الدخول لعرض التخصصات وروابط التحميل.\n'
@@ -28,8 +28,8 @@ const deleteAccountConfirm =
 const cancel = 'إلغاء';
 const confirm = 'تأكيد';
 
-const competenciesTab = 'كفاءات وبرامج';
-const competenciesEmpty = 'ستتوفر ملفات كفاءات وبرامج التكوين المهني قريباً.\nمكان الرفع المحجوز: archive.org / dordoc-competencies';
+const programsTab = 'البرامج والكفاءات';
+const noProgramsYet = 'لا توجد برامج مرفوعة بعد. يمكن للمسؤول رفع برامج تكوين.';
 const specialtiesTab = 'دروس ومذكرات';
 const guidesTab = 'دليل المتربص';
 const trackAll = 'الكل';
@@ -77,6 +77,15 @@ const sheetsLink = 'مخططات الدروس';
 const notesLink = 'مذكرات الدروس';
 const searchHint = 'ابحث برمز التخصص…';
 const noResults = 'لا توجد نتائج مطابقة لبحثك';
+const programsSearchHint = 'ابحث بالعنوان أو الرمز أو اسم الملف…';
+const kindAll = 'الجميع';
+const peKind = 'إقامي';
+const peappKind = 'PEAPP';
+const viewLink = 'عرض';
+const copyLink = 'نسخ';
+const deleteConfirm = 'هل أنت متأكد من الحذف؟';
+const copiedLink = 'تم نسخ الرابط';
+const unknownSize = 'غير معروف';
 const notificationTitle = 'رسالة من المنصة';
 const exitConfirm = 'إغلاق ؟';
 

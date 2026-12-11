@@ -97,6 +97,39 @@ class Guide {
   final int downloads;
 }
 
+class Program {
+  Program({
+    required this.id,
+    required this.code,
+    required this.title,
+    required this.kind,
+    required this.fileName,
+    required this.archiveUrl,
+    required this.size,
+    required this.uploadedAt,
+  });
+
+  factory Program.fromJson(Map<String, dynamic> json) => Program(
+        id: json['id'] as String? ?? '',
+        code: json['code'] as String? ?? '',
+        title: json['title'] as String? ?? '',
+        kind: json['kind'] == 'peapp' ? 'peapp' : 'pe',
+        fileName: json['fileName'] as String? ?? '',
+        archiveUrl: json['archiveUrl'] as String? ?? '',
+        size: (json['size'] as num?)?.toInt() ?? 0,
+        uploadedAt: json['uploadedAt'] as String? ?? '',
+      );
+
+  final String id;
+  final String code;
+  final String title;
+  final String kind;
+  final String fileName;
+  final String archiveUrl;
+  final int size;
+  final String uploadedAt;
+}
+
 class AppNotification {
   AppNotification({required this.id, required this.message, required this.read});
 
@@ -381,6 +414,39 @@ class Api {
         .whereType<Map<String, dynamic>>()
         .map(Guide.fromJson)
         .toList();
+  }
+
+  Future<List<Program>> programs() async {
+    await _loadCookie();
+    final response = await _client.get(
+      Uri.parse('$apiBase/api/programs'),
+      headers: _headers,
+    );
+    if (response.statusCode != 200) throw _failure(response);
+    final data = jsonDecode(response.body) as Map<String, dynamic>;
+    final list = (data['programs'] as List?) ?? const [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map((e) => Program.fromJson(e))
+        .toList();
+  }
+
+  /// Deletes a program (admin only). Removes it from the database and from
+  /// the Internet Archive item.
+  Future<void> deleteProgram(String id) async {
+    await _loadAdminCookie();
+    final response = await _client.post(
+      Uri.parse('$apiBase/api/admin/programs/delete'),
+      headers: await _adminHeaders(),
+      body: jsonEncode({'id': id}),
+    );
+    if (response.statusCode != 200) throw _failure(response);
+  }
+
+  /// Whether an admin session cookie is stored locally.
+  Future<bool> hasAdminSession() async {
+    await _loadAdminCookie();
+    return _adminCookie != null;
   }
 
   String _grantPath(http.Response response) {

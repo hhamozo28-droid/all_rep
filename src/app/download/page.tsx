@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "حمّل تطبيق منصة دروسي لأندرويد: التخصصات والدليل البيداغوجي للمتربص، مع نفس حساب المنصة.",
 };
 
-const APK = "/downloads/dordoc-1.6.1.apk";
+const APK = "/downloads/dordoc-1.7.0.apk";
 
 export default function DownloadPage() {
   return (
@@ -34,7 +34,7 @@ export default function DownloadPage() {
       <div className="mt-6 rounded-lg border border-line bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-bold text-ink">الإصدار 1.6.1</p>
+            <p className="text-sm font-bold text-ink">الإصدار 1.7.0</p>
             <p className="mt-1 text-xs text-soft">أندرويد 7.0 أو أحدث · ملف APK</p>
           </div>
           <a
@@ -63,7 +63,7 @@ export default function DownloadPage() {
       <section className="mt-6 rounded-lg border border-line bg-white p-5">
         <h2 className="text-base font-extrabold text-ink">ماذا يقدّم التطبيق؟</h2>
         <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-soft">
-          <li>تصفّح التخصصات ومخططات الدروس ومذكرات الدروس.</li>
+          <li>تصفّح التخصصات ومخططات الدروس ومذكرات الدروس وبرامج الكفاءات المرفوعة (PE / PEAPP).</li>
           <li>تسجيل الدخول بنفس حساب المنصة (الحسابات تُنشأ من لوحة الإدارة).</li>
           <li>روابط تحميل لمرة واحدة للأدلة وملفات التخصصات — لا تُشارك الروابط.</li>
           <li>فتح روابط التحميل داخل التطبيق تلقائياً عبر deep link عند مشاركتها.</li>
