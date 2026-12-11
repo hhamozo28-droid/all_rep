@@ -34,7 +34,7 @@ export default function ProgramsAdminUpload() {
     }
     if (!/\.pdf$/i.test(picked.name)) {
       setFile(null);
-      setError(t("badPdfFile"));
+      setError(t("badPdfFilePdfOnly"));
       return;
     }
     if (picked.size > MAX_GUIDE_FILE_BYTES) {
