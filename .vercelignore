@@ -9,6 +9,8 @@
 # Local source lesson files; the API fetches them from GitHub or S3 at runtime.
 # Leading slash keeps src/app/api/lesson-files deployed.
 /lessons/
+/public/lessons/
+/skills/
 
 # Local build artifacts
 /.next/
