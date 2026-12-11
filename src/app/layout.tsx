@@ -7,11 +7,18 @@ import { db } from "@/db";
 import { meta } from "@/db/schema";
 import { I18nProvider } from "@/lib/i18n";
 
-const notokufiArabic = localFont({
-  src: "../fonts/NotokufiArabic-Bold.ttf",
-  weight: "700",
+const amiriArabic = localFont({
+  src: "../fonts/Amiri-Regular.ttf",
+  weight: "400",
   display: "swap",
   variable: "--font-arabic",
+});
+
+const amiriArabicBold = localFont({
+  src: "../fonts/Amiri-Bold.ttf",
+  weight: "700",
+  display: "swap",
+  variable: "--font-arabic-bold",
 });
 
 const constani = localFont({
@@ -57,7 +64,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const dataTheme = (THEMES as readonly string[]).includes(themeRow[0]?.value) ? themeRow[0].value : "default";
   const dataFontStyle = (FONT_STYLES as readonly string[]).includes(fontRow[0]?.value) ? fontRow[0].value : "default";
   return (
-    <html lang="ar" dir="rtl" data-theme={dataTheme} data-font-style={dataFontStyle} data-app-only={process.env.APP_ONLY_DOWNLOADS === "1" ? "1" : "0"} className={`${notokufiArabic.variable} ${constani.variable}`}>
+    <html lang="ar" dir="rtl" data-theme={dataTheme} data-font-style={dataFontStyle} data-app-only={process.env.APP_ONLY_DOWNLOADS === "1" ? "1" : "0"} className={`${amiriArabic.variable} ${amiriArabicBold.variable} ${constani.variable}`}>
       <body className="min-h-dvh bg-paper font-sans text-ink antialiased">
         <I18nProvider>{children}</I18nProvider>
       </body>

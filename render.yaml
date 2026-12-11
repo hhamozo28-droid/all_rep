@@ -37,6 +37,13 @@ services:
         sync: false
       - key: LESSONS_PUBLIC_BASE
         sync: false
+      # رفع البرامج والكفاءات إلى Internet Archive (تُضاف قيمها يدوياً في Render):
+      - key: ARCHIVE_ACCESS_KEY_ID
+        sync: false
+      - key: ARCHIVE_SECRET_ACCESS_KEY
+        sync: false
+      - key: ARCHIVE_COMPETENCIES_ITEM
+        value: dordoc-competencies
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT

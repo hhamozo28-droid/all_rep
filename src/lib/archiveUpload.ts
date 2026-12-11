@@ -3,7 +3,14 @@
  * Credentials stay on the server: ARCHIVE_ACCESS_KEY_ID / ARCHIVE_SECRET_ACCESS_KEY.
  */
 export function isArchiveConfigured(): boolean {
-  return Boolean(process.env.ARCHIVE_ACCESS_KEY_ID && process.env.ARCHIVE_SECRET_ACCESS_KEY);
+  return Boolean(
+    process.env.ARCHIVE_ACCESS_KEY_ID && process.env.ARCHIVE_SECRET_ACCESS_KEY,
+  );
+}
+
+function archiveUrl(item: string, key: string): string {
+  const safeKey = key.split("/").map(encodeURIComponent).join("/");
+  return `https://s3.us.archive.org/${encodeURIComponent(item)}/${safeKey}`;
 }
 
 export async function uploadToArchive(
@@ -16,10 +23,7 @@ export async function uploadToArchive(
   const secret = process.env.ARCHIVE_SECRET_ACCESS_KEY;
   if (!accessKey || !secret) throw new Error("archive-not-configured");
 
-  const safeKey = key.split("/").map(encodeURIComponent).join("/");
-  const url = `https://s3.us.archive.org/${encodeURIComponent(item)}/${safeKey}`;
-
-  const response = await fetch(url, {
+  const response = await fetch(archiveUrl(item, key), {
     method: "PUT",
     headers: {
       authorization: `LOW ${accessKey}:${secret}`,
@@ -37,4 +41,24 @@ export async function uploadToArchive(
     throw new Error(`archive-upload-failed:${response.status}`);
   }
   return { url: `https://archive.org/download/${item}/${key}` };
+}
+
+/** Remove a previously uploaded object. Failures are reported, not thrown. */
+export async function deleteFromArchive(item: string, key: string): Promise<boolean> {
+  const accessKey = process.env.ARCHIVE_ACCESS_KEY_ID;
+  const secret = process.env.ARCHIVE_SECRET_ACCESS_KEY;
+  if (!accessKey || !secret) return false;
+  try {
+    const response = await fetch(archiveUrl(item, key), {
+      method: "DELETE",
+      headers: {
+        authorization: `LOW ${accessKey}:${secret}`,
+        "x-archive-cascade-delete": "1",
+        "x-archive-ignore-preexisting-bucket": "1",
+      },
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }

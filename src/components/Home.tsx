@@ -35,8 +35,8 @@ export default function Home({ published = false, welcome = false, isAdmin = fal
 
   useEffect(() => {
     if (location.hash === "#guides") setTab("guides");
-    else if (location.hash === "#lessons") setTab("specialties");
     else if (location.hash === "#programs") setTab("programs");
+    else if (location.hash === "#lessons") setTab("specialties");
   }, []);
 
   const load = useCallback(async () => {
@@ -88,17 +88,17 @@ export default function Home({ published = false, welcome = false, isAdmin = fal
   }, [query, sector, state, trackFilter]);
 
   if (state.status === "loading") {
-    return <p className="py-10 text-center text-sm text-soft">{t("loading")}</p>;
+    return <p className="py-12 text-center text-sm text-soft">{t("loading")}</p>;
   }
 
   if (state.status === "unauthorized") {
     return (
-      <section className="rounded-lg border border-line bg-white p-5">
-        <h1 className="font-semibold">{t("sessionLost")}</h1>
-        <p className="mt-1 text-sm text-soft">{t("sessionLostBody")}</p>
+      <section className="rounded-2xl border border-line bg-white p-8">
+        <h1 className="text-2xl font-bold text-ink">{t("sessionLost")}</h1>
+        <p className="mt-2 text-sm text-soft">{t("sessionLostBody")}</p>
         <button
           onClick={() => router.replace("/login")}
-          className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white"
+          className="mt-6 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-deep transition-colors"
         >
           {t("goToLogin")}
         </button>
@@ -108,9 +108,9 @@ export default function Home({ published = false, welcome = false, isAdmin = fal
 
   if (state.status === "error") {
     return (
-      <section className="rounded-lg border border-line bg-white p-5 text-center">
+      <section className="rounded-2xl border border-line bg-white p-8 text-center">
         <p className="text-sm text-soft">{t("error")}</p>
-        <button onClick={() => void load()} className="mt-3 text-sm font-semibold text-primary">
+        <button onClick={() => void load()} className="mt-4 text-sm font-semibold text-primary hover:underline">
           {t("retry")}
         </button>
       </section>
@@ -120,131 +120,154 @@ export default function Home({ published = false, welcome = false, isAdmin = fal
   const { data, offline } = state;
 
   return (
-    <div className="relative">
+    <div className="relative min-h-screen">
+      {/* Decorative accent blob */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[url('/bg.jpg')] bg-cover bg-center opacity-10"
+        className="pointer-events-none absolute -top-32 -left-24 h-64 w-64 rounded-full bg-primary-soft blur-[80px] opacity-60 sm:-top-40 sm:-left-32"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -end-16 top-2 h-48 w-48 rounded-full bg-primary-soft opacity-60 blur-xl sm:top-4"
-      />
-      {welcome && (
-        <section className="mb-4 rounded-lg border border-line bg-card p-4 text-sm text-success" role="status">
-          {t("welcomeMessage")}
+
+      {/* Header / hero section */}
+      <header className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
+        <div className="flex items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex-1">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[11px] font-bold text-primary tracking-tight">
+              {t("specialties")}
+            </p>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-ink leading-tight font-arabic-display">
+              {t("appTagline")}
+            </h1>
+            <p className="mt-3 text-sm text-soft max-w-2xl">
+              {t("welcomeMessage")}
+            </p>
+          </div>
+          <div className="mt-4 sm:mt-0 flex flex-col items-end gap-2">
+            <span dir="ltr" className="font-mono text-xs text-soft">
+              v{data.version}
+            </span>
+            {data.publishedAt && (
+              <span className="text-xs text-soft">
+                {t("published")}: {formatDate(data.publishedAt, locale)}
+              </span>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Welcome / status messages */}
+      {(welcome || published) && (
+        <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 mb-6">
+          <section className="rounded-xl border border-line bg-card p-4 text-sm text-success" role="status">
+            {welcome ? t("welcomeMessage") : t("uploadSuccess")}
+          </section>
         </section>
       )}
-
-      {published && (
-        <section className="mb-4 rounded-lg border border-line bg-card p-4 text-sm text-success" role="status">
-          {t("uploadSuccess")}
-        </section>
-      )}
-
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-soft">
-        <span>
-          {new Intl.NumberFormat(locale).format(data.items.length)} {t("specialties")}
-          {data.publishedAt && ` · ${formatDate(data.publishedAt, locale)}`}
-        </span>
-        <span dir="ltr" className="font-mono text-xs">v{data.version}</span>
-      </div>
 
       {offline && (
-        <p className="mb-3 rounded-md bg-accent-soft px-3 py-2 text-sm text-ink">
-          {t("offlineNote")}
-        </p>
+        <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 mb-6">
+          <p className="rounded-xl bg-accent-soft px-4 py-2.5 text-sm text-ink">
+            {t("offlineNote")}
+          </p>
+        </section>
       )}
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="relative min-w-0 flex-1">
-          <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-soft" aria-hidden="true">
-            <IconSearch className="h-4 w-4" />
-          </span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("searchPlaceholder")}
-            className="w-full rounded-lg border border-line bg-white ps-9 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-          />
-        </span>
-        {sectors.length > 0 && (
-          <select
-            value={sector ?? ""}
-            onChange={(event) => setSector(event.target.value || null)}
-            aria-label={t("sectorFilter")}
-            className="w-auto rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-          >
-            <option value="">{t("allSectors")}</option>
-            {sectors.map((s) => (
-              <option key={s.sector} value={s.sector}>
-                {s.sector} ({s.count})
-              </option>
-            ))}
-          </select>
-        )}
-      </div>
-
-      {tab === "specialties" && (
-        <div className="mb-3 flex flex-wrap items-center gap-1.5" aria-label={t("trackFilter")}>
-          <button
-            type="button"
-            aria-pressed={trackFilter === "all"}
-            onClick={() => setTrackFilter("all")}
-            className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${trackFilter === "all" ? "border-primary bg-primary text-white" : "border-line bg-white text-soft hover:text-ink"}`}
-          >
-            {t("trackAll")}
-          </button>
-          {TRACK_KEYS.map((key) => {
-            const meta = TRACK_META[key];
-            const active = trackFilter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setTrackFilter(key)}
-                className="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors"
-                style={active
-                  ? { backgroundColor: meta.hex, borderColor: meta.hex, color: "#fff" }
-                  : { borderColor: meta.hex, color: meta.hex }}
-              >
-                {t(meta.labelKey)}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="mb-3 flex flex-wrap items-end gap-1 border-b border-line" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === "specialties"}
-          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "specialties" ? "border-emerald-600 bg-emerald-50 text-emerald-700" : "border-transparent text-emerald-700/70 hover:border-emerald-200 hover:bg-emerald-50/60 hover:text-emerald-700"}`}
-          onClick={() => setTab("specialties")}>{t("lessonsTab")}</button>
-        <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
-        <button type="button" role="tab" aria-selected={tab === "guides"}
-          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "guides" ? "border-amber-600 bg-amber-50 text-amber-700" : "border-transparent text-amber-700/70 hover:border-amber-200 hover:bg-amber-50/60 hover:text-amber-700"}`}
-          onClick={() => { setTab("guides"); location.hash = "#guides"; }}>{t("guidesTab")}</button>
-        <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
-        <button type="button" role="tab" aria-selected={tab === "programs"}
-          className={`rounded-t-lg border-b-2 px-3 pb-2 text-sm font-semibold transition-colors ${tab === "programs" ? "border-violet-600 bg-violet-50 text-violet-700" : "border-transparent text-violet-700/70 hover:border-violet-200 hover:bg-violet-50/60 hover:text-violet-700"}`}
-          onClick={() => setTab("programs")}>{t("programsTab")}</button>
-      </div>
-
-      {tab === "programs" ? (
-        <CompetenciesTab isAdmin={isAdmin} />
-      ) : tab === "specialties" ? (
-        data.items.length === 0 ? (
-          <p className="rounded-lg border border-line bg-white p-5 text-sm text-soft">{t("emptyTitle")}</p>
-        ) : items.length === 0 ? (
-          <p className="rounded-lg border border-line bg-white p-5 text-sm text-soft">{t("noResults")}</p>
-        ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[repeat(auto-fill,4.6cm)] sm:gap-[1.5cm]">
-            {items.map((item) => <SpecialtyCard key={item.id} item={item} />)}
+      <main className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        {/* Search + filters */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div className="relative min-w-0 flex-1">
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-soft" aria-hidden="true">
+              <IconSearch className="h-4 w-4" />
+            </span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t("searchPlaceholder")}
+              className="w-full rounded-xl border border-line bg-white ps-10 py-3.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            />
           </div>
-        )
-      ) : (
-        <GuideTab />
-      )}
+
+          {sectors.length > 0 && (
+            <select
+              value={sector ?? ""}
+              onChange={(event) => setSector(event.target.value || null)}
+              aria-label={t("sectorFilter")}
+              className="rounded-xl border border-line bg-white px-4 py-3.5 text-sm text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            >
+              <option value="">{t("allSectors")}</option>
+              {sectors.map((s) => (
+                <option key={s.sector} value={s.sector}>
+                  {s.sector} ({s.count})
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* Track filter chips */}
+        {tab === "specialties" && (
+          <div className="flex flex-wrap gap-2 mb-6" aria-label={t("trackFilter")}>
+            <button
+              type="button"
+              aria-pressed={trackFilter === "all"}
+              onClick={() => setTrackFilter("all")}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${trackFilter === "all" ? "border-primary bg-primary text-white" : "border-line bg-white text-soft hover:text-ink"}`}
+            >
+              {t("trackAll")}
+            </button>
+            {TRACK_KEYS.map((key) => {
+              const meta = TRACK_META[key];
+              const active = trackFilter === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setTrackFilter(key)}
+                  className="rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                  style={active
+                    ? { backgroundColor: meta.hex, borderColor: meta.hex, color: "#fff" }
+                    : { borderColor: meta.hex, color: meta.hex }}
+                >
+                  {t(meta.labelKey)}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Tabs */}
+        <div className="flex flex-wrap items-end gap-4 border-b border-line mb-8" role="tablist">
+          <button type="button" role="tab" aria-selected={tab === "specialties"}
+            className={`rounded-t-xl border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${tab === "specialties" ? "border-primary bg-primary-soft text-primary-deep" : "border-transparent text-soft hover:border-line hover:bg-white/50"}`}
+            onClick={() => setTab("specialties")}>{t("lessonsTab")}</button>
+          <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
+          <button type="button" role="tab" aria-selected={tab === "guides"}
+            className={`rounded-t-xl border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${tab === "guides" ? "border-primary bg-primary-soft text-primary-deep" : "border-transparent text-soft hover:border-line hover:bg-white/50"}`}
+            onClick={() => { setTab("guides"); location.hash = "#guides"; }}>{t("guidesTab")}</button>
+          <span className="mb-2 h-5 w-px bg-line" aria-hidden="true" />
+          <button type="button" role="tab" aria-selected={tab === "programs"}
+            className={`rounded-t-xl border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${tab === "programs" ? "border-primary bg-primary-soft text-primary-deep" : "border-transparent text-soft hover:border-line hover:bg-white/50"}`}
+            onClick={() => { setTab("programs"); location.hash = "#programs"; }}>{t("programsTab")}</button>
+        </div>
+
+        {/* Content */}
+        {tab === "programs" ? (
+          <CompetenciesTab isAdmin={isAdmin} />
+        ) : tab === "specialties" ? (
+          data.items.length === 0 ? (
+            <p className="rounded-2xl border border-line bg-white p-8 text-sm text-soft">{t("emptyTitle")}</p>
+          ) : items.length === 0 ? (
+            <p className="rounded-2xl border border-line bg-white p-8 text-sm text-soft">{t("noResults")}</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {items.map((item) => <SpecialtyCard key={item.id} item={item} />)}
+            </div>
+          )
+        ) : (
+          <GuideTab />
+        )}
+      </main>
     </div>
   );
 }

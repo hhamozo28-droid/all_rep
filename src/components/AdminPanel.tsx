@@ -10,7 +10,6 @@ import { ApiError, api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { CHUNK_SIZE, MAX_DIRECT_UPLOAD, MAX_GUIDE_FILE_BYTES, MAX_LESSON_FILE_BYTES } from "@/lib/uploadLimits";
 import type { CatalogInfo } from "@/lib/seed";
-import { COMPETENCIES_ARCHIVE_ITEM } from "@/lib/archiveCompetencies";
 import { TRACK_KEYS, TRACK_META } from "@/lib/specialtyTrack";
 import type { RegistrationEmailCheck, RegistrationEmailCheckStatus } from "@/lib/emailVerification";
 
