@@ -15,3 +15,4 @@
 # Local build artifacts
 /.next/
 /node_modules/
+/.git/
