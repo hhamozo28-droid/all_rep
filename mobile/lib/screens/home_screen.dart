@@ -13,6 +13,24 @@ import 'admin_settings_screen.dart';
 
 enum _AccountAction { adminSettings, logout, delete }
 
+/// Compares dotted version strings (e.g. "1.7.0") numerically.
+int _versionPart(String segment) {
+  final match = RegExp(r'^(\d+)').firstMatch(segment);
+  return match == null ? 0 : int.parse(match.group(1)!);
+}
+
+bool _isNewerVersion(String latest, String current) {
+  final a = current.split('.');
+  final b = latest.split('.');
+  final n = a.length > b.length ? a.length : b.length;
+  for (var i = 0; i < n; i++) {
+    final x = i < a.length ? _versionPart(a[i]) : 0;
+    final y = i < b.length ? _versionPart(b[i]) : 0;
+    if (x != y) return y > x;
+  }
+  return false;
+}
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onSignedOut});
 
@@ -112,7 +130,8 @@ class _HomeScreenState extends State<HomeScreen>
             ],
           ),
         );
-        await Api.instance.markNotificationsRead();
+        // The popup notification was just read: delete it from this account.
+        await Api.instance.markNotificationsRead(id: item.id);
         break;
       }
     } catch (_) {
@@ -124,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen>
     try {
       final info = await Api.instance.latestVersion();
       final latest = (info['version'] as String?)?.trim() ?? '';
-      if (latest.isEmpty || latest == appVersion || !mounted) return;
+      if (latest.isEmpty || !_isNewerVersion(latest, appVersion) || !mounted) return;
       final page = (info['page'] as String?) ?? '/download';
       await showDialog<void>(
         context: context,
@@ -216,6 +235,15 @@ class _HomeScreenState extends State<HomeScreen>
                               fontWeight: item.read ? FontWeight.normal : FontWeight.w700,
                             ),
                           ),
+                        ),
+                        const SizedBox(width: 10),
+                        IconButton(
+                          tooltip: close,
+                          onPressed: () async {
+                            await Api.instance.markNotificationsRead(id: item.id);
+                            await _loadNotifications();
+                          },
+                          icon: const Icon(Icons.close, size: 18),
                         ),
                       ],
                     );

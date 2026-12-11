@@ -18,6 +18,7 @@ const registerPending = 'تم إرسال طلب التسجيل';
 const registerPendingBody = 'سيتم تفعيل حسابك بعد موافقة المسؤول.\nتحصل على 10 تحميلات مجانية.';
 const haveAccount = 'لديك حساب بالفعل؟';
 const emailExists = 'هذا البريد الإلكتروني مسجّل مسبقًا';
+const emailDisposable = 'النطاقات البريدية المؤقتة غير مسموحة. استخدم بريداً إلكترونياً دائماً.';
 const invalidEmail = 'أدخل بريدًا إلكترونيًا صالحًا';
 const passwordMin = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
 

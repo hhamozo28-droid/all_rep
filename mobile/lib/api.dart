@@ -315,12 +315,18 @@ class Api {
         .toList();
   }
 
-  Future<void> markNotificationsRead() async {
+  /// Marks the notification with [id] read (deletes it for this account),
+  /// or every notification when [id] is omitted.
+  Future<void> markNotificationsRead({String? id}) async {
     await _loadCookie();
-    await _client.post(
+    final Map<String, dynamic> body = <String, dynamic>{};
+    if (id != null && id.isNotEmpty) body['id'] = id;
+    final response = await _client.post(
       Uri.parse('$apiBase/api/notifications/read'),
       headers: _headers,
+      body: jsonEncode(body),
     );
+    if (response.statusCode != 200) throw _failure(response);
   }
 
   Future<bool> hasSession() async {
@@ -335,8 +341,9 @@ class Api {
       if (response.statusCode == 401) await _clearCookie();
       return false;
     } catch (_) {
-      // Offline / server unreachable: keep the cookie for the next attempt.
-      return false;
+      // Offline / server unreachable: assume the stored session is still
+      // valid so the user is not bounced to the login screen.
+      return _cookie != null;
     }
   }
 
@@ -532,9 +539,11 @@ class Api {
       }
 
       final contentType = response.headers.contentType?.mimeType ?? '';
-      if ((contentType.contains('html') || contentType.isEmpty) && finalUri != null) {
+      if (contentType.contains('html') || (contentType.isEmpty && finalUri != null)) {
         await response.drain<void>();
-        throw ExternalLinkException(finalUri.toString());
+        throw ExternalLinkException(
+          (finalUri ?? Uri.parse('$apiBase$grantPath')).toString(),
+        );
       }
 
       final name = _safeFileName(

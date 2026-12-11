@@ -79,6 +79,8 @@ class _LoginScreenState extends State<LoginScreen> {
     switch (e.code) {
       case 'email-exists':
         return emailExists;
+      case 'email-disposable':
+        return emailDisposable;
       case 'invalid-email':
         return invalidEmail;
       case 'password-min':
