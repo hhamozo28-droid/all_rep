@@ -57,27 +57,7 @@ export default function AppShell({ children, user }: Props) {
     } catch { /* offline */ }
   }, []);
 
-  useEffect(() => {
-    if (user) void loadNotifications();
-  }, [user, loadNotifications]);
-
-  useEffect(() => {
-    const first = notifications.find((item) => !item.read);
-    if (first && first.id !== dismissedNotification) {
-      setPopupNotification({ id: first.id, message: first.message });
-    }
-  }, [notifications, dismissedNotification]);
-
-  const closeNotificationPopup = () => {
-    if (!popupNotification) return;
-    const id = popupNotification.id;
-    setDismissedNotification(id);
-    setPopupNotification(null);
-    // The popup notification was just read: delete it from this account.
-    void markNotificationsRead(id);
-  };
-
-  const markNotificationsRead = async (notificationId?: string) => {
+  const markNotificationsRead = useCallback(async (notificationId?: string) => {
     try {
       await fetch("/api/notifications/read", {
         method: "POST",
@@ -87,6 +67,42 @@ export default function AppShell({ children, user }: Props) {
       });
       await loadNotifications();
     } catch { /* offline */ }
+  }, [loadNotifications]);
+
+  useEffect(() => {
+    if (user) void loadNotifications();
+  }, [user, loadNotifications]);
+
+  useEffect(() => {
+    // Show one message at a time and delete it from this account the moment it
+    // is displayed, so a notification can never be shown twice.
+    if (!user || popupNotification || notificationsOpen) return;
+    const first = notifications.find((item) => !item.read);
+    if (!first || first.id === dismissedNotification) return;
+    setPopupNotification({ id: first.id, message: first.message });
+    setDismissedNotification(first.id);
+    void markNotificationsRead(first.id);
+  }, [
+    user,
+    notifications,
+    popupNotification,
+    notificationsOpen,
+    dismissedNotification,
+    markNotificationsRead,
+  ]);
+
+  const closeNotificationPopup = () => {
+    if (!popupNotification) return;
+    const id = popupNotification.id;
+    setPopupNotification(null);
+    // Safety net: the delete request normally fires when the popup opens.
+    void markNotificationsRead(id);
+  };
+
+  const closeNotificationsList = () => {
+    setNotificationsOpen(false);
+    // Opening the list displays the pending messages: do not keep them.
+    void markNotificationsRead();
   };
 
   useEffect(() => {
@@ -179,11 +195,7 @@ export default function AppShell({ children, user }: Props) {
               <div className="relative">
                 <button
                   type="button"
-                  onClick={() => {
-                    setPopupNotification(null);
-                    setDismissedNotification(notifications.find((item) => !item.read)?.id ?? null);
-                    setNotificationsOpen((v) => !v);
-                  }}
+                  onClick={() => setNotificationsOpen((v) => !v)}
                   aria-label={t("notifications")}
                   className="relative inline-flex items-center rounded-md border border-line px-2 py-1.5 text-xs text-ink"
                 >
@@ -200,12 +212,12 @@ export default function AppShell({ children, user }: Props) {
                       <div className="flex items-center justify-between gap-2">
                         <span id="notifications-list-title" className="text-sm font-semibold text-ink">{t("notifications")}</span>
                         <div className="flex items-center gap-2">
-                          <button type="button" onClick={() => void markNotificationsRead()} className="text-xs font-medium text-primary hover:underline">
+                          <button type="button" onClick={closeNotificationsList} className="text-xs font-medium text-primary hover:underline">
                             {t("markAllRead")}
                           </button>
                           <button
                             type="button"
-                            onClick={() => setNotificationsOpen(false)}
+                            onClick={closeNotificationsList}
                             aria-label={t("close")}
                             className="rounded-md p-1 text-soft hover:bg-paper hover:text-ink"
                           >

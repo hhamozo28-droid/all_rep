@@ -1,6 +1,6 @@
 import { and, desc, eq, isNull, notInArray, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { notificationReads, notifications } from "@/db/schema";
+import { notificationReads, notifications, profiles } from "@/db/schema";
 
 export async function ensureNotificationTables(): Promise<void> {
   await db.execute(sql`
@@ -21,12 +21,39 @@ export async function ensureNotificationTables(): Promise<void> {
   `);
 }
 
-/** userId omitted = broadcast; provided = private message for that account. */
+/**
+ * userId omitted = message for every active account; provided = private
+ * message for that account.
+ *
+ * Notifications are transient: a message sent to everyone is stored as one row
+ * per account (never as a shared broadcast), so each row can be deleted the
+ * moment that account displays it. Nothing is kept as a notification history.
+ */
 export async function createNotification(message: string, userId?: string | null): Promise<void> {
   const clean = String(message ?? "").trim().slice(0, 500);
   if (!clean) return;
   await ensureNotificationTables();
-  await db.insert(notifications).values({ message: clean, userId: userId ?? null });
+  if (userId) {
+    await db.insert(notifications).values({ message: clean, userId });
+    return;
+  }
+  const recipients = await db
+    .select({ id: profiles.id })
+    .from(profiles)
+    .where(
+      and(
+        isNull(profiles.deletedAt),
+        eq(profiles.blocked, false),
+        eq(profiles.approved, true),
+      ),
+    );
+  if (recipients.length === 0) return;
+  // Chunk the insert to stay well below PostgreSQL's parameter limit.
+  for (let i = 0; i < recipients.length; i += 500) {
+    await db.insert(notifications).values(
+      recipients.slice(i, i + 500).map((row) => ({ message: clean, userId: row.id })),
+    );
+  }
 }
 
 export type UserNotification = {
@@ -42,8 +69,8 @@ export async function listNotifications(userId: string): Promise<UserNotificatio
     .from(notificationReads)
     .where(eq(notificationReads.userId, userId));
   const readIds = reads.map((r) => r.notificationId);
-  // Notifications already read by this user are deleted from their account:
-  // private ones are removed outright on read, broadcasts are excluded here.
+  // Private notifications are deleted as soon as they are displayed. The read
+  // list below only covers legacy broadcasts created before the fan-out change.
   const conditions = [or(isNull(notifications.userId), eq(notifications.userId, userId))];
   if (readIds.length > 0) conditions.push(notInArray(notifications.id, readIds));
   const rows = await db.select().from(notifications)

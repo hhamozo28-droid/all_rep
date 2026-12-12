@@ -114,26 +114,39 @@ class _HomeScreenState extends State<HomeScreen>
   Future<void> _maybeShowNotification() async {
     try {
       final items = await Api.instance.notifications();
-      for (final item in items) {
-        if (item.read) continue;
-        if (!mounted) return;
-        await showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text(notifications),
-            content: Text(item.message, style: const TextStyle(height: 1.6)),
-            actions: [
-              FilledButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text(close),
+      final unread = items.where((item) => !item.read).toList();
+      if (unread.isEmpty || !mounted) return;
+      // Delete the messages as soon as they are displayed so a notification is
+      // never shown twice on this account.
+      final marking = Future.wait(
+        unread.map((item) => Api.instance.markNotificationsRead(id: item.id)),
+      );
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text(notifications),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: ListView.separated(
+              shrinkWrap: true,
+              itemCount: unread.length,
+              separatorBuilder: (_, __) => const Divider(height: 12),
+              itemBuilder: (context, index) => Text(
+                unread[index].message,
+                style: const TextStyle(height: 1.6),
               ),
-            ],
+            ),
           ),
-        );
-        // The popup notification was just read: delete it from this account.
-        await Api.instance.markNotificationsRead(id: item.id);
-        break;
-      }
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text(close),
+            ),
+          ],
+        ),
+      );
+      await marking;
+      await _loadNotifications();
     } catch (_) {
       // Notifications must never block the catalog.
     }
@@ -267,6 +280,15 @@ class _HomeScreenState extends State<HomeScreen>
         ],
       ),
     );
+    // The list was displayed: delete its messages so they never reappear.
+    if (_notifications.isNotEmpty) {
+      try {
+        await Api.instance.markNotificationsRead();
+        await _loadNotifications();
+      } catch (_) {
+        // Offline: keep the last known list.
+      }
+    }
   }
 
   void _showLimit() {
