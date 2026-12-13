@@ -64,6 +64,8 @@ const SPECIALTY_NAMES: Record<string, Entry> = {
   "الخياطة": { ar: "الخياطة", en: "Sewing", fr: "Couture" },
   "خياطة الألبسة الجاهزة": { ar: "خياطة الألبسة الجاهزة", en: "Sewing Ready-Made Garments", fr: "Couture de vêtements" },
   "جزارة ومنتجات اللحوم": { ar: "جزارة ومنتجات اللحوم", en: "Butchery and Meat Products", fr: "Boucherie et produits carnés" },
+  "مساعِدة الأمومة": { ar: "مساعِدة الأمومة", en: "Childcare Assistant", fr: "Assistante maternelle" },
+  "الاستطيقا التجميلية": { ar: "الاستطيقا التجميلية", en: "Aesthetic Cosmetology", fr: "Esthétique cosmétique" },
 };
 
 /**
