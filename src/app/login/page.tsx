@@ -5,9 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AdminLink from "@/components/AdminLink";
+import { BrandBackdrop, BrandMark } from "@/components/BrandBackdrop";
 import { useI18n } from "@/lib/i18n";
 import { ApiError, api, getDeviceId } from "@/lib/client";
-import { IconDot } from "@/components/icons";
 
 function LoginForm() {
   const router = useRouter();
@@ -49,11 +49,15 @@ function LoginForm() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-8">
-      <div className="mb-5 flex items-center justify-between">
-        <Link href="/" className="text-lg font-bold text-ink">{t("appName")}</Link>
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-10">
+      <BrandBackdrop />
+      <div className="absolute left-4 top-4 z-20">
         <LanguageSwitcher />
       </div>
+      <div className="relative z-10 w-full max-w-sm">
+        <div className="mb-6">
+          <BrandMark />
+        </div>
 
       {params.get("kicked") === "1" && (
         <p className="mb-3 rounded-md bg-danger-soft p-3 text-sm text-danger">{t("kicked")}</p>
@@ -62,7 +66,7 @@ function LoginForm() {
         <p className="mb-3 rounded-md bg-accent-soft p-3 text-sm text-ink" role="status">{t("idleLoggedOut")}</p>
       )}
 
-      <section className="relative rounded-lg border border-line bg-white p-5 main-container">
+      <section className="rounded-2xl border border-white/80 bg-white/90 p-6 shadow-2xl backdrop-blur-md">
         <h1 className="text-xl font-bold text-ink">{t("loginTitle")}</h1>
         <p className="mt-1 whitespace-pre-line text-sm text-soft">{t("loginBody")}</p>
         <form onSubmit={submit} className="mt-5 space-y-3">
@@ -111,19 +115,13 @@ function LoginForm() {
             {busy ? t("loading") : t("login")}
           </button>
         </form>
-        <span
-          aria-hidden="true"
-          className="absolute -end-3 top-1/2 -translate-y-1/2 pointer-events-none text-black opacity-[0.12]"
-        >
-          <IconDot className="h-8 w-8" />
-        </span>
         <p className="mt-4 text-sm text-soft" dir="auto">
           {t("noAccount")} {" "}
           <Link href="/register" className="font-semibold text-primary hover:underline">{t("register")}</Link>
         </p>
       </section>
       <AdminLink className="mt-4 self-center" />
-      <footer className="mt-6 text-center text-xs text-soft" dir="auto">
+      <footer className="mt-6 text-center text-xs text-[#1d4d6b]" dir="auto">
         <div className="mb-2 rounded-md bg-primary-soft px-3 py-2 text-xs font-bold text-primary-deep">
           {t("appPrompt")} {" "}
           <Link href="/download" className="underline">
@@ -137,6 +135,7 @@ function LoginForm() {
         </div>
         <div>{t("footerByline")}</div>
       </footer>
+      </div>
     </main>
   );
 }

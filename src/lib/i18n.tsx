@@ -17,6 +17,7 @@ export { LOCALES, isLocale, type Locale };
 const ar: Record<string, string> = {
   appName: "منصة دروسي",
   appTagline: "رفيقكم الدائم ومساعدكم الذكي",
+  brandTagline: "منصتك نحو التميز والمعرفة",
   home: "الرئيسية",
   search: "بحث",
   searchPlaceholder: "أدخل رمز التخصص للبحث مثلا : MES 0701",
@@ -344,6 +345,7 @@ const ar: Record<string, string> = {
 const en: Record<string, string> = {
   appName: "Study Platform",
   appTagline: "Your constant companion and smart assistant",
+  brandTagline: "Your platform toward excellence and knowledge",
   home: "Home",
   search: "Search",
   searchPlaceholder: "Enter the specialty code to search, e.g. MES 0701",
@@ -672,6 +674,7 @@ const en: Record<string, string> = {
 const fr: Record<string, string> = {
   appName: "Plateforme d'étude",
   appTagline: "Votre compagnon constant et assistant intelligent",
+  brandTagline: "Votre plateforme vers l'excellence et le savoir",
   home: "Accueil",
   search: "Recherche",
   searchPlaceholder: "Rechercher par code de la spécialité, ex. MES 0701",
