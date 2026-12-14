@@ -93,7 +93,12 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
         className="relative overflow-hidden rounded-lg border border-line bg-white p-5"
         style={
           heroHasBackground
-            ? { backgroundImage: `url(/backgrounds/${code}.webp)`, backgroundSize: "cover", backgroundPosition: "center" }
+            ? {
+                backgroundImage: `url(/backgrounds/wide/${code}.webp), url(/backgrounds/${code}.webp)`,
+                backgroundSize: "cover, cover",
+                backgroundPosition: "center, center",
+                backgroundRepeat: "no-repeat, no-repeat",
+              }
             : undefined
         }
       >
