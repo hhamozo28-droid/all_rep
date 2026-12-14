@@ -44,23 +44,35 @@ class Specialty {
     required this.lessons,
     required this.filesCount,
     required this.links,
+    this.otherLinks = const [],
     this.track,
   });
 
-  factory Specialty.fromJson(Map<String, dynamic> json) => Specialty(
-        id: json['id'] as String? ?? '',
-        code: json['code'] as String? ?? '',
-        name: json['name'] as String? ?? '',
-        modules: (json['modules'] as num?)?.toInt() ?? 0,
-        lessons: (json['lessons'] as num?)?.toInt() ?? 0,
-        filesCount: (json['filesCount'] as num?)?.toInt() ?? 0,
-        track: json['track'] as String?,
-        links: ((json['links'] as List?) ?? const [])
-            .whereType<Map<String, dynamic>>()
-            .map((link) => (link['index'] as num?)?.toInt() ?? -1)
-            .where((index) => index >= 0)
-            .toList(),
-      );
+  factory Specialty.fromJson(Map<String, dynamic> json) {
+    final otherLinksJson = (json['otherLinks'] as List?) ?? const [];
+    return Specialty(
+      id: json['id'] as String? ?? '',
+      code: json['code'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      modules: (json['modules'] as num?)?.toInt() ?? 0,
+      lessons: (json['lessons'] as num?)?.toInt() ?? 0,
+      filesCount: (json['filesCount'] as num?)?.toInt() ?? 0,
+      track: json['track'] as String?,
+      links: ((json['links'] as List?) ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .map((link) => (link['index'] as num?)?.toInt() ?? -1)
+          .where((index) => index >= 0)
+          .toList(),
+      otherLinks: [
+        for (var index = 0; index < otherLinksJson.length; index++)
+          if (otherLinksJson[index] is Map<String, dynamic>)
+            SpecialtyOtherLink.fromJson(
+              otherLinksJson[index] as Map<String, dynamic>,
+              fallbackIndex: index,
+            ),
+      ],
+    );
+  }
 
   final String id;
   final String code;
@@ -71,6 +83,39 @@ class Specialty {
   final String? track;
   /// Opaque link indexes. The server no longer exposes raw download URLs.
   final List<int> links;
+  final List<SpecialtyOtherLink> otherLinks;
+}
+
+class SpecialtyOtherLink {
+  SpecialtyOtherLink({
+    required this.index,
+    required this.folder,
+    required this.name,
+    this.title,
+  });
+
+  factory SpecialtyOtherLink.fromJson(
+    Map<String, dynamic> json, {
+    required int fallbackIndex,
+  }) =>
+      SpecialtyOtherLink(
+        index: (json['index'] as num?)?.toInt() ?? fallbackIndex,
+        folder: json['folder'] as String? ?? '',
+        name: json['name'] as String? ?? '',
+        title: json['title'] as String?,
+      );
+
+  final int index;
+  final String folder;
+  final String name;
+  final String? title;
+
+  String get displayName {
+    final titled = title?.trim() ?? '';
+    if (titled.isNotEmpty) return titled;
+    final parts = name.split('/');
+    return parts.isEmpty ? name : parts.last;
+  }
 }
 
 class Guide {
@@ -404,6 +449,16 @@ class Api {
         .toList();
   }
 
+  Future<Specialty> specialtyDetails(String id) async {
+    await _loadCookie();
+    final response = await _client.get(
+      Uri.parse('$apiBase/api/specialties/${Uri.encodeComponent(id)}'),
+      headers: _headers,
+    );
+    if (response.statusCode != 200) throw _failure(response);
+    return Specialty.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
   Future<List<Guide>> guides() async {
     await _loadCookie();
     final response = await _client.get(
@@ -478,12 +533,20 @@ class Api {
   }
 
   /// Consumes one balance unit for one specific specialty link.
-  Future<String> trackSpecialty(String specialtyId, int linkIndex) async {
+  Future<String> trackSpecialty(
+    String specialtyId,
+    int linkIndex, {
+    bool other = false,
+  }) async {
     await _loadCookie();
     final response = await _client.post(
       Uri.parse('$apiBase/api/specialties/track'),
       headers: await _appHeaders(),
-      body: jsonEncode({'specialtyId': specialtyId, 'linkIndex': linkIndex}),
+      body: jsonEncode({
+        'specialtyId': specialtyId,
+        'linkIndex': linkIndex,
+        if (other) 'source': 'other',
+      }),
     );
     if (response.statusCode != 200) throw _failure(response);
     return _grantPath(response);

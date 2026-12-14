@@ -4,15 +4,18 @@ import { sql } from "drizzle-orm";
 import { ADMIN_COOKIE, isAuthorizedAdmin } from "@/lib/admin-auth";
 import { adminResponseHeaders, rejectCrossOriginWrite } from "@/lib/admin-http";
 import { db } from "@/db";
-import { isArchiveConfigured, uploadToArchive } from "@/lib/archiveUpload";
 import {
   PROGRAMS_ARCHIVE_ITEM,
   ensureProgramUploadChunksTable,
   ensureTrainingProgramsTable,
   extractProgramCode,
+  isSameProgram,
+  listProgramsByCodes,
   programArchiveKey,
   programKindFromText,
+  toProgramConflict,
 } from "@/lib/trainingPrograms";
+import { deleteFromArchive, isArchiveConfigured, uploadToArchive } from "@/lib/archiveUpload";
 import { MAX_GUIDE_FILE_BYTES } from "@/lib/uploadLimits";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +41,7 @@ export async function POST(request: Request) {
     code?: string;
     title?: string;
     kind?: string;
+    replace?: boolean;
   } | null;
   const sessionId = String(body?.sessionId ?? "").trim();
   const fileName = String(body?.fileName ?? "").trim();
@@ -75,6 +79,29 @@ export async function POST(request: Request) {
   const title = String(body?.title ?? "").trim() || fileName.replace(/\.pdf$/i, "").trim() || fileName;
   const kind = programKindFromText(String(body?.kind ?? fileName));
   const key = programArchiveKey(code, kind, fileName);
+  const replace = body?.replace === true;
+
+  // Block uploading the same specialty (same code + same kind) twice.
+  let existing: Awaited<ReturnType<typeof listProgramsByCodes>> = [];
+  try {
+    existing = (await listProgramsByCodes([code])).filter((row) => isSameProgram(row, code, kind));
+  } catch (error) {
+    console.error("program duplicate lookup failed", error);
+    await clearSession();
+    return fail("internal", 500);
+  }
+  if (existing.length > 0 && !replace) {
+    await clearSession();
+    return NextResponse.json(
+      {
+        error: "duplicate-program",
+        code,
+        kind,
+        existing: existing.map(toProgramConflict),
+      },
+      { status: 409, headers: adminResponseHeaders },
+    );
+  }
 
   try {
     const uploaded = await uploadToArchive(PROGRAMS_ARCHIVE_ITEM, key, buffer, "application/pdf");
@@ -86,8 +113,14 @@ export async function POST(request: Request) {
       RETURNING id
     `);
     const id = (inserted as unknown as { rows?: { id: string }[] }).rows?.[0]?.id ?? null;
+    if (replace && existing.length > 0) {
+      for (const row of existing) {
+        if (row.archive_path) await deleteFromArchive(PROGRAMS_ARCHIVE_ITEM, row.archive_path);
+        await db.execute(sql`DELETE FROM training_programs WHERE id = ${row.id}`);
+      }
+    }
     return NextResponse.json(
-      { ok: true, id, code, title, kind, url: uploaded.url },
+      { ok: true, id, code, title, kind, url: uploaded.url, replaced: replace ? existing.length : 0 },
       { headers: adminResponseHeaders },
     );
   } catch (error) {

@@ -4,14 +4,17 @@ import { sql } from "drizzle-orm";
 import { ADMIN_COOKIE, isAuthorizedAdmin } from "@/lib/admin-auth";
 import { adminResponseHeaders, rejectCrossOriginWrite } from "@/lib/admin-http";
 import { db } from "@/db";
-import { isArchiveConfigured, uploadToArchive } from "@/lib/archiveUpload";
 import {
   PROGRAMS_ARCHIVE_ITEM,
   ensureTrainingProgramsTable,
   extractProgramCode,
+  isSameProgram,
+  listProgramsByCodes,
   programArchiveKey,
   programKindFromText,
+  toProgramConflict,
 } from "@/lib/trainingPrograms";
+import { deleteFromArchive, isArchiveConfigured, uploadToArchive } from "@/lib/archiveUpload";
 import { MAX_GUIDE_FILE_BYTES } from "@/lib/uploadLimits";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +47,27 @@ export async function POST(request: Request) {
   const title = String(form.get("title") ?? "").trim() || file.name.replace(/\.pdf$/i, "").trim() || file.name;
   const kind = programKindFromText(String(form.get("kind") ?? file.name));
   const key = programArchiveKey(code, kind, file.name);
+  const replace = String(form.get("replace") ?? "") === "1";
+
+  // Block uploading the same specialty (same code + same kind) twice.
+  let existing: Awaited<ReturnType<typeof listProgramsByCodes>> = [];
+  try {
+    existing = (await listProgramsByCodes([code])).filter((row) => isSameProgram(row, code, kind));
+  } catch (error) {
+    console.error("program duplicate lookup failed", error);
+    return fail("internal", 500);
+  }
+  if (existing.length > 0 && !replace) {
+    return NextResponse.json(
+      {
+        error: "duplicate-program",
+        code,
+        kind,
+        existing: existing.map(toProgramConflict),
+      },
+      { status: 409, headers: adminResponseHeaders },
+    );
+  }
 
   let uploaded: { url: string };
   try {
@@ -61,8 +85,15 @@ export async function POST(request: Request) {
       RETURNING id
     `);
     const id = (result as unknown as { rows?: { id: string }[] }).rows?.[0]?.id ?? null;
+    // Replacement is applied only after the new file is safely stored.
+    if (replace && existing.length > 0) {
+      for (const row of existing) {
+        if (row.archive_path) await deleteFromArchive(PROGRAMS_ARCHIVE_ITEM, row.archive_path);
+        await db.execute(sql`DELETE FROM training_programs WHERE id = ${row.id}`);
+      }
+    }
     return NextResponse.json(
-      { ok: true, id, code, title, kind, url: uploaded.url },
+      { ok: true, id, code, title, kind, url: uploaded.url, replaced: replace ? existing.length : 0 },
       { headers: adminResponseHeaders },
     );
   } catch (error) {

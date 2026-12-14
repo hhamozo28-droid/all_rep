@@ -156,7 +156,9 @@ class _HomeScreenState extends State<HomeScreen>
     try {
       final info = await Api.instance.latestVersion();
       final latest = (info['version'] as String?)?.trim() ?? '';
-      if (latest.isEmpty || !_isNewerVersion(latest, appVersion) || !mounted) return;
+      if (latest.isEmpty || !_isNewerVersion(latest, appVersion) || !mounted) {
+        return;
+      }
       final page = (info['page'] as String?) ?? '/download';
       await showDialog<void>(
         context: context,
@@ -168,7 +170,8 @@ class _HomeScreenState extends State<HomeScreen>
               Text(updateAvailable),
             ],
           ),
-          content: Text('$updateAvailableBody\n\n$appVersion → $latest', style: const TextStyle(height: 1.6)),
+          content: Text('$updateAvailableBody\n\n$appVersion → $latest',
+              style: const TextStyle(height: 1.6)),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
@@ -178,9 +181,7 @@ class _HomeScreenState extends State<HomeScreen>
               onPressed: () async {
                 final uri = Uri.parse(Api.absolute(page));
                 Navigator.of(context).pop();
-                if (await canLaunchUrl(uri)) {
-                  await launchUrl(uri, mode: LaunchMode.externalApplication);
-                }
+                await launchUrl(uri, mode: LaunchMode.externalApplication);
               },
               child: const Text(updateNow),
             ),
@@ -245,7 +246,9 @@ class _HomeScreenState extends State<HomeScreen>
                             item.message,
                             style: TextStyle(
                               height: 1.5,
-                              fontWeight: item.read ? FontWeight.normal : FontWeight.w700,
+                              fontWeight: item.read
+                                  ? FontWeight.normal
+                                  : FontWeight.w700,
                             ),
                           ),
                         ),
@@ -253,7 +256,8 @@ class _HomeScreenState extends State<HomeScreen>
                         IconButton(
                           tooltip: close,
                           onPressed: () async {
-                            await Api.instance.markNotificationsRead(id: item.id);
+                            await Api.instance
+                                .markNotificationsRead(id: item.id);
                             await _loadNotifications();
                           },
                           icon: const Icon(Icons.close, size: 18),
@@ -309,11 +313,10 @@ class _HomeScreenState extends State<HomeScreen>
   /// Open it in the browser so the user can download there.
   Future<void> _openExternal(String url) async {
     final uri = Uri.tryParse(url);
-    if (uri == null || !(await canLaunchUrl(uri))) {
+    if (uri == null ||
+        !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (mounted) _snack(saveFailed);
-      return;
     }
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   /// Opens a shared deep link inside the app with the signed-in session.
@@ -473,10 +476,14 @@ class _HomeScreenState extends State<HomeScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.grid_view_rounded, size: 20, color: Color(0xFF0E6F5C)),
+                      Icon(Icons.grid_view_rounded,
+                          size: 20, color: Color(0xFF0E6F5C)),
                       SizedBox(height: 3),
                       Text(specialtiesTab,
-                          style: TextStyle(color: Color(0xFF0E6F5C), fontSize: 12, fontWeight: FontWeight.w600)),
+                          style: TextStyle(
+                              color: Color(0xFF0E6F5C),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600)),
                     ],
                   ),
                 ),
@@ -484,10 +491,14 @@ class _HomeScreenState extends State<HomeScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.menu_book_rounded, size: 20, color: Color(0xFFB45309)),
+                      Icon(Icons.menu_book_rounded,
+                          size: 20, color: Color(0xFFB45309)),
                       SizedBox(height: 3),
                       Text(guidesTab,
-                          style: TextStyle(color: Color(0xFFB45309), fontSize: 12, fontWeight: FontWeight.w600)),
+                          style: TextStyle(
+                              color: Color(0xFFB45309),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600)),
                     ],
                   ),
                 ),
@@ -495,10 +506,14 @@ class _HomeScreenState extends State<HomeScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.school_outlined, size: 20, color: Color(0xFF6D28D9)),
+                      Icon(Icons.school_outlined,
+                          size: 20, color: Color(0xFF6D28D9)),
                       SizedBox(height: 3),
                       Text(programsTab,
-                          style: TextStyle(color: Color(0xFF6D28D9), fontSize: 12, fontWeight: FontWeight.w600)),
+                          style: TextStyle(
+                              color: Color(0xFF6D28D9),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600)),
                     ],
                   ),
                 ),
@@ -567,13 +582,15 @@ class _HomeScreenState extends State<HomeScreen>
                   color: Colors.white.withOpacity(0.16),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 24),
+                child: const Icon(Icons.menu_book_rounded,
+                    color: Colors.white, size: 24),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   appName,
-                  style: theme.textTheme.titleLarge?.copyWith(color: Colors.white),
+                  style:
+                      theme.textTheme.titleLarge?.copyWith(color: Colors.white),
                 ),
               ),
               Column(
@@ -581,11 +598,13 @@ class _HomeScreenState extends State<HomeScreen>
                 children: [
                   Text(
                     tagline,
-                    style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: Colors.white70),
                   ),
                   Text(
                     'v$appVersion',
-                    style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: Colors.white70),
                   ),
                 ],
               ),
@@ -623,13 +642,15 @@ class _HomeScreenState extends State<HomeScreen>
                 if (exhausted)
                   Text(
                     limitReached,
-                    style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.danger),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: AppTheme.danger),
                   ),
                 IconButton(
                   tooltip: retry,
                   visualDensity: VisualDensity.compact,
                   onPressed: _refreshStatus,
-                  icon: const Icon(Icons.refresh, size: 20, color: AppTheme.primary),
+                  icon: const Icon(Icons.refresh,
+                      size: 20, color: AppTheme.primary),
                 ),
               ],
             ),
@@ -711,11 +732,10 @@ class _ProgramsTabState extends State<_ProgramsTab> {
 
   Future<void> _openArchive(Program program) async {
     final uri = Uri.tryParse(program.archiveUrl);
-    if (uri == null || !await canLaunchUrl(uri)) {
+    if (uri == null ||
+        !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (mounted) _snack(saveFailed);
-      return;
     }
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _copyLink(Program program) async {
@@ -826,7 +846,8 @@ class _ProgramsTabState extends State<_ProgramsTab> {
                         physics: const AlwaysScrollableScrollPhysics(),
                         itemCount: items.length,
                         separatorBuilder: (_, __) => const SizedBox(height: 10),
-                        itemBuilder: (context, index) => _programCard(items[index]),
+                        itemBuilder: (context, index) =>
+                            _programCard(items[index]),
                       ),
                     ),
         ),
@@ -864,7 +885,8 @@ class _ProgramsTabState extends State<_ProgramsTab> {
                 ),
                 const SizedBox(width: 6),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: AppTheme.primarySoft,
                     borderRadius: BorderRadius.circular(10),
@@ -1005,18 +1027,25 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
 
   Future<void> _openExternal(String url) async {
     final uri = Uri.tryParse(url);
-    if (uri == null || !(await canLaunchUrl(uri))) {
+    if (uri == null ||
+        !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (mounted) _snack(saveFailed);
-      return;
     }
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
-  Future<void> _openLink(Specialty item, int linkIndex) async {
+  Future<void> _openLink(
+    Specialty item,
+    int linkIndex, {
+    bool other = false,
+  }) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final grantPath = await Api.instance.trackSpecialty(item.id, linkIndex);
+      final grantPath = await Api.instance.trackSpecialty(
+        item.id,
+        linkIndex,
+        other: other,
+      );
       await widget.onConsumed();
       final directory = await getTemporaryDirectory();
       final downloaded = await Api.instance.deliverGrant(
@@ -1071,7 +1100,9 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
             .toList();
     final shown = _trackFilter == 'all'
         ? visible
-        : visible.where((s) => trackOf(s.code, s.track) == _trackFilter).toList();
+        : visible
+            .where((s) => trackOf(s.code, s.track) == _trackFilter)
+            .toList();
     return Column(
       children: [
         Padding(
@@ -1115,7 +1146,9 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
         ),
         Expanded(
           child: shown.isEmpty
-              ? const Center(child: Text(noResults, style: TextStyle(color: AppTheme.muted)))
+              ? const Center(
+                  child:
+                      Text(noResults, style: TextStyle(color: AppTheme.muted)))
               : RefreshIndicator(
                   onRefresh: () => _load(keepList: true),
                   child: ListView.separated(
@@ -1123,7 +1156,8 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
                     physics: const AlwaysScrollableScrollPhysics(),
                     itemCount: shown.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) => _specialtyCard(shown[index]),
+                    itemBuilder: (context, index) =>
+                        _specialtyCard(shown[index]),
                   ),
                 ),
         ),
@@ -1133,78 +1167,91 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
 
   Widget _specialtyCard(Specialty item) {
     final theme = Theme.of(context);
-    final links = item.links;
     final track = trackOf(item.code, item.track);
     final trackHex = trackColor(track);
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primarySoft,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    item.code,
-                    textDirection: TextDirection.ltr,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: AppTheme.primaryDark,
-                      letterSpacing: 0.5,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => _SpecialtyDetailScreen(
+              item: item,
+              onOpenLink: (index, other) =>
+                  _openLink(item, index, other: other),
+              exhausted: widget.exhausted,
+            ),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primarySoft,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      item.code,
+                      textDirection: TextDirection.ltr,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.primaryDark,
+                        letterSpacing: 0.5,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: trackHex,
-                    borderRadius: BorderRadius.circular(10),
+                  const SizedBox(width: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: trackHex,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      trackLabel(track),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700),
+                    ),
                   ),
-                  child: Text(
-                    trackLabel(track),
-                    style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
-                  ),
-                ),
-                const Spacer(),
-                const Icon(Icons.folder_open_rounded, color: AppTheme.accent, size: 22),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              item.name,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                _statChip(theme, '$modulesLabel: ${item.modules}'),
-                _statChip(theme, '$lessonsLabel: ${item.lessons}'),
-                _statChip(theme, '$filesLabel: ${item.filesCount}'),
-              ],
-            ),
-            if (links.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _linkButton(item, links[0], sheetsLink),
-                  if (links.length > 1) _linkButton(item, links[1], notesLink),
+                  const Spacer(),
+                  const Icon(Icons.chevron_left_rounded,
+                      color: AppTheme.accent, size: 24),
                 ],
               ),
+              const SizedBox(height: 8),
+              Text(
+                item.name,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  _statChip(theme, '$modulesLabel: ${item.modules}'),
+                  _statChip(theme, '$lessonsLabel: ${item.lessons}'),
+                  _statChip(theme, '$filesLabel: ${item.filesCount}'),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                specialtyDetailsHint,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: AppTheme.primary),
+              ),
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -1227,15 +1274,288 @@ class _SpecialtiesTabState extends State<_SpecialtiesTab> {
       ),
     );
   }
+}
 
-  Widget _linkButton(Specialty item, int linkIndex, String label) {
-    return OutlinedButton.icon(
-      onPressed:
-          (_busy || widget.exhausted) ? null : () => _openLink(item, linkIndex),
-      icon: const Icon(Icons.download_outlined, size: 18),
+class _SpecialtyDetailScreen extends StatefulWidget {
+  const _SpecialtyDetailScreen({
+    required this.item,
+    required this.onOpenLink,
+    required this.exhausted,
+  });
+
+  final Specialty item;
+  final Future<void> Function(int linkIndex, bool other) onOpenLink;
+  final bool exhausted;
+
+  @override
+  State<_SpecialtyDetailScreen> createState() => _SpecialtyDetailScreenState();
+}
+
+class _SpecialtyDetailScreenState extends State<_SpecialtyDetailScreen> {
+  late Specialty _item;
+  bool _loading = true;
+  bool _loadError = false;
+  int? _busyLink;
+  bool _busyOther = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _item = widget.item;
+    _loadDetails();
+  }
+
+  Future<void> _loadDetails() async {
+    setState(() {
+      _loading = true;
+      _loadError = false;
+    });
+    try {
+      final item = await Api.instance.specialtyDetails(widget.item.id);
+      if (!mounted) return;
+      setState(() {
+        _item = item;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loadError = true;
+        _loading = false;
+      });
+    }
+  }
+
+  String _linkLabel(int index) {
+    if (index == 0) return sheetsLink;
+    if (index == 1) return notesLink;
+    return '$linkTab ${index + 1}';
+  }
+
+  List<_SpecialtyLinkTab> _tabsFor(Specialty item) {
+    final tabs = <_SpecialtyLinkTab>[
+      for (final index in item.links)
+        _SpecialtyLinkTab(
+          label: _linkLabel(index),
+          links: [
+            _SpecialtyDownloadLink(
+              index: index,
+              name: _linkLabel(index),
+              other: false,
+            ),
+          ],
+        ),
+    ];
+    final folders = <String, List<SpecialtyOtherLink>>{};
+    for (final link in item.otherLinks) {
+      folders.putIfAbsent(link.folder, () => []).add(link);
+    }
+    for (final folder in folders.entries) {
+      tabs.add(
+        _SpecialtyLinkTab(
+          label: folder.key.isEmpty ? filesLabel : folder.key,
+          links: [
+            for (final link in folder.value)
+              _SpecialtyDownloadLink(
+                index: link.index,
+                name: link.displayName,
+                other: true,
+              ),
+          ],
+        ),
+      );
+    }
+    return tabs;
+  }
+
+  Future<void> _openLink(_SpecialtyDownloadLink link) async {
+    if (_busyLink != null || widget.exhausted) return;
+    setState(() {
+      _busyLink = link.index;
+      _busyOther = link.other;
+    });
+    try {
+      await widget.onOpenLink(link.index, link.other);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busyLink = null;
+          _busyOther = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final item = _item;
+    if (_loading) {
+      return Scaffold(
+        appBar: AppBar(title: Text(item.name)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_loadError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(item.name)),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(networkError),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: _loadDetails,
+                child: const Text(retry),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final tabs = _tabsFor(item);
+    return DefaultTabController(
+      length: tabs.isEmpty ? 1 : tabs.length,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
+        body: Column(
+          children: [
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.code,
+                      textDirection: TextDirection.ltr,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: AppTheme.primary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        _detailStat('$modulesLabel: ${item.modules}'),
+                        _detailStat('$lessonsLabel: ${item.lessons}'),
+                        _detailStat('$filesLabel: ${item.filesCount}'),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (tabs.isEmpty)
+              const Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Text(emptySpecialtyLinks),
+                  ),
+                ),
+              )
+            else ...[
+              Material(
+                color: Colors.white,
+                child: TabBar(
+                  isScrollable: tabs.length > 2,
+                  tabs: [
+                    for (final tab in tabs)
+                      Tab(text: '${tab.label} (${tab.links.length})'),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    for (final tab in tabs) _linkPanel(tab),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _detailStat(String label) {
+    return Chip(
+      visualDensity: VisualDensity.compact,
       label: Text(label),
     );
   }
+
+  Widget _linkPanel(_SpecialtyLinkTab tab) {
+    return ListView.separated(
+      padding: const EdgeInsets.all(12),
+      itemCount: tab.links.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 8),
+      itemBuilder: (context, index) {
+        final link = tab.links[index];
+        final busy = _busyLink == link.index && _busyOther == link.other;
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    link.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                FilledButton(
+                  onPressed: (_busyLink != null || widget.exhausted)
+                      ? null
+                      : () => _openLink(link),
+                  child: busy
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text(download),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SpecialtyLinkTab {
+  const _SpecialtyLinkTab({required this.label, required this.links});
+
+  final String label;
+  final List<_SpecialtyDownloadLink> links;
+}
+
+class _SpecialtyDownloadLink {
+  const _SpecialtyDownloadLink({
+    required this.index,
+    required this.name,
+    required this.other,
+  });
+
+  final int index;
+  final String name;
+  final bool other;
 }
 
 class _GuidesTab extends StatefulWidget {
@@ -1295,11 +1615,10 @@ class _GuidesTabState extends State<_GuidesTab> {
 
   Future<void> _openExternal(String url) async {
     final uri = Uri.tryParse(url);
-    if (uri == null || !(await canLaunchUrl(uri))) {
+    if (uri == null ||
+        !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (mounted) _snack(saveFailed);
-      return;
     }
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   String _fileNameFor(Guide guide) {
@@ -1319,7 +1638,8 @@ class _GuidesTabState extends State<_GuidesTab> {
     if (_busyId != null) return;
     setState(() => _busyId = guide.id);
     try {
-      final grantPath = await Api.instance.trackGuide(guide.id, download: download);
+      final grantPath =
+          await Api.instance.trackGuide(guide.id, download: download);
       await widget.onConsumed();
       final directory = download
           ? await getApplicationDocumentsDirectory()
