@@ -89,30 +89,38 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
         ← {t("back")}
       </button>
 
-      <section
-        className="relative overflow-hidden rounded-lg border border-line bg-white p-5"
-        style={
-          heroHasBackground
-            ? {
-                backgroundImage: `url(/backgrounds/wide/${code}.webp), url(/backgrounds/${code}.webp)`,
-                backgroundSize: "cover, cover",
-                backgroundPosition: "center, center",
-                backgroundRepeat: "no-repeat, no-repeat",
-              }
-            : undefined
-        }
-      >
+      <section className="overflow-hidden rounded-lg border border-line bg-white">
         {heroHasBackground && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0"
+          <div
+            className="relative h-[104px] w-full"
             style={{
-              background:
-                "linear-gradient(180deg, rgba(250,249,246,0.62) 0%, rgba(250,249,246,0.80) 48%, rgba(250,249,246,0.94) 100%)",
+              backgroundImage: `url(/backgrounds/wide/${code}.webp)`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
             }}
-          />
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(250,249,246,0.05) 0%, rgba(255,255,255,0.46) 100%)",
+              }}
+            />
+          </div>
         )}
-        <div className="relative">
+        <div className={heroHasBackground ? "relative px-5 pb-5" : "relative p-5"}>
+          {heroHasBackground && (
+            <div
+              aria-hidden="true"
+              className="-mt-7 mb-3 h-14 w-14 rounded-2xl border-4 border-white shadow-md"
+              style={{
+                backgroundImage: `url(/backgrounds/${code}.webp)`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            />
+          )}
         <div className="flex items-center justify-between gap-2">
           <p dir="ltr" className="font-mono text-sm font-semibold text-primary-deep text-start">
             {metricMeasureCodes.length > 0 ? `HRT04Q ${metricMeasureCodes.join(", ")}` : item.code}
