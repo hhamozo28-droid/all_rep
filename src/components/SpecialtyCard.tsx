@@ -24,7 +24,6 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
   const trainingType = String(item.trainingType ?? "").trim();
-  const contentType = String(item.contentType ?? "").trim();
   const name = specialtyName(item, locale);
   const number = new Intl.NumberFormat(locale);
   const newPlanFolders = ["مخططات المقاييس", "مخططات الدروس"];
@@ -112,9 +111,6 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
             >
               {name}
             </h3>
-            {contentType ? (
-              <p className="mt-1 truncate text-[10px] leading-tight text-soft">{contentType}</p>
-            ) : null}
           </div>
         </div>
 

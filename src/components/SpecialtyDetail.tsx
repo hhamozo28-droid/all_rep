@@ -46,8 +46,29 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
   const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
   const code = item.code.split(/\s+/)[0] || item.code;
-  // تجربة مبدئية على تخصص واحد؛ بعد الموافقة تُزال النقلة الشرطية لتعميمها على الجميع.
-  const heroHasBackground = code === "MES05Q";
+  const [heroStrip, setHeroStrip] = useState<string | null>(null);
+  const [heroThumb, setHeroThumb] = useState<string | null>(null);
+  useEffect(() => {
+    if (!code) return;
+    let cancelled = false;
+    const wide = `/backgrounds/wide/${code}.webp`;
+    const square = `/backgrounds/${code}.webp`;
+    const strip = new Image();
+    strip.onload = () => { if (!cancelled) setHeroStrip(wide); };
+    strip.onerror = () => {
+      const fallback = new Image();
+      fallback.onload = () => { if (!cancelled) setHeroStrip(square); };
+      fallback.onerror = () => { if (!cancelled) setHeroStrip(null); };
+      fallback.src = square;
+    };
+    strip.src = wide;
+    const thumb = new Image();
+    thumb.onload = () => { if (!cancelled) setHeroThumb(square); };
+    thumb.onerror = () => { if (!cancelled) setHeroThumb(null); };
+    thumb.src = square;
+    return () => { cancelled = true; };
+  }, [code]);
+  const heroImage = heroStrip ?? heroThumb;
   const { canDownload, remaining } = useDownloadStatus();
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
   const details = [
@@ -90,11 +111,11 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
       </button>
 
       <section className="overflow-hidden rounded-lg border border-line bg-white">
-        {heroHasBackground && (
+        {heroImage && (
           <div
             className="relative h-[104px] w-full"
             style={{
-              backgroundImage: `url(/backgrounds/wide/${code}.webp)`,
+              backgroundImage: `url(${heroImage})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
@@ -109,13 +130,13 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
             />
           </div>
         )}
-        <div className={heroHasBackground ? "relative px-5 pb-5" : "relative p-5"}>
-          {heroHasBackground && (
+        <div className={heroImage ? "relative px-5 pb-5" : "relative p-5"}>
+          {heroImage && (
             <div
               aria-hidden="true"
               className="-mt-7 mb-3 h-14 w-14 rounded-2xl border-4 border-white shadow-md"
               style={{
-                backgroundImage: `url(/backgrounds/${code}.webp)`,
+                backgroundImage: `url(${heroThumb ?? heroImage})`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
@@ -142,7 +163,6 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
           </span>
           <h1 className="text-xl font-bold text-ink">{specialtyName(item, locale)}</h1>
         </div>
-        {item.contentType && <p className="mt-1 text-sm text-soft">{item.contentType}</p>}
         <div className="mt-4 grid grid-cols-2 gap-y-3 border-t border-line pt-4 text-sm">
           {details.map(([label, value]) => (
             <div key={label}>
