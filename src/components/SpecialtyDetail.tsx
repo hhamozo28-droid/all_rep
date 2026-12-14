@@ -45,6 +45,9 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
       : []) as string[];
   const track = normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
   const trackMeta = TRACK_META[track];
+  const code = item.code.split(/\s+/)[0] || item.code;
+  // تجربة مبدئية على تخصص واحد؛ بعد الموافقة تُزال النقلة الشرطية لتعميمها على الجميع.
+  const heroHasBackground = code === "MES05Q";
   const { canDownload, remaining } = useDownloadStatus();
   const showCount = (value: number) => (value > 0 ? number.format(value) : "/");
   const details = [
@@ -86,7 +89,25 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
         ← {t("back")}
       </button>
 
-      <section className="rounded-lg border border-line bg-white p-5">
+      <section
+        className="relative overflow-hidden rounded-lg border border-line bg-white p-5"
+        style={
+          heroHasBackground
+            ? { backgroundImage: `url(/backgrounds/${code}.webp)`, backgroundSize: "cover", backgroundPosition: "center" }
+            : undefined
+        }
+      >
+        {heroHasBackground && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(250,249,246,0.62) 0%, rgba(250,249,246,0.80) 48%, rgba(250,249,246,0.94) 100%)",
+            }}
+          />
+        )}
+        <div className="relative">
         <div className="flex items-center justify-between gap-2">
           <p dir="ltr" className="font-mono text-sm font-semibold text-primary-deep text-start">
             {metricMeasureCodes.length > 0 ? `HRT04Q ${metricMeasureCodes.join(", ")}` : item.code}
@@ -120,6 +141,7 @@ export default function SpecialtyDetail({ item }: { item: SpecialtyItem }) {
         <p className="mt-4 text-xs text-soft">
           {t("published")}: {formatDate(item.publishedAt, locale)}
         </p>
+        </div>
       </section>
 
       <section className="rounded-lg border border-line bg-white p-5">
