@@ -68,6 +68,7 @@ const SPECIALTY_NAMES: Record<string, Entry> = {
   "التجميل ومستحضرات التجميل": { ar: "التجميل ومستحضرات التجميل", en: "Beauty and Cosmetics", fr: "Beauté et cosmétiques" },
   "المكياج والمانيكير": { ar: "المكياج والمانيكير", en: "Makeup and Manicure", fr: "Maquillage et manucure" },
   "المكياج والمانيكير والباديكير": { ar: "المكياج والمانيكير والباديكير", en: "Makeup, Manicure and Pedicure", fr: "Maquillage, manucure et pédicure" },
+  "المكياج والمانيكور": { ar: "المكياج والمانيكور", en: "Makeup and Manicure", fr: "Maquillage et manucure" },
 };
 
 /**
