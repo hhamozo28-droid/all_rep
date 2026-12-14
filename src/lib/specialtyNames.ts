@@ -66,6 +66,7 @@ const SPECIALTY_NAMES: Record<string, Entry> = {
   "جزارة ومنتجات اللحوم": { ar: "جزارة ومنتجات اللحوم", en: "Butchery and Meat Products", fr: "Boucherie et produits carnés" },
   "مساعِدة الأمومة": { ar: "مساعِدة الأمومة", en: "Childcare Assistant", fr: "Assistante maternelle" },
   "التجميل ومستحضرات التجميل": { ar: "التجميل ومستحضرات التجميل", en: "Beauty and Cosmetics", fr: "Beauté et cosmétiques" },
+  "المكياج والمانيكير": { ar: "المكياج والمانيكير", en: "Makeup and Manicure", fr: "Maquillage et manucure" },
 };
 
 /**
