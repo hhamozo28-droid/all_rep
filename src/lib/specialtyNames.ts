@@ -38,6 +38,7 @@ const SPECIALTY_NAMES: Record<string, Entry> = {
   "السياحة خيار وكالة الأسفار": { ar: "السياحة خيار وكالة الأسفار", en: "Tourism and Travel Agency", fr: "Tourisme et agence de voyage" },
   "مراقبة النوعية في الصناعات الغذائية": { ar: "مراقبة النوعية في الصناعات الغذائية", en: "Quality Control in Food Industries", fr: "Contrôle qualité dans les industries alimentaires" },
   "مُستغل المعلوماتية": { ar: "مُستغل المعلوماتية", en: "Informatics Specialist", fr: "Technicien en informatique" },
+  "مطور الويب والجوال": { ar: "مطور الويب والجوال", en: "Web and Mobile Developer", fr: "Développeur web et mobile" },
   "قاعدة المعطيات": { ar: "قاعدة المعطيات", en: "Databases", fr: "Bases de données" },
   "عامل في الميكرو معلوماتية": { ar: "عامل في الميكرو معلوماتية", en: "Micro-Informatics Technician", fr: "Technicien en micro-informatique" },
   "معالجة المياه": { ar: "معالجة المياه", en: "Water Treatment", fr: "Traitement de l'eau" },
