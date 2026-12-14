@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
 import AdminLink from "./AdminLink";
 import IdleLogout from "./IdleLogout";
 import LoginDialog from "./LoginDialog";
+import { BrandBackdrop } from "./BrandBackdrop";
 import { isLocale, useI18n, type Locale } from "@/lib/i18n";
 import { IconHome, IconLogout, IconMail, IconTrash, IconX } from "./icons";
 import DownloadStatusProvider from "./DownloadStatusProvider";
@@ -23,6 +24,8 @@ interface InstallPromptEvent extends Event {
 
 export default function AppShell({ children, user }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { t, locale, setLocale } = useI18n();
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [updateReady, setUpdateReady] = useState(false);
@@ -174,10 +177,11 @@ export default function AppShell({ children, user }: Props) {
     <DownloadStatusProvider
       initial={{ downloads: user?.downloads ?? 0, downloadLimit: user?.downloadLimit ?? null }}
     >
-    <div className="min-h-dvh">
+    <div className={`min-h-dvh ${isHome ? "relative" : ""}`}>
+      {isHome && <BrandBackdrop />}
       <IdleLogout />
       <LoginDialog />
-      <header className="bg-paper">
+      <header className={isHome ? "relative bg-transparent" : "bg-paper"}>
         <div className="flex w-full flex-wrap items-center justify-between gap-2 px-2 py-2">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => router.push("/")} aria-label={t("home")} title={t("home")} className="rounded-md border border-line p-1.5 text-primary">
@@ -272,7 +276,7 @@ export default function AppShell({ children, user }: Props) {
           </div>
         </div>
       </header>
-      <div className="w-full bg-primary-soft px-2 py-2 text-center">
+      <div className={`w-full px-2 py-2 text-center ${isHome ? "relative bg-white/55 backdrop-blur-sm" : "bg-primary-soft"}`}>
         <p className="text-xs font-semibold text-primary-deep">{t("install")}</p>
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
           <Link href="/download" className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white">
@@ -288,8 +292,8 @@ export default function AppShell({ children, user }: Props) {
         </div>
         {installHint && <p className="mt-1 text-[11px] text-soft">{installHint}</p>}
       </div>
-      <main className="w-full px-2 py-4">{children}</main>
-      <footer className="w-full px-2 pb-3 text-center text-xs text-soft" dir="auto">
+      <main className={`w-full px-2 py-4 ${isHome ? "relative" : ""}`}>{children}</main>
+      <footer className={`w-full px-2 pb-3 text-center text-xs text-soft ${isHome ? "relative" : ""}`} dir="auto">
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
           <Link href="/download" className="hover:text-ink hover:underline">
             {t("androidApp")}

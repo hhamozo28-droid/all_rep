@@ -260,7 +260,7 @@ export default function Home({ published = false, welcome = false, isAdmin = fal
           ) : items.length === 0 ? (
             <p className="rounded-2xl border border-line bg-white p-8 text-sm text-soft">{t("noResults")}</p>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="flex flex-col gap-3">
               {items.map((item) => <SpecialtyCard key={item.id} item={item} />)}
             </div>
           )

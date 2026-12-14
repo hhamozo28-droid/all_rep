@@ -8,7 +8,7 @@ import { IconChevronRight } from "@/components/icons";
 import type { SpecialtyItem } from "@/types/specialty";
 import { formatMb } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
-import { badgeStyle, cardStyle, iconLetter } from "@/lib/tint";
+import { badgeStyle, iconLetter } from "@/lib/tint";
 import { specialtyName } from "@/lib/specialtyNames";
 import { otherLinksText } from "@/lib/otherLinksText";
 import { TRACK_META, normalizeTrack, trackFromCode } from "@/lib/specialtyTrack";
@@ -49,36 +49,23 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
   return (
     <article
       aria-labelledby={titleId}
-      className="group relative flex h-full min-h-[17rem] w-full flex-col overflow-hidden rounded-2xl border border-line bg-white p-4 text-start shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-within:ring-2 focus-within:ring-primary/70 focus-within:ring-offset-2"
-      style={cardStyle(item.code)}
+      className="group relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-line bg-white p-3 text-start shadow-sm transition-all duration-300 hover:shadow-md focus-within:ring-2 focus-within:ring-primary/70 focus-within:ring-offset-2"
     >
-      {/* Full specialty background image */}
+      {/* Specialty thumbnail */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+        className="pointer-events-none relative z-10 h-14 w-14 shrink-0 rounded-lg bg-cover bg-center shadow-sm ring-1 ring-white/80"
         style={{ backgroundImage: `url(/backgrounds/${code}.webp)` }}
       />
-      {/* Readability veil */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(250,249,246,0.56) 0%, rgba(250,249,246,0.70) 48%, rgba(250,249,246,0.92) 100%)",
-        }}
-      />
-
-      {/* Top accent mark — start/right in Arabic */}
-      <span aria-hidden="true" className="absolute top-4 start-4 z-10 h-3 w-1.5 rounded-sm bg-primary" />
 
       {/* Full-card link (sits under the interactive actions) */}
       <Link
         href={`/specialty/${item.id}`}
         aria-label={name}
-        className="absolute inset-0 z-[1] rounded-2xl"
+        className="absolute inset-0 z-[1]"
       />
 
-      <div className="pointer-events-none relative z-10 flex flex-1 flex-col">
+      <div className="pointer-events-none relative z-10 min-w-0 flex-1">
         {/* Header: badge (start/right) + Latin code (end/left) */}
         <div className="flex items-start justify-between gap-2">
           <span
@@ -95,39 +82,37 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           </span>
         </div>
 
-        {/* Title + content type */}
-        <div className="mt-3 flex items-start gap-2">
+        {/* Title */}
+        <div className="mt-1 flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white shadow-sm"
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold text-white shadow-sm"
             style={badgeStyle(item.code)}
           >
             {iconLetter(item.code)}
           </span>
-          <div className="min-w-0 flex-1">
-            <h3
-              id={titleId}
-              className="line-clamp-2 font-arabic-display text-base font-bold leading-snug text-ink"
-            >
-              {name}
-            </h3>
-          </div>
+          <h3
+            id={titleId}
+            className="min-w-0 truncate font-arabic-display text-sm font-bold leading-snug text-ink"
+          >
+            {name}
+          </h3>
         </div>
 
-        {/* Basic info — distributed across a two-column panel */}
-        <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl border border-white/70 bg-white/60 px-3 py-2 text-[10px] shadow-sm backdrop-blur-sm">
+        {/* Basic info */}
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-soft">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex items-center justify-between gap-1">
-              <dt className="text-soft">{stat.label}:</dt>
-              <dd dir="ltr" className="font-semibold text-ink">
+            <span key={stat.label}>
+              {stat.label}:{" "}
+              <span dir="ltr" className="font-semibold text-ink">
                 {stat.value}
-              </dd>
-            </div>
+              </span>
+            </span>
           ))}
-        </dl>
+        </div>
 
-        {/* Actions pinned to the bottom */}
-        <div className="mt-auto pt-3 pe-5">
+        {/* Actions */}
+        <div className="mt-1.5">
           {hasPlanTabs ? (
             <div className="pointer-events-auto flex flex-wrap items-center justify-start gap-1.5">
               {planTabs.map((tab) => (
@@ -177,7 +162,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
           )}
 
           {/* Direct downloads + quota status */}
-          <div className="pointer-events-auto mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="pointer-events-auto mt-1.5 flex flex-wrap items-center gap-1.5">
             {sheetsLink ? (
               <DownloadLink
                 specialtyId={item.id}
@@ -207,7 +192,7 @@ export default function SpecialtyCard({ item }: { item: SpecialtyItem }) {
         </div>
       </div>
 
-      <span className="pointer-events-none absolute bottom-4 end-4 z-10 text-soft" aria-hidden="true">
+      <span className="pointer-events-none relative z-10 self-center text-soft" aria-hidden="true">
         <IconChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
       </span>
     </article>

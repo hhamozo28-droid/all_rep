@@ -52,7 +52,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
       >
         دروسي<span className="text-[#e98b2a]">.</span>
       </p>
-      <p className={`mt-1 font-bold text-[#1d4d6b] ${compact ? "text-xs" : "text-sm"}`}>{t("brandTagline")}</p>
+      <p className={`font-bold text-[#1d4d6b] ${compact ? "mt-1 text-xs" : "mt-[38px] text-sm"}`}>{t("brandTagline")}</p>
     </div>
   );
 }
