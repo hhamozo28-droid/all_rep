@@ -1,5 +1,5 @@
 {
-  "name": "dorossi",
-  "forwardPorts": [3000, 4096],
-  "postAttachCommand": "bash /workspaces/.opencode/start.sh"
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}"
 }
