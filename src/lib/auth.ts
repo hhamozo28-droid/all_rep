@@ -91,34 +91,46 @@ export type SessionState =
  *   holds a different token → the account was signed in elsewhere (kick).
  */
 export async function getSessionState(): Promise<SessionState> {
-  await ensureWelcomeColumn();
+  // Self-heal the profiles columns; if the DB is unreachable (e.g. Neon
+  // over quota), continue without it so public pages can still render.
+  try {
+    await ensureWelcomeColumn();
+  } catch {
+    // DB unavailable; proceed with the session check below.
+  }
   const store = await cookies();
   const value = store.get(SESSION_COOKIE)?.value;
   const claimed = verifySession(value);
   if (!claimed) return { status: "none" };
 
-  const profs = await db
-    .select()
-    .from(profiles)
-    .where(eq(profiles.id, claimed.userId))
-    .limit(1);
-  const p = profs[0];
-  if (!p) return { status: "none" };
-  if (p.deletedAt || p.blocked || !p.approved) return { status: "none" };
+  try {
+    const profs = await db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, claimed.userId))
+      .limit(1);
+    const p = profs[0];
+    if (!p) return { status: "none" };
+    if (p.deletedAt || p.blocked || !p.approved) return { status: "none" };
 
-  const rows = await db
-    .select()
-    .from(userSessions)
-    .where(eq(userSessions.userId, p.id))
-    .limit(1);
-  const row = rows[0];
-  if (!row) return { status: "none" };
-  if (row.token !== value) return { status: "other-device" };
+    const rows = await db
+      .select()
+      .from(userSessions)
+      .where(eq(userSessions.userId, p.id))
+      .limit(1);
+    const row = rows[0];
+    if (!row) return { status: "none" };
+    if (row.token !== value) return { status: "other-device" };
 
-  return {
-    status: "ok",
-    user: { id: p.id, email: p.email, language: p.language, downloads: p.downloads, downloadLimit: p.downloadLimit },
-  };
+    return {
+      status: "ok",
+      user: { id: p.id, email: p.email, language: p.language, downloads: p.downloads, downloadLimit: p.downloadLimit },
+    };
+  } catch {
+    // DB unreachable; treat the visitor as signed out rather than
+    // failing the page render.
+    return { status: "none" };
+  }
 }
 
 /** Single-session: a new login overwrites the row (token + device), kicking the previous device. */

@@ -59,10 +59,19 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const themeRow = await db.select().from(meta).where(eq(meta.key, "theme")).limit(1);
-  const fontRow = await db.select().from(meta).where(eq(meta.key, "fontStyle")).limit(1);
-  const dataTheme = (THEMES as readonly string[]).includes(themeRow[0]?.value) ? themeRow[0].value : "default";
-  const dataFontStyle = (FONT_STYLES as readonly string[]).includes(fontRow[0]?.value) ? fontRow[0].value : "default";
+  // Admin display settings live in the meta table. The DB may be
+  // unreachable (e.g. Neon over quota), so fall back to defaults
+  // instead of failing the render for every page.
+  let dataTheme = "default";
+  let dataFontStyle = "default";
+  try {
+    const themeRow = await db.select().from(meta).where(eq(meta.key, "theme")).limit(1);
+    if (themeRow[0] && (THEMES as readonly string[]).includes(themeRow[0]?.value)) dataTheme = themeRow[0].value;
+    const fontRow = await db.select().from(meta).where(eq(meta.key, "fontStyle")).limit(1);
+    if (fontRow[0] && (FONT_STYLES as readonly string[]).includes(fontRow[0]?.value)) dataFontStyle = fontRow[0].value;
+  } catch {
+    // DB unavailable; use defaults.
+  }
   return (
     <html lang="ar" dir="rtl" data-theme={dataTheme} data-font-style={dataFontStyle} data-app-only={process.env.APP_ONLY_DOWNLOADS === "1" ? "1" : "0"} className={`${amiriArabic.variable} ${amiriArabicBold.variable} ${constani.variable}`}>
       <body className="min-h-dvh bg-paper font-sans text-ink antialiased">
