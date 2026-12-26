@@ -1,0 +1,248 @@
+{
+  "generatedAt": "2026-12-26T13:42:11.714Z",
+  "note": "Single new specialty prepared for user review before adding the remaining slug specialties to the platform.",
+  "platform": {
+    "code": "ART0714 اللباس التقليدي",
+    "name": "اللباس التقليدي",
+    "contentType": "مذكرات ومخططات",
+    "modules": 15,
+    "lessons": 15,
+    "filesCount": 45,
+    "sizeMb": 6.29,
+    "links": [],
+    "otherLinks": [
+      {
+        "name": "ART0714_M01_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M01_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M01_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M01_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M01_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M02_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M02_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M02_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M02_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M02_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M02_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M03_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M03_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M03_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M03_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M03_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M03_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M04_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M04_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M04_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M04_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M04_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M04_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M05_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M05_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M05_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M05_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M05_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M05_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M06_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M06_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M06_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M06_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M06_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M06_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M07_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M07_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M07_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M07_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M07_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M07_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M08_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M08_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M08_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M08_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M08_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M08_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M09_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M09_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M09_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M09_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M09_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M09_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M10_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M10_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M10_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M10_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M10_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M10_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M11_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M11_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M11_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M11_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M11_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M11_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M12_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M12_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M12_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M12_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M12_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M12_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M13_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M13_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M13_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M13_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M13_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M13_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M14_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M14_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M14_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M14_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M14_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M14_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M15_L01_مذكرة.pdf",
+        "folder": "المذكرات",
+        "url": "https://archive.org/download/traditional-clothing/%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/ART0714_M15_L01_%D9%85%D8%B0%D9%83%D8%B1%D8%A9.pdf"
+      },
+      {
+        "name": "ART0714_M15_مخطط_المقياس.pdf",
+        "folder": "مخططات المقاييس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%8A%D9%8A%D8%B3/ART0714_M15_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%A7%D8%B3.pdf"
+      },
+      {
+        "name": "ART0714_M15_L01_مخطط_الدرس.pdf",
+        "folder": "مخططات الدروس",
+        "url": "https://archive.org/download/traditional-clothing/%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3/ART0714_M15_L01_%D9%85%D8%AE%D8%B7%D8%B7_%D8%A7%D9%84%D8%AF%D8%B1%D8%B3.pdf"
+      }
+    ],
+    "track": "pe"
+  },
+  "archiveItem": "traditional-clothing",
+  "archiveDetailsUrl": "https://archive.org/details/traditional-clothing",
+  "background": {
+    "square": "/backgrounds/ART0714.webp",
+    "wide": "/backgrounds/wide/ART0714.webp"
+  }
+}

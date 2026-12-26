@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { asc } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { specialties } from "@/db/schema";
 import { ensureSeeded, serializeSpecialty } from "@/lib/seed";
@@ -12,7 +12,11 @@ export async function GET() {
     const rows = await db
       .select()
       .from(specialties)
-      .orderBy(asc(specialties.idx), asc(specialties.id));
+      .orderBy(
+        desc(specialties.publishedAt),
+        desc(specialties.idx),
+        desc(specialties.id),
+      );
     const latest = rows[0];
     return NextResponse.json({
       items: rows.map((row) => serializeSpecialty(row)),

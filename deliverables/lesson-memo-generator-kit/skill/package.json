@@ -1,0 +1,9 @@
+{
+  "name": "lesson-memo-generator-scripts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Arabic lesson memo generation + publishing for the all_rep platform",
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
+  }
+}

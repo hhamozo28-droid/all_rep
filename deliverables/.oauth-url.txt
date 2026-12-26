@@ -1,0 +1,1 @@
+https://accounts.google.com/o/oauth2/v2/auth?client_id=849375481828-ojt4sc7g476936eu8fa06rtdof56grq2.apps.googleusercontent.com&redirect_uri=http%3A%2F%2F127.0.0.1%3A8788&response_type=code&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdrive&access_type=offline&prompt=consent

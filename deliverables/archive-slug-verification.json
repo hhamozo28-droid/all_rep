@@ -1,0 +1,1645 @@
+{
+  "generatedAt": "2026-12-26T11:38:05.371Z",
+  "summary": {
+    "total": 272,
+    "full": 102,
+    "partial": 170,
+    "errored": 0,
+    "filesOk": 4097,
+    "filesTotal": 15020
+  },
+  "items": {
+    "AGR0703PEAPP": {
+      "item": "horticulture-apprenticeship",
+      "status": "partial",
+      "ok": 41,
+      "total": 60
+    },
+    "AGR1207": {
+      "item": "medicinal-aromatic-plants",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "AIG0712": {
+      "item": "printing-techniques",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "AGR1201": {
+      "item": "forest-auxiliaries",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "AGR0705": {
+      "item": "desert-agriculture",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "ART0714": {
+      "item": "traditional-clothing",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "ART0713": {
+      "item": "ceramics-zellige-option",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "AIG1203": {
+      "item": "infographic-design-production",
+      "status": "zero",
+      "ok": 0,
+      "total": 81
+    },
+    "ART1202": {
+      "item": "farida-leather-decoration",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "AIG1205": {
+      "item": "print-product-design",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "ART1201": {
+      "item": "wool-fabric-woven-option",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "ART1207": {
+      "item": "arabic-calligraphy-lessons",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "ART1209": {
+      "item": "jewelry-goldsmithing-inlay",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "ART1203": {
+      "item": "traditional-embroidery",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "BAM0701": {
+      "item": "building-carpentry",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "BAM0703": {
+      "item": "marine-carpentry",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BAM0704": {
+      "item": "artistic-furniture-carpentry",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "ART1204": {
+      "item": "traditional-pottery",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "BAM0702": {
+      "item": "timber-frame-carpentry",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "BAM0705": {
+      "item": "interior-carpentry",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BAM0706": {
+      "item": "wood-manufacturing",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "BTP0705": {
+      "item": "tiling-mosaic",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "BTP0703": {
+      "item": "painting-glazing",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "BTP0701": {
+      "item": "general-construction",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "BTP0702": {
+      "item": "plaster-plasterboard-works",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "BTP0708": {
+      "item": "formwork-rebar",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "BTP0706": {
+      "item": "sanitary-gas-installations",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "BTP0706PEAPP": {
+      "item": "sanitary-gas-fitting",
+      "status": "zero",
+      "ok": 0,
+      "total": 53
+    },
+    "BTP0710": {
+      "item": "stone-marble-carving",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "BTP0709": {
+      "item": "waterproofing",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP0711": {
+      "item": "soil-mechanics-lab-technician",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "BTP0707": {
+      "item": "central-heating",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "BTP0713": {
+      "item": "roof-frame-carpentry",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "BTP0715": {
+      "item": "surveying-topography",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "BTP0712": {
+      "item": "expanded-construction",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "BTP0716": {
+      "item": "construction-supervision",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "BTP0717": {
+      "item": "public-works-structures",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "BTP0718": {
+      "item": "geotechnics",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "BTP0720": {
+      "item": "construction-site-management",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "BTP0721": {
+      "item": "roads-networks",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP0722": {
+      "item": "public-works-management",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "BTP0724": {
+      "item": "architectural-drafting",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "BTP0725": {
+      "item": "reinforced-concrete-drafting",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP0730": {
+      "item": "housing-rehabilitation",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP1201": {
+      "item": "gypsum-gypsum-boards",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP0727": {
+      "item": "plumbing-heating-air-conditioning",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP1205": {
+      "item": "soil-mechanics-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "BTP0726": {
+      "item": "urban-planning",
+      "status": "zero",
+      "ok": 0,
+      "total": 93
+    },
+    "BTP1202": {
+      "item": "urban-planning-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "BTP1206": {
+      "item": "public-works-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "BTP1207": {
+      "item": "road-networks-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "BTP1208": {
+      "item": "architectural-studies-drafting",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "BTP1210": {
+      "item": "construction-facilities-management",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "BTP1801": {
+      "item": "road-maintenance-worker",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "BTP1212": {
+      "item": "cartography-lessons",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "BTP1214": {
+      "item": "sanitary-installations",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "BTP1802": {
+      "item": "furnishings-carpets",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "BTP1213": {
+      "item": "prestressed-concrete-worker",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "BTP1803": {
+      "item": "housing-renovation",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "BTP1804": {
+      "item": "thermal-acoustic-insulation",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "CIT0703": {
+      "item": "chemical-technician",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "BTP1902": {
+      "item": "building-facades",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "CIP1803": {
+      "item": "paper-cardboard-converting",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "CML0701": {
+      "item": "welding-lessons",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "CIP1901": {
+      "item": "plastics-processing",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "CML0705": {
+      "item": "steel-structures",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CML0702": {
+      "item": "auto-body-painting",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "CML0706": {
+      "item": "industrial-painting-worker",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "CML0703": {
+      "item": "metal-carpentry",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CML0704": {
+      "item": "aluminum-plastic-carpentry",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "CML0709": {
+      "item": "metal-construction-quality-control",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "CML0710": {
+      "item": "metal-construction-drafting",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CML0707": {
+      "item": "boilermaking-sheet-metal",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "CML0708": {
+      "item": "pipe-welding",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "CML0713": {
+      "item": "metal-manufacturing-scheduling",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CML0711": {
+      "item": "weld-inspection",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "CML0712": {
+      "item": "aluminum-plastic-fabrication",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "CML0716": {
+      "item": "metal-construction-methods",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CML1201": {
+      "item": "locks-bed-frames",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CML0715": {
+      "item": "steel-structure-studies",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "CML1203": {
+      "item": "vehicle-body-painting",
+      "status": "zero",
+      "ok": 0,
+      "total": 81
+    },
+    "CML0716E": {
+      "item": "aluminum-plastic-design",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "CML1204": {
+      "item": "sheet-section-welding",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "CML1202": {
+      "item": "forging-auto-bodywork",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CML1205": {
+      "item": "metal-construction-studies-drafting",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "CML1206": {
+      "item": "boilermaking-industrial-piping",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "CMS0702": {
+      "item": "milling-lessons",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "CMS0701": {
+      "item": "turning-lathe",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CMS0702N2": {
+      "item": "milling-operations",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "CMS0705": {
+      "item": "maintenance-mechanics",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "CMS0706": {
+      "item": "mechanical-manufacturing-methods",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "CML1205N3": {
+      "item": "metal-construction-drafting-basics",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "CMS0704": {
+      "item": "metal-casting-molds",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "CMS0709": {
+      "item": "industrial-maintenance-mechanics",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "CMS0710": {
+      "item": "mechanical-production-machining",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "CMS0708": {
+      "item": "mechanical-iron-construction-drafting",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CMS0712": {
+      "item": "foundry-casting",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "CMS0713": {
+      "item": "mechanical-industrial-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "CMS0716": {
+      "item": "mechanical-production-operations",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "CMS0717": {
+      "item": "cast-alloys-foundry",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "CMS1202": {
+      "item": "grinding-lessons",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "CMS1201": {
+      "item": "mechanical-machining",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CMS1203": {
+      "item": "cnc-lathe-operation",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CPX0702": {
+      "item": "automotive-furniture-upholstery",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CPX0703": {
+      "item": "tannery-machine-operation",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "CPX0704": {
+      "item": "leather-industry",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "CPX0705": {
+      "item": "tannery-preparation-operator",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "CMS14": {
+      "item": "mechanical-systems-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "CMS1901": {
+      "item": "materials-processing",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "CPX1201": {
+      "item": "footwear-leather-cutting",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "ELE0701": {
+      "item": "automotive-electricity",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "CPX0706": {
+      "item": "tanning",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "CPX0708": {
+      "item": "footwear-production",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "ELE0706": {
+      "item": "home-appliance-repair",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "ELE0703": {
+      "item": "building-electricity",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "ELE0705": {
+      "item": "electromechanics",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "ELE0712": {
+      "item": "electrical-engineering",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "ELE0708": {
+      "item": "electrical-technology",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "ELE0711": {
+      "item": "elevator-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "ELE0713": {
+      "item": "industrial-electricity-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "ELE0718": {
+      "item": "industrial-electronics-lessons",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "ELE1204": {
+      "item": "refrigeration-air-conditioning",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "ELE0719": {
+      "item": "automation-control",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "ELE1207": {
+      "item": "solar-pv-installation",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "ELE1209": {
+      "item": "automated-mechanical-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "ELE1210": {
+      "item": "appliance-installation-repair",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "HRT0702": {
+      "item": "bread-baking",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "HRT0701": {
+      "item": "pastry-making",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "HRT0707": {
+      "item": "hotel-reception",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "ELE1801": {
+      "item": "alarm-cctv-systems",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "HRT0703": {
+      "item": "traditional-cuisine",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "HRT1201": {
+      "item": "hotel-butchery",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "HRT0704": {
+      "item": "institutional-catering",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "HRT1801": {
+      "item": "cafe-service",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "HRT0708": {
+      "item": "travel-agency-lessons",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "HRT0709": {
+      "item": "hospitality-reception",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "HRT1803": {
+      "item": "culinary-production",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "HRT1804": {
+      "item": "table-service",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "HRT1805": {
+      "item": "dining-service-arts",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "HRT1810": {
+      "item": "hotel-front-desk",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "IAA0702": {
+      "item": "olive-oil-production",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "IAA0701": {
+      "item": "beverages-preserves",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "IAA0704": {
+      "item": "confectionery-chocolate-biscuits",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "IAA0703": {
+      "item": "fats-preparation",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "IAA0705": {
+      "item": "butchery-meat-products",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "IAA0705PEAPP": {
+      "item": "meat-butchery-products",
+      "status": "zero",
+      "ok": 0,
+      "total": 91
+    },
+    "IAA0711": {
+      "item": "beverages-canning",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "IAA0706": {
+      "item": "date-processing",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "IAA0710": {
+      "item": "dairy-packaging-control",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "IAA0708": {
+      "item": "edible-oil-refining",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "IAA0712": {
+      "item": "grain-processing",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "IAA0713": {
+      "item": "food-quality-control",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "IAA0714": {
+      "item": "edible-fats-production",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "IAA1201": {
+      "item": "confectionery-technology",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "IAA1801": {
+      "item": "food-packaging-lessons",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "INP1201": {
+      "item": "oil-drilling",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "IAA1803": {
+      "item": "meat-processing",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "INP1202": {
+      "item": "drilling-mechanic",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "INP1802": {
+      "item": "well-mechanic",
+      "status": "full",
+      "ok": 30,
+      "total": 30
+    },
+    "INP1801": {
+      "item": "petroleum-drilling",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "INP1803": {
+      "item": "measurement-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "INP1804": {
+      "item": "industrial-instrumentation",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "INT00": {
+      "item": "web-mobile-development",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "INT0701": {
+      "item": "computer-utilization",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "INT0703": {
+      "item": "databases-option",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "INT1201": {
+      "item": "phone-repair-lessons",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "INT0705": {
+      "item": "network-management-security",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "INT0703P": {
+      "item": "database-senior-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 56
+    },
+    "INT1204": {
+      "item": "computer-programming-lessons",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "INT1202": {
+      "item": "microcomputer-operation",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "INT1205": {
+      "item": "management-informatics",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "INT1206": {
+      "item": "telecom-network-installation",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "MEE0701": {
+      "item": "sewer-network-maintenance",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "INT1207": {
+      "item": "wired-wireless-communications",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "INT1208": {
+      "item": "fiber-optic-installation",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "MEE0702": {
+      "item": "drinking-water-network-maintenance",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "MEE0000": {
+      "item": "seawater-desalination",
+      "status": "zero",
+      "ok": 0,
+      "total": 90
+    },
+    "MEE0705": {
+      "item": "drinking-water-systems",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "MEE0706": {
+      "item": "sanitation-systems-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "MEE0704": {
+      "item": "drinking-water-supply",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "MEE1201": {
+      "item": "pipeline-installation",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "MEE0707": {
+      "item": "water-treatment-plants",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "MEE1202": {
+      "item": "swimming-pool-maintenance",
+      "status": "full",
+      "ok": 48,
+      "total": 48
+    },
+    "MEE1803": {
+      "item": "waste-collection-sorting",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "MEE0710": {
+      "item": "waste-management-recycling",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "MEE0708": {
+      "item": "water-treatment",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "MEE1801": {
+      "item": "sanitation-facilities-rehabilitation",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "MEE1902": {
+      "item": "hazardous-waste-management",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "MEE1805": {
+      "item": "waste-treatment",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "MEE1904": {
+      "item": "wastewater-treatment-plant",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "MEE1903": {
+      "item": "hydraulic-facilities-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "MES0701": {
+      "item": "women-hair-styling",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "MES0706": {
+      "item": "beauty-nail-care",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "MEE1905": {
+      "item": "irrigation-water-distribution",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "MEE1907": {
+      "item": "dam-hydraulic-monitoring",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "MEE1804": {
+      "item": "special-liquid-waste-collection",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "MES0707": {
+      "item": "makeup-manicure",
+      "status": "zero",
+      "ok": 0,
+      "total": 103
+    },
+    "MES0708": {
+      "item": "early-childhood-care-lessons",
+      "status": "zero",
+      "ok": 0,
+      "total": 48
+    },
+    "MES1202": {
+      "item": "maternity-assistant",
+      "status": "zero",
+      "ok": 0,
+      "total": 98
+    },
+    "MES1204": {
+      "item": "cosmetics-beauty",
+      "status": "zero",
+      "ok": 0,
+      "total": 117
+    },
+    "MME0706": {
+      "item": "earthmoving-machine-operation",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "MME0705": {
+      "item": "boat-mechanics-repair",
+      "status": "zero",
+      "ok": 0,
+      "total": 48
+    },
+    "MME0709": {
+      "item": "light-vehicle-mechanics",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "MME0710": {
+      "item": "hydraulic-pneumatic-systems",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "MME0713": {
+      "item": "light-vehicle-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "MME0717": {
+      "item": "industrial-vehicle-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 93
+    },
+    "MME0712": {
+      "item": "industrial-vehicle-mechanics",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "MME1201": {
+      "item": "wheel-alignment-balancing",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "MME0719": {
+      "item": "agricultural-machinery-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 81
+    },
+    "MME1206": {
+      "item": "concrete-plant-operation",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "MME1203": {
+      "item": "mining-machinery-mechanics",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "MME1202": {
+      "item": "forklift-operation",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "MME1802": {
+      "item": "road-machinery-operation",
+      "status": "full",
+      "ok": 36,
+      "total": 36
+    },
+    "MME1204": {
+      "item": "crane-operation",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "MME1207": {
+      "item": "pumps-hydraulics-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "TAG0704": {
+      "item": "insurance-agent-lessons",
+      "status": "full",
+      "ok": 39,
+      "total": 39
+    },
+    "MME1803": {
+      "item": "automotive-mechatronics",
+      "status": "zero",
+      "ok": 0,
+      "total": 96
+    },
+    "PEC01": {
+      "item": "fishing",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "TAG0701": {
+      "item": "warehouse-keeper",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "TAG0705": {
+      "item": "secretarial-work",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "TAG0706": {
+      "item": "commercial-agent",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "TAG0708": {
+      "item": "office-secretary",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "TAG0712": {
+      "item": "marketing",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "TAG0709": {
+      "item": "accounting",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "TAG0711": {
+      "item": "international-trade",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "TAG0717": {
+      "item": "human-resources",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "TAG0713": {
+      "item": "administration-secretary",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "TAG1201": {
+      "item": "phone-reception-operator",
+      "status": "full",
+      "ok": 33,
+      "total": 33
+    },
+    "TAG0715": {
+      "item": "banking-services",
+      "status": "zero",
+      "ok": 0,
+      "total": 84
+    },
+    "TAG1203B": {
+      "item": "sales-advisor",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "TAG1203": {
+      "item": "data-entry-operator",
+      "status": "zero",
+      "ok": 0,
+      "total": 51
+    },
+    "TAG1206": {
+      "item": "inventory-management",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "TAG1204": {
+      "item": "senior-sales-advisor",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "TAG0714": {
+      "item": "management-accounting",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "TAG1207": {
+      "item": "accounting-finance",
+      "status": "zero",
+      "ok": 0,
+      "total": 81
+    },
+    "TAG1801": {
+      "item": "advanced-inventory-management",
+      "status": "zero",
+      "ok": 0,
+      "total": 60
+    },
+    "TAG1803": {
+      "item": "remote-sales-advisor",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "TAG1804": {
+      "item": "retail-management",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "TAG1805": {
+      "item": "pharmaceutical-distribution",
+      "status": "zero",
+      "ok": 0,
+      "total": 87
+    },
+    "TAV0702": {
+      "item": "audiovisual-equipment-techniques",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "TAV0705": {
+      "item": "audiovisual-editing",
+      "status": "zero",
+      "ok": 0,
+      "total": 63
+    },
+    "TAV1201": {
+      "item": "audiovisual-equipment-maintenance",
+      "status": "zero",
+      "ok": 0,
+      "total": 75
+    },
+    "TAV1806": {
+      "item": "cinema-projection-operator",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "THC0701": {
+      "item": "sewing-lessons",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "TAV1803": {
+      "item": "audiovisual-production-editing",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    },
+    "THC0703": {
+      "item": "sewing-machine-mechanics",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "THC0704": {
+      "item": "textile-finishing-option",
+      "status": "full",
+      "ok": 42,
+      "total": 42
+    },
+    "THC1202": {
+      "item": "textile-weaving",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC0702": {
+      "item": "ready-to-wear-garments",
+      "status": "zero",
+      "ok": 0,
+      "total": 54
+    },
+    "THC1202PEAPP": {
+      "item": "textile-production-weaving",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "THC1203": {
+      "item": "textile-production-spinning",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1204": {
+      "item": "textile-production-assembly-winding",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1204PEAPP": {
+      "item": "textile-production-winding-twisting",
+      "status": "full",
+      "ok": 45,
+      "total": 45
+    },
+    "THC0707": {
+      "item": "fashion-design-lessons",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "THC1205": {
+      "item": "textile-yarn-preparation",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1208": {
+      "item": "textile-harness-mounting",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1206": {
+      "item": "textile-warp-sizing",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC0707PE": {
+      "item": "fashion-garment-senior-technician",
+      "status": "zero",
+      "ok": 0,
+      "total": 120
+    },
+    "THC1207": {
+      "item": "textile-drawing-in",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1210": {
+      "item": "weaving-cleaning-lubrication",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1213": {
+      "item": "weaving-mechanics-adjustment",
+      "status": "zero",
+      "ok": 0,
+      "total": 48
+    },
+    "THC1214": {
+      "item": "spinning-mechanics-adjustment",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "THC1215": {
+      "item": "finishing-mechanics-adjustment",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "THC1216": {
+      "item": "fabric-preparation-mechanics",
+      "status": "zero",
+      "ok": 0,
+      "total": 78
+    },
+    "THC1217": {
+      "item": "women-garment-tailoring",
+      "status": "zero",
+      "ok": 0,
+      "total": 48
+    },
+    "THC1209": {
+      "item": "spinning-cleaning-lubrication",
+      "status": "full",
+      "ok": 27,
+      "total": 27
+    },
+    "THC1218": {
+      "item": "men-garment-tailoring",
+      "status": "zero",
+      "ok": 0,
+      "total": 48
+    },
+    "THC1802": {
+      "item": "garment-pattern-design",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "THC1803": {
+      "item": "textile-pattern-design",
+      "status": "zero",
+      "ok": 0,
+      "total": 69
+    },
+    "THC1804": {
+      "item": "textile-production-planning",
+      "status": "zero",
+      "ok": 0,
+      "total": 66
+    },
+    "THC1805": {
+      "item": "textile-wet-processing",
+      "status": "zero",
+      "ok": 0,
+      "total": 72
+    },
+    "THC1806": {
+      "item": "textile-structure-production",
+      "status": "zero",
+      "ok": 0,
+      "total": 57
+    }
+  }
+}

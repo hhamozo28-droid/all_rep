@@ -202,7 +202,14 @@ export function serializeSpecialty(row: {
 
 function visibleLinkName(url: string): string | undefined {
   try {
-    const last = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).pop() ?? "");
+    const parsed = new URL(url);
+    if (
+      parsed.hostname === "drive.google.com" &&
+      /^\/(?:drive\/)?folders\/[A-Za-z0-9_-]+/.test(parsed.pathname)
+    ) {
+      return "Google Drive";
+    }
+    const last = decodeURIComponent(parsed.pathname.split("/").filter(Boolean).pop() ?? "");
     return /\.(pdf|docx?|pptx?|xlsx?|zip|rar|7z)$/i.test(last) ? last : undefined;
   } catch {
     return undefined;

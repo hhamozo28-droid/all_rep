@@ -1,0 +1,2182 @@
+{
+  "note": "Archive.org identifiers/slugs must not be the raw specialty code. Map specialty code to its non-code descriptive Archive identifier.",
+  "updatedAt": "2026-12-25T13:09:41.632Z",
+  "items": {
+    "MME1202": {
+      "code": "MME1202",
+      "specialty": "قيادة الرافعة الشوكية",
+      "archiveItem": "forklift-operation",
+      "title": "Forklift Operation - Lessons and Plans",
+      "files": 27,
+      "verified": 27
+    },
+    "AGR0703PEAPP": {
+      "code": "AGR0703PEAPP",
+      "specialty": "البستنة (تكوين عن طريق التمهين)",
+      "archiveItem": "horticulture-apprenticeship",
+      "title": "Horticulture Apprenticeship - Lessons and Plans",
+      "files": 61,
+      "verified": 0
+    },
+    "AGR0705": {
+      "code": "AGR0705",
+      "specialty": "الزراعات الصحراوية",
+      "archiveItem": "desert-agriculture",
+      "title": "Desert Agriculture - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "AGR1201": {
+      "code": "AGR1201",
+      "specialty": "الأعوان الغابيون",
+      "archiveItem": "forest-auxiliaries",
+      "title": "Forest Auxiliaries - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "AGR1207": {
+      "code": "AGR1207",
+      "specialty": "النباتات الطبية والعطرية والمنكهة",
+      "archiveItem": "medicinal-aromatic-plants",
+      "title": "Medicinal Aromatic Plants - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "AIG0712": {
+      "code": "AIG0712",
+      "specialty": "تقنيات الطباعة",
+      "archiveItem": "printing-techniques",
+      "title": "Printing Techniques - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "AIG1203": {
+      "code": "AIG1203",
+      "specialty": "مصمم معلوماتي وإخراج",
+      "archiveItem": "infographic-design-production",
+      "title": "Infographic Design Production - Lessons and Plans",
+      "files": 81,
+      "verified": 0
+    },
+    "AIG1205": {
+      "code": "AIG1205",
+      "specialty": "دراسة وإنجاز المنتجات المطبوعة",
+      "archiveItem": "print-product-design",
+      "title": "Print Product Design - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "ART0713": {
+      "code": "ART0713",
+      "specialty": "الخزف - خيار الزليج",
+      "archiveItem": "ceramics-zellige-option",
+      "title": "Ceramics Zellige Option - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "ART0714": {
+      "code": "ART0714",
+      "specialty": "اللباس التقليدي",
+      "archiveItem": "traditional-clothing",
+      "title": "Traditional Clothing - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "ART1201": {
+      "code": "ART1201",
+      "specialty": "نسيج الوبر - خيار المنسوج",
+      "archiveItem": "wool-fabric-woven-option",
+      "title": "Wool Fabric Woven Option - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "ART1202": {
+      "code": "ART1202",
+      "specialty": "الفريدة - زخرفة الجلد",
+      "archiveItem": "farida-leather-decoration",
+      "title": "Farida Leather Decoration - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "ART1203": {
+      "code": "ART1203",
+      "specialty": "التطريز التقليدي",
+      "archiveItem": "traditional-embroidery",
+      "title": "Traditional Embroidery - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "ART1204": {
+      "code": "ART1204",
+      "specialty": "الفخار التقليدي",
+      "archiveItem": "traditional-pottery",
+      "title": "Traditional Pottery - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "ART1207": {
+      "code": "ART1207",
+      "specialty": "فن الخط العربي",
+      "archiveItem": "arabic-calligraphy-lessons",
+      "title": "Arabic Calligraphy Lessons - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "ART1209": {
+      "code": "ART1209",
+      "specialty": "المجوهرات والصياغة والترصيع",
+      "archiveItem": "jewelry-goldsmithing-inlay",
+      "title": "Jewelry Goldsmithing Inlay - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "BAM0701": {
+      "code": "BAM0701",
+      "specialty": "نجارة المباني",
+      "archiveItem": "building-carpentry",
+      "title": "Building Carpentry - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "BAM0702": {
+      "code": "BAM0702",
+      "specialty": "نجارة الهياكل الخشبية",
+      "archiveItem": "timber-frame-carpentry",
+      "title": "Timber Frame Carpentry - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "BAM0703": {
+      "code": "BAM0703",
+      "specialty": "النجارة البحرية",
+      "archiveItem": "marine-carpentry",
+      "title": "Marine Carpentry - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BAM0704": {
+      "code": "BAM0704",
+      "specialty": "نجارة الأثاث الفني",
+      "archiveItem": "artistic-furniture-carpentry",
+      "title": "Artistic Furniture Carpentry - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "BAM0705": {
+      "code": "BAM0705",
+      "specialty": "نجارة التجهيزات الداخلية",
+      "archiveItem": "interior-carpentry",
+      "title": "Interior Carpentry - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BAM0706": {
+      "code": "BAM0706",
+      "specialty": "صناعة الخشب",
+      "archiveItem": "wood-manufacturing",
+      "title": "Wood Manufacturing - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "BTP0701": {
+      "code": "BTP0701",
+      "specialty": "البناء",
+      "archiveItem": "general-construction",
+      "title": "General Construction - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "BTP0702": {
+      "code": "BTP0702",
+      "specialty": "أشغال الجبس والبلاكوستر",
+      "archiveItem": "plaster-plasterboard-works",
+      "title": "Plaster Plasterboard Works - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "BTP0703": {
+      "code": "BTP0703",
+      "specialty": "الطلاء والزجاج",
+      "archiveItem": "painting-glazing",
+      "title": "Painting Glazing - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "BTP0705": {
+      "code": "BTP0705",
+      "specialty": "التبليط والفسيفساء",
+      "archiveItem": "tiling-mosaic",
+      "title": "Tiling Mosaic - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "BTP0706": {
+      "code": "BTP0706",
+      "specialty": "التركيبات الصحية والغازية",
+      "archiveItem": "sanitary-gas-installations",
+      "title": "Sanitary Gas Installations - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "BTP0706PEAPP": {
+      "code": "BTP0706PEAPP",
+      "specialty": "التركيبات الصحية والغاز",
+      "archiveItem": "sanitary-gas-fitting",
+      "title": "Sanitary Gas Fitting - Lessons and Plans",
+      "files": 53,
+      "verified": 0
+    },
+    "BTP0707": {
+      "code": "BTP0707",
+      "specialty": "التدفئة المركزية",
+      "archiveItem": "central-heating",
+      "title": "Central Heating - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "BTP0708": {
+      "code": "BTP0708",
+      "specialty": "القوالب والتسليح",
+      "archiveItem": "formwork-rebar",
+      "title": "Formwork Rebar - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "BTP0709": {
+      "code": "BTP0709",
+      "specialty": "العزل المائي",
+      "archiveItem": "waterproofing",
+      "title": "Waterproofing - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP0710": {
+      "code": "BTP0710",
+      "specialty": "نحت وتركيب الحجر والرخام",
+      "archiveItem": "stone-marble-carving",
+      "title": "Stone Marble Carving - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "BTP0711": {
+      "code": "BTP0711",
+      "specialty": "مشغل مخبر ميكانيكا التربة",
+      "archiveItem": "soil-mechanics-lab-technician",
+      "title": "Soil Mechanics Lab Technician - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "BTP0712": {
+      "code": "BTP0712",
+      "specialty": "البناء الموسع",
+      "archiveItem": "expanded-construction",
+      "title": "Expanded Construction - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "BTP0713": {
+      "code": "BTP0713",
+      "specialty": "نجارة الهياكل والتغطية الخشبية",
+      "archiveItem": "roof-frame-carpentry",
+      "title": "Roof Frame Carpentry - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "BTP0715": {
+      "code": "BTP0715",
+      "specialty": "المساحة والطبوغرافيا",
+      "archiveItem": "surveying-topography",
+      "title": "Surveying Topography - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "BTP0716": {
+      "code": "BTP0716",
+      "specialty": "متابعة إنجاز البناء",
+      "archiveItem": "construction-supervision",
+      "title": "Construction Supervision - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "BTP0717": {
+      "code": "BTP0717",
+      "specialty": "الأشغال العمومية والمنشآت الفنية",
+      "archiveItem": "public-works-structures",
+      "title": "Public Works Structures - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "BTP0718": {
+      "code": "BTP0718",
+      "specialty": "الجيوتقنية",
+      "archiveItem": "geotechnics",
+      "title": "Geotechnics - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "BTP0720": {
+      "code": "BTP0720",
+      "specialty": "قيادة أشغال البناء",
+      "archiveItem": "construction-site-management",
+      "title": "Construction Site Management - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "BTP0721": {
+      "code": "BTP0721",
+      "specialty": "الطرق والشبكات المختلفة",
+      "archiveItem": "roads-networks",
+      "title": "Roads Networks - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP0722": {
+      "code": "BTP0722",
+      "specialty": "قيادة أشغال الأشغال العمومية",
+      "archiveItem": "public-works-management",
+      "title": "Public Works Management - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "BTP0724": {
+      "code": "BTP0724",
+      "specialty": "الرسم الهندسي المعماري",
+      "archiveItem": "architectural-drafting",
+      "title": "Architectural Drafting - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "BTP0725": {
+      "code": "BTP0725",
+      "specialty": "الرسم الهندسي للخرسانة المسلحة",
+      "archiveItem": "reinforced-concrete-drafting",
+      "title": "Reinforced Concrete Drafting - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP0726": {
+      "code": "BTP0726",
+      "specialty": "التهيئة العمرانية",
+      "archiveItem": "urban-planning",
+      "title": "Urban Planning - Lessons and Plans",
+      "files": 93,
+      "verified": 0
+    },
+    "BTP0727": {
+      "code": "BTP0727",
+      "specialty": "التجهيزات الصحية والتدفئة والتكييف",
+      "archiveItem": "plumbing-heating-air-conditioning",
+      "title": "Plumbing Heating Air Conditioning - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP0730": {
+      "code": "BTP0730",
+      "specialty": "إعادة تأهيل وترميم المسكن",
+      "archiveItem": "housing-rehabilitation",
+      "title": "Housing Rehabilitation - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP1201": {
+      "code": "BTP1201",
+      "specialty": "الجبس والبلاطات الجبسية",
+      "archiveItem": "gypsum-gypsum-boards",
+      "title": "Gypsum Gypsum Boards - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP1202": {
+      "code": "BTP1202",
+      "specialty": "تقني في التهيئة العمرانية",
+      "archiveItem": "urban-planning-technician",
+      "title": "Urban Planning Technician - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "BTP1205": {
+      "code": "BTP1205",
+      "specialty": "تقني في ميكانيكا التربة",
+      "archiveItem": "soil-mechanics-technician",
+      "title": "Soil Mechanics Technician - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "BTP1206": {
+      "code": "BTP1206",
+      "specialty": "تقني في الأشغال العمومية",
+      "archiveItem": "public-works-technician",
+      "title": "Public Works Technician - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "BTP1207": {
+      "code": "BTP1207",
+      "specialty": "الطرق والشبكات المختلفة",
+      "archiveItem": "road-networks-technician",
+      "title": "Road Networks Technician - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "BTP1208": {
+      "code": "BTP1208",
+      "specialty": "رسم الدراسات - خيار العمارة",
+      "archiveItem": "architectural-studies-drafting",
+      "title": "Architectural Studies Drafting - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "BTP1210": {
+      "code": "BTP1210",
+      "specialty": "تقني سامٍ في إدارة منشآت البناء",
+      "archiveItem": "construction-facilities-management",
+      "title": "Construction Facilities Management - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "BTP1212": {
+      "code": "BTP1212",
+      "specialty": "الخرائطية",
+      "archiveItem": "cartography-lessons",
+      "title": "Cartography Lessons - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "BTP1213": {
+      "code": "BTP1213",
+      "specialty": "عامل تنفيذ في الخرسانة المسبقة الإجهاد",
+      "archiveItem": "prestressed-concrete-worker",
+      "title": "Prestressed Concrete Worker - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "BTP1214": {
+      "code": "BTP1214",
+      "specialty": "التركيبات الصحية",
+      "archiveItem": "sanitary-installations",
+      "title": "Sanitary Installations - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "BTP1801": {
+      "code": "BTP1801",
+      "specialty": "عامل صيانة الطرق",
+      "archiveItem": "road-maintenance-worker",
+      "title": "Road Maintenance Worker - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "BTP1802": {
+      "code": "BTP1802",
+      "specialty": "المفروشات والموكيت",
+      "archiveItem": "furnishings-carpets",
+      "title": "Furnishings Carpets - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "BTP1803": {
+      "code": "BTP1803",
+      "specialty": "تهيئة المسكن وإعادة تأهيله",
+      "archiveItem": "housing-renovation",
+      "title": "Housing Renovation - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "BTP1804": {
+      "code": "BTP1804",
+      "specialty": "العزل الحراري والصوتي",
+      "archiveItem": "thermal-acoustic-insulation",
+      "title": "Thermal Acoustic Insulation - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "BTP1902": {
+      "code": "BTP1902",
+      "specialty": "واجهات المباني",
+      "archiveItem": "building-facades",
+      "title": "Building Facades - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "CIP1803": {
+      "code": "CIP1803",
+      "specialty": "صناعة الورق والكرتون - تحويل",
+      "archiveItem": "paper-cardboard-converting",
+      "title": "Paper Cardboard Converting - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "CIP1901": {
+      "code": "CIP1901",
+      "specialty": "البلاستيك وتحويله",
+      "archiveItem": "plastics-processing",
+      "title": "Plastics Processing - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "CIT0703": {
+      "code": "CIT0703",
+      "specialty": "تقني في الكيمياء",
+      "archiveItem": "chemical-technician",
+      "title": "Chemical Technician - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "CML0701": {
+      "code": "CML0701",
+      "specialty": "اللحام",
+      "archiveItem": "welding-lessons",
+      "title": "Welding - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "CML0702": {
+      "code": "CML0702",
+      "specialty": "سمكرة وطلاء السيارات",
+      "archiveItem": "auto-body-painting",
+      "title": "Auto Body Painting - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "CML0703": {
+      "code": "CML0703",
+      "specialty": "النجارة المعدنية",
+      "archiveItem": "metal-carpentry",
+      "title": "Metal Carpentry - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "CML0704": {
+      "code": "CML0704",
+      "specialty": "نجارة الألمنيوم والبلاستيك",
+      "archiveItem": "aluminum-plastic-carpentry",
+      "title": "Aluminum Plastic Carpentry - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "CML0705": {
+      "code": "CML0705",
+      "specialty": "الهياكل المعدنية",
+      "archiveItem": "steel-structures",
+      "title": "Steel Structures - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "CML0706": {
+      "code": "CML0706",
+      "specialty": "عامل في الطلاء الصناعي",
+      "archiveItem": "industrial-painting-worker",
+      "title": "Industrial Painting Worker - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "CML0707": {
+      "code": "CML0707",
+      "specialty": "الشودرون",
+      "archiveItem": "boilermaking-sheet-metal",
+      "title": "Boilermaking Sheet Metal - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "CML0708": {
+      "code": "CML0708",
+      "specialty": "لحام الأنابيب",
+      "archiveItem": "pipe-welding",
+      "title": "Pipe Welding - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "CML0709": {
+      "code": "CML0709",
+      "specialty": "مراقبة الجودة البعدية في البناء المعدني",
+      "archiveItem": "metal-construction-quality-control",
+      "title": "Metal Construction Quality Control - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "CML0710": {
+      "code": "CML0710",
+      "specialty": "الرسم في البناء المعدني",
+      "archiveItem": "metal-construction-drafting",
+      "title": "Metal Construction Drafting - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "CML0711": {
+      "code": "CML0711",
+      "specialty": "مراقبة اللحام",
+      "archiveItem": "weld-inspection",
+      "title": "Weld Inspection - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "CML0712": {
+      "code": "CML0712",
+      "specialty": "تصنيع نجارة الألمنيوم والبلاستيك",
+      "archiveItem": "aluminum-plastic-fabrication",
+      "title": "Aluminum Plastic Fabrication - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "CML0713": {
+      "code": "CML0713",
+      "specialty": "الجدولة وإطلاق أوامر التصنيع في البناء المعدني",
+      "archiveItem": "metal-manufacturing-scheduling",
+      "title": "Metal Manufacturing Scheduling - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "CML0715": {
+      "code": "CML0715",
+      "specialty": "دراسات الهياكل المعدنية في البناء المعدني",
+      "archiveItem": "steel-structure-studies",
+      "title": "Steel Structure Studies - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "CML0716": {
+      "code": "CML0716",
+      "specialty": "تحضير طرق البناء المعدني",
+      "archiveItem": "metal-construction-methods",
+      "title": "Metal Construction Methods - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CML0716E": {
+      "code": "CML0716E",
+      "specialty": "دراسة وتصميم نجارة الألمنيوم والبلاستيك",
+      "archiveItem": "aluminum-plastic-design",
+      "title": "Aluminum Plastic Design - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "CML1201": {
+      "code": "CML1201",
+      "specialty": "الأقفال والسرر",
+      "archiveItem": "locks-bed-frames",
+      "title": "Locks Bed Frames - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CML1202": {
+      "code": "CML1202",
+      "specialty": "الحدادة وسمكرة السيارات",
+      "archiveItem": "forging-auto-bodywork",
+      "title": "Forging Auto Bodywork - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CML1203": {
+      "code": "CML1203",
+      "specialty": "دهان هيكل السيارات",
+      "archiveItem": "vehicle-body-painting",
+      "title": "Vehicle Body Painting - Lessons and Plans",
+      "files": 81,
+      "verified": 0
+    },
+    "CML1204": {
+      "code": "CML1204",
+      "specialty": "لحام الصفائح والمقاطع",
+      "archiveItem": "sheet-section-welding",
+      "title": "Sheet Section Welding - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "CML1205": {
+      "code": "CML1205",
+      "specialty": "رسم الدراسات في البناء المعدني",
+      "archiveItem": "metal-construction-studies-drafting",
+      "title": "Metal Construction Studies Drafting - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "CML1205N3": {
+      "code": "CML1205N3",
+      "specialty": "رسم البناء المعدني",
+      "archiveItem": "metal-construction-drafting-basics",
+      "title": "Metal Construction Drafting Basics - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "CML1206": {
+      "code": "CML1206",
+      "specialty": "الشودرونية وتجهيز الأنابيب الصناعية",
+      "archiveItem": "boilermaking-industrial-piping",
+      "title": "Boilermaking Industrial Piping - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "CMS0701": {
+      "code": "CMS0701",
+      "specialty": "الخراطة",
+      "archiveItem": "turning-lathe",
+      "title": "Turning Lathe - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CMS0702": {
+      "code": "CMS0702",
+      "specialty": "التفريز",
+      "archiveItem": "milling-lessons",
+      "title": "Milling - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "CMS0702N2": {
+      "code": "CMS0702N2",
+      "specialty": "التفريز",
+      "archiveItem": "milling-operations",
+      "title": "Milling Operations - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "CMS0704": {
+      "code": "CMS0704",
+      "specialty": "سباكة المعادن في القوالب",
+      "archiveItem": "metal-casting-molds",
+      "title": "Metal Casting Molds - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "CMS0705": {
+      "code": "CMS0705",
+      "specialty": "ميكانيك الصيانة",
+      "archiveItem": "maintenance-mechanics",
+      "title": "Maintenance Mechanics - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "CMS0706": {
+      "code": "CMS0706",
+      "specialty": "تحضير الطرائق في التصنيع الميكانيكي",
+      "archiveItem": "mechanical-manufacturing-methods",
+      "title": "Mechanical Manufacturing Methods - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "CMS0708": {
+      "code": "CMS0708",
+      "specialty": "رسم الدراسات في البناء الميكانيكي والحديدي",
+      "archiveItem": "mechanical-iron-construction-drafting",
+      "title": "Mechanical Iron Construction Drafting - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CMS0709": {
+      "code": "CMS0709",
+      "specialty": "الصيانة الصناعية في التصنيع الميكانيكي",
+      "archiveItem": "industrial-maintenance-mechanics",
+      "title": "Industrial Maintenance Mechanics - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "CMS0710": {
+      "code": "CMS0710",
+      "specialty": "الإنتاجية الميكانيكية - خيار التشغيل",
+      "archiveItem": "mechanical-production-machining",
+      "title": "Mechanical Production Machining - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "CMS0712": {
+      "code": "CMS0712",
+      "specialty": "السباكة",
+      "archiveItem": "foundry-casting",
+      "title": "Foundry Casting - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "CMS0713": {
+      "code": "CMS0713",
+      "specialty": "الصيانة الصناعية في التصنيع الميكانيكي",
+      "archiveItem": "mechanical-industrial-maintenance",
+      "title": "Mechanical Industrial Maintenance - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "CMS0716": {
+      "code": "CMS0716",
+      "specialty": "الإنتاجية الميكانيكية - خيار التشغيل",
+      "archiveItem": "mechanical-production-operations",
+      "title": "Mechanical Production Operations - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "CMS0717": {
+      "code": "CMS0717",
+      "specialty": "سباكة السبائك المصبوبة",
+      "archiveItem": "cast-alloys-foundry",
+      "title": "Cast Alloys Foundry - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "CMS1201": {
+      "code": "CMS1201",
+      "specialty": "التشغيل الميكانيكي",
+      "archiveItem": "mechanical-machining",
+      "title": "Mechanical Machining - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CMS1202": {
+      "code": "CMS1202",
+      "specialty": "التجليخ",
+      "archiveItem": "grinding-lessons",
+      "title": "Grinding Lessons - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "CMS1203": {
+      "code": "CMS1203",
+      "specialty": "التشغيل على مخرطة ذات تحكم رقمي",
+      "archiveItem": "cnc-lathe-operation",
+      "title": "Cnc Lathe Operation - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "CMS14": {
+      "code": "CMS14",
+      "specialty": "صيانة الأنظمة الميكانيكية",
+      "archiveItem": "mechanical-systems-maintenance",
+      "title": "Mechanical Systems Maintenance - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "CMS1901": {
+      "code": "CMS1901",
+      "specialty": "معالجة المواد",
+      "archiveItem": "materials-processing",
+      "title": "Materials Processing - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "CPX0702": {
+      "code": "CPX0702",
+      "specialty": "تنجيد السيارات والأثاث",
+      "archiveItem": "automotive-furniture-upholstery",
+      "title": "Automotive Furniture Upholstery - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "CPX0703": {
+      "code": "CPX0703",
+      "specialty": "التشغيل على الآلات الميكانيكية في الدباغة",
+      "archiveItem": "tannery-machine-operation",
+      "title": "Tannery Machine Operation - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "CPX0704": {
+      "code": "CPX0704",
+      "specialty": "الصناعة الجلدية",
+      "archiveItem": "leather-industry",
+      "title": "Leather Industry - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "CPX0705": {
+      "code": "CPX0705",
+      "specialty": "مشغل محضر في الدباغة",
+      "archiveItem": "tannery-preparation-operator",
+      "title": "Tannery Preparation Operator - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "CPX0706": {
+      "code": "CPX0706",
+      "specialty": "الدباغة",
+      "archiveItem": "tanning",
+      "title": "Tanning - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "CPX0708": {
+      "code": "CPX0708",
+      "specialty": "إنتاجية الأحذية",
+      "archiveItem": "footwear-production",
+      "title": "Footwear Production - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "CPX1201": {
+      "code": "CPX1201",
+      "specialty": "القص والتحضير في الأحذية والصناعات الجلدية",
+      "archiveItem": "footwear-leather-cutting",
+      "title": "Footwear Leather Cutting - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "ELE0701": {
+      "code": "ELE0701",
+      "specialty": "كهرباء السيارات",
+      "archiveItem": "automotive-electricity",
+      "title": "Automotive Electricity - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "ELE0703": {
+      "code": "ELE0703",
+      "specialty": "كهرباء المباني",
+      "archiveItem": "building-electricity",
+      "title": "Building Electricity - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "ELE0705": {
+      "code": "ELE0705",
+      "specialty": "الكهروميكانيك",
+      "archiveItem": "electromechanics",
+      "title": "Electromechanics - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "ELE0706": {
+      "code": "ELE0706",
+      "specialty": "إصلاح الأجهزة الكهرومنزلية",
+      "archiveItem": "home-appliance-repair",
+      "title": "Home Appliance Repair - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "ELE0708": {
+      "code": "ELE0708",
+      "specialty": "الكهروتقنية",
+      "archiveItem": "electrical-technology",
+      "title": "Electrical Technology - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "ELE0711": {
+      "code": "ELE0711",
+      "specialty": "صيانة المصاعد",
+      "archiveItem": "elevator-maintenance",
+      "title": "Elevator Maintenance - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "ELE0712": {
+      "code": "ELE0712",
+      "specialty": "الكهروتقنية",
+      "archiveItem": "electrical-engineering",
+      "title": "Electrical Engineering - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "ELE0713": {
+      "code": "ELE0713",
+      "specialty": "الصيانة الصناعية",
+      "archiveItem": "industrial-electricity-maintenance",
+      "title": "Industrial Electricity Maintenance - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "ELE0718": {
+      "code": "ELE0718",
+      "specialty": "الإلكترونيك الصناعي",
+      "archiveItem": "industrial-electronics-lessons",
+      "title": "Industrial Electronics Lessons - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "ELE0719": {
+      "code": "ELE0719",
+      "specialty": "الأتمتة والتنظيم",
+      "archiveItem": "automation-control",
+      "title": "Automation Control - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "ELE1204": {
+      "code": "ELE1204",
+      "specialty": "التبريد والتكييف",
+      "archiveItem": "refrigeration-air-conditioning",
+      "title": "Refrigeration Air Conditioning - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "ELE1207": {
+      "code": "ELE1207",
+      "specialty": "تركيب وصيانة الألواح الشمسية الكهروضوئية",
+      "archiveItem": "solar-pv-installation",
+      "title": "Solar Pv Installation - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "ELE1209": {
+      "code": "ELE1209",
+      "specialty": "صيانة الأنظمة الميكانيكية المؤتمتة",
+      "archiveItem": "automated-mechanical-maintenance",
+      "title": "Automated Mechanical Maintenance - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "ELE1210": {
+      "code": "ELE1210",
+      "specialty": "تركيب وإصلاح الأجهزة الكهرومنزلية",
+      "archiveItem": "appliance-installation-repair",
+      "title": "Appliance Installation Repair - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "ELE1801": {
+      "code": "ELE1801",
+      "specialty": "تركيب وصيانة أنظمة الإنذار والمراقبة بالفيديو",
+      "archiveItem": "alarm-cctv-systems",
+      "title": "Alarm Cctv Systems - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "HRT0701": {
+      "code": "HRT0701",
+      "specialty": "الحلويات",
+      "archiveItem": "pastry-making",
+      "title": "Pastry Making - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "HRT0702": {
+      "code": "HRT0702",
+      "specialty": "الخبز والمعجنات",
+      "archiveItem": "bread-baking",
+      "title": "Bread Baking - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "HRT0703": {
+      "code": "HRT0703",
+      "specialty": "المطبخ التقليدي",
+      "archiveItem": "traditional-cuisine",
+      "title": "Traditional Cuisine - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "HRT0704": {
+      "code": "HRT0704",
+      "specialty": "المطاعم - خيار مطبخ المؤسسات الجماعية",
+      "archiveItem": "institutional-catering",
+      "title": "Institutional Catering - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "HRT0707": {
+      "code": "HRT0707",
+      "specialty": "الفندقة - خيار الاستقبال",
+      "archiveItem": "hotel-reception",
+      "title": "Hotel Reception - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "HRT0708": {
+      "code": "HRT0708",
+      "specialty": "وكالة الأسفار",
+      "archiveItem": "travel-agency-lessons",
+      "title": "Travel Agency Lessons - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "HRT0709": {
+      "code": "HRT0709",
+      "specialty": "الفندقة - خيار الاستقبال",
+      "archiveItem": "hospitality-reception",
+      "title": "Hospitality Reception - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "HRT1201": {
+      "code": "HRT1201",
+      "specialty": "الجزارة الفندقية",
+      "archiveItem": "hotel-butchery",
+      "title": "Hotel Butchery - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "HRT1801": {
+      "code": "HRT1801",
+      "specialty": "الفندقة والمطاعم - خيار خدمة المقهى",
+      "archiveItem": "cafe-service",
+      "title": "Cafe Service - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "HRT1803": {
+      "code": "HRT1803",
+      "specialty": "الفندقة والمطاعم - خيار الإنتاج الطهوي",
+      "archiveItem": "culinary-production",
+      "title": "Culinary Production - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "HRT1804": {
+      "code": "HRT1804",
+      "specialty": "خدمة المائدة",
+      "archiveItem": "table-service",
+      "title": "Table Service - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "HRT1805": {
+      "code": "HRT1805",
+      "specialty": "فنون المائدة والخدمة",
+      "archiveItem": "dining-service-arts",
+      "title": "Dining Service Arts - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "HRT1810": {
+      "code": "HRT1810",
+      "specialty": "الفندقة - خيار الاستقبال",
+      "archiveItem": "hotel-front-desk",
+      "title": "Hotel Front Desk - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "IAA0701": {
+      "code": "IAA0701",
+      "specialty": "تحضير المشروبات والمعلبات",
+      "archiveItem": "beverages-preserves",
+      "title": "Beverages Preserves - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "IAA0702": {
+      "code": "IAA0702",
+      "specialty": "إنتاج زيت الزيتون",
+      "archiveItem": "olive-oil-production",
+      "title": "Olive Oil Production - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "IAA0703": {
+      "code": "IAA0703",
+      "specialty": "تحضير المواد الدسمة",
+      "archiveItem": "fats-preparation",
+      "title": "Fats Preparation - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "IAA0704": {
+      "code": "IAA0704",
+      "specialty": "تحضير الحلويات والشوكولاتة والبسكويت",
+      "archiveItem": "confectionery-chocolate-biscuits",
+      "title": "Confectionery Chocolate Biscuits - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "IAA0705": {
+      "code": "IAA0705",
+      "specialty": "الجزارة والمنتجات اللحمية",
+      "archiveItem": "butchery-meat-products",
+      "title": "Butchery Meat Products - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "IAA0705PEAPP": {
+      "code": "IAA0705PEAPP",
+      "specialty": "جزارة ومنتجات اللحوم",
+      "archiveItem": "meat-butchery-products",
+      "title": "Meat Butchery Products - Lessons and Plans",
+      "files": 92,
+      "verified": 0
+    },
+    "IAA0706": {
+      "code": "IAA0706",
+      "specialty": "تحويل التمر",
+      "archiveItem": "date-processing",
+      "title": "Date Processing - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "IAA0708": {
+      "code": "IAA0708",
+      "specialty": "إنتاج وتكرير الزيوت الغذائية",
+      "archiveItem": "edible-oil-refining",
+      "title": "Edible Oil Refining - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "IAA0710": {
+      "code": "IAA0710",
+      "specialty": "مراقبة وتعبئة المنتجات اللبنية",
+      "archiveItem": "dairy-packaging-control",
+      "title": "Dairy Packaging Control - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "IAA0711": {
+      "code": "IAA0711",
+      "specialty": "إنتاج المشروبات والمعلبات",
+      "archiveItem": "beverages-canning",
+      "title": "Beverages Canning - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "IAA0712": {
+      "code": "IAA0712",
+      "specialty": "تحويل الحبوب",
+      "archiveItem": "grain-processing",
+      "title": "Grain Processing - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "IAA0713": {
+      "code": "IAA0713",
+      "specialty": "مراقبة الجودة في الصناعات الغذائية",
+      "archiveItem": "food-quality-control",
+      "title": "Food Quality Control - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "IAA0714": {
+      "code": "IAA0714",
+      "specialty": "إنتاج المواد الدسمة",
+      "archiveItem": "edible-fats-production",
+      "title": "Edible Fats Production - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "IAA1201": {
+      "code": "IAA1201",
+      "specialty": "تكنولوجيا الحلويات والشوكولاتة والبسكويت",
+      "archiveItem": "confectionery-technology",
+      "title": "Confectionery Technology - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "IAA1801": {
+      "code": "IAA1801",
+      "specialty": "التعبئة والتغليف للمنتجات الغذائية",
+      "archiveItem": "food-packaging-lessons",
+      "title": "Food Packaging - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "IAA1803": {
+      "code": "IAA1803",
+      "specialty": "تحويل اللحوم",
+      "archiveItem": "meat-processing",
+      "title": "Meat Processing - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "INP1201": {
+      "code": "INP1201",
+      "specialty": "الحفر النفطي",
+      "archiveItem": "oil-drilling",
+      "title": "Oil Drilling - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "INP1202": {
+      "code": "INP1202",
+      "specialty": "ميكانيكي الحفر",
+      "archiveItem": "drilling-mechanic",
+      "title": "Drilling Mechanic - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "INP1801": {
+      "code": "INP1801",
+      "specialty": "الحفر النفطي",
+      "archiveItem": "petroleum-drilling",
+      "title": "Petroleum Drilling - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "INP1802": {
+      "code": "INP1802",
+      "specialty": "ميكانيكي الآبار",
+      "archiveItem": "well-mechanic",
+      "title": "Well Mechanic - Lessons and Plans",
+      "files": 30,
+      "verified": 0
+    },
+    "INP1803": {
+      "code": "INP1803",
+      "specialty": "تقني القياسات",
+      "archiveItem": "measurement-technician",
+      "title": "Measurement Technician - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "INP1804": {
+      "code": "INP1804",
+      "specialty": "الأجهزة والقياس الصناعي",
+      "archiveItem": "industrial-instrumentation",
+      "title": "Industrial Instrumentation - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "INT00": {
+      "code": "INT00",
+      "specialty": "تطوير الويب والهاتف المحمول",
+      "archiveItem": "web-mobile-development",
+      "title": "Web Mobile Development - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "INT0701": {
+      "code": "INT0701",
+      "specialty": "استغلال المعلوماتية",
+      "archiveItem": "computer-utilization",
+      "title": "Computer Utilization - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "INT0703": {
+      "code": "INT0703",
+      "specialty": "المعلوماتية - خيار قواعد البيانات",
+      "archiveItem": "databases-option",
+      "title": "Databases Option - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "INT0703P": {
+      "code": "INT0703P",
+      "specialty": "تقني سامي خيار قاعدة بيانات",
+      "archiveItem": "database-senior-technician",
+      "title": "Database Senior Technician - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "INT0705": {
+      "code": "INT0705",
+      "specialty": "إدارة وأمن الشبكات المعلوماتية",
+      "archiveItem": "network-management-security",
+      "title": "Network Management Security - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "INT1201": {
+      "code": "INT1201",
+      "specialty": "إصلاح الهواتف الثابتة والمحمولة",
+      "archiveItem": "phone-repair-lessons",
+      "title": "Phone Repair - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "INT1202": {
+      "code": "INT1202",
+      "specialty": "تشغيل الحاسوب الصغير",
+      "archiveItem": "microcomputer-operation",
+      "title": "Microcomputer Operation - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "INT1204": {
+      "code": "INT1204",
+      "specialty": "البرمجة المعلوماتية",
+      "archiveItem": "computer-programming-lessons",
+      "title": "Computer Programming Lessons - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "INT1205": {
+      "code": "INT1205",
+      "specialty": "المعلوماتية التسييرية",
+      "archiveItem": "management-informatics",
+      "title": "Management Informatics - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "INT1206": {
+      "code": "INT1206",
+      "specialty": "تركيب شبكات الاتصالات",
+      "archiveItem": "telecom-network-installation",
+      "title": "Telecom Network Installation - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "INT1207": {
+      "code": "INT1207",
+      "specialty": "الاتصالات السلكية واللاسلكية",
+      "archiveItem": "wired-wireless-communications",
+      "title": "Wired Wireless Communications - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "INT1208": {
+      "code": "INT1208",
+      "specialty": "تركيب الألياف البصرية",
+      "archiveItem": "fiber-optic-installation",
+      "title": "Fiber Optic Installation - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "MEE0000": {
+      "code": "MEE0000",
+      "specialty": "استغلال محطات تحلية مياه البحر",
+      "archiveItem": "seawater-desalination",
+      "title": "Seawater Desalination - Lessons and Plans",
+      "files": 90,
+      "verified": 0
+    },
+    "MEE0701": {
+      "code": "MEE0701",
+      "specialty": "صيانة شبكات التطهير",
+      "archiveItem": "sewer-network-maintenance",
+      "title": "Sewer Network Maintenance - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "MEE0702": {
+      "code": "MEE0702",
+      "specialty": "صيانة شبكات توزيع مياه الشرب",
+      "archiveItem": "drinking-water-network-maintenance",
+      "title": "Drinking Water Network Maintenance - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "MEE0704": {
+      "code": "MEE0704",
+      "specialty": "تزويد بمياه الشرب",
+      "archiveItem": "drinking-water-supply",
+      "title": "Drinking Water Supply - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "MEE0705": {
+      "code": "MEE0705",
+      "specialty": "استغلال أنظمة مياه الشرب",
+      "archiveItem": "drinking-water-systems",
+      "title": "Drinking Water Systems - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "MEE0706": {
+      "code": "MEE0706",
+      "specialty": "استغلال وصيانة أنظمة التطهير",
+      "archiveItem": "sanitation-systems-maintenance",
+      "title": "Sanitation Systems Maintenance - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "MEE0707": {
+      "code": "MEE0707",
+      "specialty": "استغلال محطات معالجة المياه",
+      "archiveItem": "water-treatment-plants",
+      "title": "Water Treatment Plants - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "MEE0708": {
+      "code": "MEE0708",
+      "specialty": "معالجة المياه",
+      "archiveItem": "water-treatment",
+      "title": "Water Treatment - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "MEE0710": {
+      "code": "MEE0710",
+      "specialty": "تسيير ورسكلة النفايات",
+      "archiveItem": "waste-management-recycling",
+      "title": "Waste Management Recycling - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "MEE1201": {
+      "code": "MEE1201",
+      "specialty": "تركيب القنوات",
+      "archiveItem": "pipeline-installation",
+      "title": "Pipeline Installation - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "MEE1202": {
+      "code": "MEE1202",
+      "specialty": "صيانة المسابح",
+      "archiveItem": "swimming-pool-maintenance",
+      "title": "Swimming Pool Maintenance - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "MEE1801": {
+      "code": "MEE1801",
+      "specialty": "تأهيل منشآت التطهير",
+      "archiveItem": "sanitation-facilities-rehabilitation",
+      "title": "Sanitation Facilities Rehabilitation - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "MEE1803": {
+      "code": "MEE1803",
+      "specialty": "جمع وفرز النفايات",
+      "archiveItem": "waste-collection-sorting",
+      "title": "Waste Collection Sorting - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "MEE1804": {
+      "code": "MEE1804",
+      "specialty": "التطهير وجمع النفايات السائلة الخاصة",
+      "archiveItem": "special-liquid-waste-collection",
+      "title": "Special Liquid Waste Collection - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "MEE1805": {
+      "code": "MEE1805",
+      "specialty": "معالجة النفايات",
+      "archiveItem": "waste-treatment",
+      "title": "Waste Treatment - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "MEE1902": {
+      "code": "MEE1902",
+      "specialty": "تسيير النفايات الخطرة",
+      "archiveItem": "hazardous-waste-management",
+      "title": "Hazardous Waste Management - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "MEE1903": {
+      "code": "MEE1903",
+      "specialty": "تأهيل وصيانة المنشآت الهيدروتقنية",
+      "archiveItem": "hydraulic-facilities-maintenance",
+      "title": "Hydraulic Facilities Maintenance - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "MEE1904": {
+      "code": "MEE1904",
+      "specialty": "محطة التصفية",
+      "archiveItem": "wastewater-treatment-plant",
+      "title": "Wastewater Treatment Plant - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "MEE1905": {
+      "code": "MEE1905",
+      "specialty": "السقي وتوزيع المياه",
+      "archiveItem": "irrigation-water-distribution",
+      "title": "Irrigation Water Distribution - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "MEE1907": {
+      "code": "MEE1907",
+      "specialty": "مراقبة المنشآت الهيدروتقنية للسد",
+      "archiveItem": "dam-hydraulic-monitoring",
+      "title": "Dam Hydraulic Monitoring - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "MES0701": {
+      "code": "MES0701",
+      "specialty": "تصفيف الشعر النسائي",
+      "archiveItem": "women-hair-styling",
+      "title": "Women Hair Styling - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "MES0706": {
+      "code": "MES0706",
+      "specialty": "التجميل والعناية بالأظافر",
+      "archiveItem": "beauty-nail-care",
+      "title": "Beauty Nail Care - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "MES0707": {
+      "code": "MES0707",
+      "specialty": "المكياج والمانيكير",
+      "archiveItem": "makeup-manicure",
+      "title": "Makeup Manicure - Lessons and Plans",
+      "files": 104,
+      "verified": 0
+    },
+    "MES0708": {
+      "code": "MES0708",
+      "specialty": "تربية الأطفال الصغار",
+      "archiveItem": "early-childhood-care-lessons",
+      "title": "Early Childhood Care Lessons - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "MES1202": {
+      "code": "MES1202",
+      "specialty": "مساعِدة الأمومة",
+      "archiveItem": "maternity-assistant",
+      "title": "Maternity Assistant - Lessons and Plans",
+      "files": 98,
+      "verified": 0
+    },
+    "MES1204": {
+      "code": "MES1204",
+      "specialty": "التجميل ومستحضرات التجميل",
+      "archiveItem": "cosmetics-beauty",
+      "title": "Cosmetics Beauty - Lessons and Plans",
+      "files": 117,
+      "verified": 0
+    },
+    "MME0705": {
+      "code": "MME0705",
+      "specialty": "ميكانيك وإصلاح قوارب الصيد والترفيه",
+      "archiveItem": "boat-mechanics-repair",
+      "title": "Boat Mechanics Repair - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "MME0706": {
+      "code": "MME0706",
+      "specialty": "قيادة وصيانة آلات الأشغال",
+      "archiveItem": "earthmoving-machine-operation",
+      "title": "Earthmoving Machine Operation - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "MME0709": {
+      "code": "MME0709",
+      "specialty": "ميكانيك وإصلاح السيارات الخفيفة",
+      "archiveItem": "light-vehicle-mechanics",
+      "title": "Light Vehicle Mechanics - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "MME0710": {
+      "code": "MME0710",
+      "specialty": "ميكانيك وإصلاح الأنظمة الهيدروليكية والهوائية",
+      "archiveItem": "hydraulic-pneumatic-systems",
+      "title": "Hydraulic Pneumatic Systems - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "MME0712": {
+      "code": "MME0712",
+      "specialty": "ميكانيك وإصلاح المركبات الصناعية",
+      "archiveItem": "industrial-vehicle-mechanics",
+      "title": "Industrial Vehicle Mechanics - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "MME0713": {
+      "code": "MME0713",
+      "specialty": "صيانة المركبات الخفيفة",
+      "archiveItem": "light-vehicle-maintenance",
+      "title": "Light Vehicle Maintenance - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "MME0717": {
+      "code": "MME0717",
+      "specialty": "صيانة المركبات الصناعية",
+      "archiveItem": "industrial-vehicle-maintenance",
+      "title": "Industrial Vehicle Maintenance - Lessons and Plans",
+      "files": 93,
+      "verified": 0
+    },
+    "MME0719": {
+      "code": "MME0719",
+      "specialty": "صيانة الآلات الزراعية",
+      "archiveItem": "agricultural-machinery-maintenance",
+      "title": "Agricultural Machinery Maintenance - Lessons and Plans",
+      "files": 81,
+      "verified": 0
+    },
+    "MME1201": {
+      "code": "MME1201",
+      "specialty": "التوازي وعيارنة العجلات",
+      "archiveItem": "wheel-alignment-balancing",
+      "title": "Wheel Alignment Balancing - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "MME1203": {
+      "code": "MME1203",
+      "specialty": "ميكانيك وإصلاح آلات المناجم",
+      "archiveItem": "mining-machinery-mechanics",
+      "title": "Mining Machinery Mechanics - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "MME1204": {
+      "code": "MME1204",
+      "specialty": "قيادة الرافعات",
+      "archiveItem": "crane-operation",
+      "title": "Crane Operation - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "MME1206": {
+      "code": "MME1206",
+      "specialty": "قيادة محطة الخرسانة",
+      "archiveItem": "concrete-plant-operation",
+      "title": "Concrete Plant Operation - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "MME1207": {
+      "code": "MME1207",
+      "specialty": "إصلاح وصيانة المضخات والتجهيزات الهيدروليكية",
+      "archiveItem": "pumps-hydraulics-maintenance",
+      "title": "Pumps Hydraulics Maintenance - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "MME1802": {
+      "code": "MME1802",
+      "specialty": "قيادة آلات الأشغال الطرقية",
+      "archiveItem": "road-machinery-operation",
+      "title": "Road Machinery Operation - Lessons and Plans",
+      "files": 36,
+      "verified": 0
+    },
+    "MME1803": {
+      "code": "MME1803",
+      "specialty": "ميكاترونيك السيارات",
+      "archiveItem": "automotive-mechatronics",
+      "title": "Automotive Mechatronics - Lessons and Plans",
+      "files": 96,
+      "verified": 0
+    },
+    "PEC01": {
+      "code": "PEC01",
+      "specialty": "صيد السمك",
+      "archiveItem": "fishing",
+      "title": "Fishing - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "TAG0701": {
+      "code": "TAG0701",
+      "specialty": "أمين المخزن",
+      "archiveItem": "warehouse-keeper",
+      "title": "Warehouse Keeper - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "TAG0704": {
+      "code": "TAG0704",
+      "specialty": "عامل التأمين",
+      "archiveItem": "insurance-agent-lessons",
+      "title": "Insurance Agent - Lessons and Plans",
+      "files": 39,
+      "verified": 0
+    },
+    "TAG0705": {
+      "code": "TAG0705",
+      "specialty": "السكرتارية",
+      "archiveItem": "secretarial-work",
+      "title": "Secretarial Work - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "TAG0706": {
+      "code": "TAG0706",
+      "specialty": "الوكيل التجاري",
+      "archiveItem": "commercial-agent",
+      "title": "Commercial Agent - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "TAG0708": {
+      "code": "TAG0708",
+      "specialty": "سكرتير الأعمال المكتبية",
+      "archiveItem": "office-secretary",
+      "title": "Office Secretary - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "TAG0709": {
+      "code": "TAG0709",
+      "specialty": "المحاسبة",
+      "archiveItem": "accounting",
+      "title": "Accounting - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "TAG0711": {
+      "code": "TAG0711",
+      "specialty": "التجارة الدولية",
+      "archiveItem": "international-trade",
+      "title": "International Trade - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "TAG0712": {
+      "code": "TAG0712",
+      "specialty": "التسويق",
+      "archiveItem": "marketing",
+      "title": "Marketing - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "TAG0713": {
+      "code": "TAG0713",
+      "specialty": "سكرتير الإدارة",
+      "archiveItem": "administration-secretary",
+      "title": "Administration Secretary - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "TAG0714": {
+      "code": "TAG0714",
+      "specialty": "محاسبة التسيير",
+      "archiveItem": "management-accounting",
+      "title": "Management Accounting - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "TAG0715": {
+      "code": "TAG0715",
+      "specialty": "الخدمات البنكية",
+      "archiveItem": "banking-services",
+      "title": "Banking Services - Lessons and Plans",
+      "files": 84,
+      "verified": 0
+    },
+    "TAG0717": {
+      "code": "TAG0717",
+      "specialty": "الموارد البشرية",
+      "archiveItem": "human-resources",
+      "title": "Human Resources - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "TAG1201": {
+      "code": "TAG1201",
+      "specialty": "عامل الهاتف والاستقبال",
+      "archiveItem": "phone-reception-operator",
+      "title": "Phone Reception Operator - Lessons and Plans",
+      "files": 33,
+      "verified": 0
+    },
+    "TAG1203": {
+      "code": "TAG1203",
+      "specialty": "عامل إدخال المعطيات",
+      "archiveItem": "data-entry-operator",
+      "title": "Data Entry Operator - Lessons and Plans",
+      "files": 51,
+      "verified": 0
+    },
+    "TAG1203B": {
+      "code": "TAG1203B",
+      "specialty": "مستشار البيع",
+      "archiveItem": "sales-advisor",
+      "title": "Sales Advisor - Lessons and Plans",
+      "files": 45,
+      "verified": 0
+    },
+    "TAG1204": {
+      "code": "TAG1204",
+      "specialty": "مستشار البيع المتقدم",
+      "archiveItem": "senior-sales-advisor",
+      "title": "Senior Sales Advisor - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "TAG1206": {
+      "code": "TAG1206",
+      "specialty": "تسيير المخزون",
+      "archiveItem": "inventory-management",
+      "title": "Inventory Management - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "TAG1207": {
+      "code": "TAG1207",
+      "specialty": "المحاسبة والمالية",
+      "archiveItem": "accounting-finance",
+      "title": "Accounting Finance - Lessons and Plans",
+      "files": 81,
+      "verified": 0
+    },
+    "TAG1801": {
+      "code": "TAG1801",
+      "specialty": "تسيير المخزون المتقدم",
+      "archiveItem": "advanced-inventory-management",
+      "title": "Advanced Inventory Management - Lessons and Plans",
+      "files": 60,
+      "verified": 0
+    },
+    "TAG1803": {
+      "code": "TAG1803",
+      "specialty": "المستشار عن بعد",
+      "archiveItem": "remote-sales-advisor",
+      "title": "Remote Sales Advisor - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "TAG1804": {
+      "code": "TAG1804",
+      "specialty": "تسيير تجارة التجزئة",
+      "archiveItem": "retail-management",
+      "title": "Retail Management - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "TAG1805": {
+      "code": "TAG1805",
+      "specialty": "توزيع المنتجات الصيدلانية",
+      "archiveItem": "pharmaceutical-distribution",
+      "title": "Pharmaceutical Distribution - Lessons and Plans",
+      "files": 87,
+      "verified": 0
+    },
+    "TAV0702": {
+      "code": "TAV0702",
+      "specialty": "تقنيات استغلال المعدات السمعية البصرية",
+      "archiveItem": "audiovisual-equipment-techniques",
+      "title": "Audiovisual Equipment Techniques - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "TAV0705": {
+      "code": "TAV0705",
+      "specialty": "تقنيات السمع البصري خيار المونتاج",
+      "archiveItem": "audiovisual-editing",
+      "title": "Audiovisual Editing - Lessons and Plans",
+      "files": 63,
+      "verified": 0
+    },
+    "TAV1201": {
+      "code": "TAV1201",
+      "specialty": "استغلال وصيانة المعدات السمعية البصرية",
+      "archiveItem": "audiovisual-equipment-maintenance",
+      "title": "Audiovisual Equipment Maintenance - Lessons and Plans",
+      "files": 75,
+      "verified": 0
+    },
+    "TAV1803": {
+      "code": "TAV1803",
+      "specialty": "السمعي البصري خيار المونتاج",
+      "archiveItem": "audiovisual-production-editing",
+      "title": "Audiovisual Production Editing - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    },
+    "TAV1806": {
+      "code": "TAV1806",
+      "specialty": "عامل العرض السينمائي",
+      "archiveItem": "cinema-projection-operator",
+      "title": "Cinema Projection Operator - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "THC0701": {
+      "code": "THC0701",
+      "specialty": "الخياطة",
+      "archiveItem": "sewing-lessons",
+      "title": "Sewing - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "THC0702": {
+      "code": "THC0702",
+      "specialty": "الملابس الجاهزة",
+      "archiveItem": "ready-to-wear-garments",
+      "title": "Ready To Wear Garments - Lessons and Plans",
+      "files": 54,
+      "verified": 0
+    },
+    "THC0703": {
+      "code": "THC0703",
+      "specialty": "ميكانيك وإصلاح آلات الخياطة",
+      "archiveItem": "sewing-machine-mechanics",
+      "title": "Sewing Machine Mechanics - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "THC0704": {
+      "code": "THC0704",
+      "specialty": "إنتاج المنسوجات خيار التجهيز",
+      "archiveItem": "textile-finishing-option",
+      "title": "Textile Finishing Option - Lessons and Plans",
+      "files": 42,
+      "verified": 0
+    },
+    "THC0707": {
+      "code": "THC0707",
+      "specialty": "تصميم الأزياء",
+      "archiveItem": "fashion-design-lessons",
+      "title": "Fashion Design Lessons - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "THC0707PE": {
+      "code": "THC0707PE",
+      "specialty": "ØªÙ‚Ù†ÙŠ Ø³Ø§Ù…ÙŠ ÙÙŠ Ø§Ù„ØªØµÙ…ÙŠÙ… ÙˆØµÙ†Ø§Ø¹Ø© Ø§Ù„Ù…Ù„Ø§Ø¨Ø³",
+      "archiveItem": "fashion-garment-senior-technician",
+      "title": "Fashion Garment Senior Technician - Lessons and Plans",
+      "files": 121,
+      "verified": 0
+    },
+    "THC1202": {
+      "code": "THC1202",
+      "specialty": "النسيج",
+      "archiveItem": "textile-weaving",
+      "title": "Textile Weaving - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1202PEAPP": {
+      "code": "THC1202PEAPP",
+      "specialty": "Ø§Ù„Ø¥Ù†ØªØ§Ø¬ Ø§Ù„Ù†Ø³ÙŠØ¬ÙŠ Ø®ÙŠØ§Ø± Ø§Ù„Ù†Ø³Ø¬",
+      "archiveItem": "textile-production-weaving",
+      "title": "Textile Production Weaving - Lessons and Plans",
+      "files": 46,
+      "verified": 0
+    },
+    "THC1203": {
+      "code": "THC1203",
+      "specialty": "إنتاج النسيج خيار الغزل",
+      "archiveItem": "textile-production-spinning",
+      "title": "Textile Production Spinning - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1204": {
+      "code": "THC1204",
+      "specialty": "إنتاج النسيج خيار التجميع والبرم",
+      "archiveItem": "textile-production-assembly-winding",
+      "title": "Textile Production Assembly Winding - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1204PEAPP": {
+      "code": "THC1204PEAPP",
+      "specialty": "Ø§Ù„Ø¥Ù†ØªØ§Ø¬ Ø§Ù„Ù†Ø³ÙŠØ¬ÙŠ Ø®ÙŠØ§Ø± Ø§Ù„Ù„Ù ÙˆØ§Ù„Ø¯Ù…Ø¬ ÙˆØ§Ù„Ø¨Ø±Ù…",
+      "archiveItem": "textile-production-winding-twisting",
+      "title": "Textile Production Winding Twisting - Lessons and Plans",
+      "files": 46,
+      "verified": 0
+    },
+    "THC1205": {
+      "code": "THC1205",
+      "specialty": "إنتاج المنسوجات خيار تحضير الغزل",
+      "archiveItem": "textile-yarn-preparation",
+      "title": "Textile Yarn Preparation - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1206": {
+      "code": "THC1206",
+      "specialty": "تحضير النسيج خيار السداة والتلبيغ",
+      "archiveItem": "textile-warp-sizing",
+      "title": "Textile Warp Sizing - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1207": {
+      "code": "THC1207",
+      "specialty": "تحضير النسيج خيار العقد والإدخال",
+      "archiveItem": "textile-drawing-in",
+      "title": "Textile Drawing In - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1208": {
+      "code": "THC1208",
+      "specialty": "تحضير النسيج خيار تركيب السلسلة",
+      "archiveItem": "textile-harness-mounting",
+      "title": "Textile Harness Mounting - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1209": {
+      "code": "THC1209",
+      "specialty": "تنظيف وتزييت الغزل",
+      "archiveItem": "spinning-cleaning-lubrication",
+      "title": "Spinning Cleaning Lubrication - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1210": {
+      "code": "THC1210",
+      "specialty": "تنظيف وتزييت النسيج",
+      "archiveItem": "weaving-cleaning-lubrication",
+      "title": "Weaving Cleaning Lubrication - Lessons and Plans",
+      "files": 27,
+      "verified": 0
+    },
+    "THC1213": {
+      "code": "THC1213",
+      "specialty": "ميكانيك وضبط النسيج",
+      "archiveItem": "weaving-mechanics-adjustment",
+      "title": "Weaving Mechanics Adjustment - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "THC1214": {
+      "code": "THC1214",
+      "specialty": "ميكانيك وضبط الغزل",
+      "archiveItem": "spinning-mechanics-adjustment",
+      "title": "Spinning Mechanics Adjustment - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "THC1215": {
+      "code": "THC1215",
+      "specialty": "ميكانيك وضبط التشطيب",
+      "archiveItem": "finishing-mechanics-adjustment",
+      "title": "Finishing Mechanics Adjustment - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "THC1216": {
+      "code": "THC1216",
+      "specialty": "ميكانيك وضبط تحضير النسيج",
+      "archiveItem": "fabric-preparation-mechanics",
+      "title": "Fabric Preparation Mechanics - Lessons and Plans",
+      "files": 78,
+      "verified": 0
+    },
+    "THC1217": {
+      "code": "THC1217",
+      "specialty": "تفصيل الملابس النسائية",
+      "archiveItem": "women-garment-tailoring",
+      "title": "Women Garment Tailoring - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "THC1218": {
+      "code": "THC1218",
+      "specialty": "تفصيل الملابس الرجالية",
+      "archiveItem": "men-garment-tailoring",
+      "title": "Men Garment Tailoring - Lessons and Plans",
+      "files": 48,
+      "verified": 0
+    },
+    "THC1802": {
+      "code": "THC1802",
+      "specialty": "مناهج الملابس",
+      "archiveItem": "garment-pattern-design",
+      "title": "Garment Pattern Design - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "THC1803": {
+      "code": "THC1803",
+      "specialty": "مناهج النسيج",
+      "archiveItem": "textile-pattern-design",
+      "title": "Textile Pattern Design - Lessons and Plans",
+      "files": 69,
+      "verified": 0
+    },
+    "THC1804": {
+      "code": "THC1804",
+      "specialty": "تنظيم وتخطيط المنسوجات",
+      "archiveItem": "textile-production-planning",
+      "title": "Textile Production Planning - Lessons and Plans",
+      "files": 66,
+      "verified": 0
+    },
+    "THC1805": {
+      "code": "THC1805",
+      "specialty": "إنتاج النسيج خيار المعالجات",
+      "archiveItem": "textile-wet-processing",
+      "title": "Textile Wet Processing - Lessons and Plans",
+      "files": 72,
+      "verified": 0
+    },
+    "THC1806": {
+      "code": "THC1806",
+      "specialty": "إنتاج النسيج خيار البنية",
+      "archiveItem": "textile-structure-production",
+      "title": "Textile Structure Production - Lessons and Plans",
+      "files": 57,
+      "verified": 0
+    }
+  }
+}

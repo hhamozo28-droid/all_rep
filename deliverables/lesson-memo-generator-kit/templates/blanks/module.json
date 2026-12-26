@@ -1,0 +1,24 @@
+{
+  "template_id": "module_behavior",
+  "DOC_TITLE": "مخطط المقياس (سلوك)",
+  "MODULE_CODE_TITLE": "",
+  "MODULE_HOURS": "",
+  "TARGET_COMPETENCE": "",
+  "CHK_PRO": "",
+  "CHK_COMP": "",
+  "NEXT_COMPETENCIES": "",
+  "PREVIOUS_COMPETENCIES": "",
+  "START_DATE": "",
+  "END_DATE": "",
+  "ASSESSMENT_TYPE": "",
+  "SIGN_LINE_1": "منصة دروسي",
+  "SIGN_LINE_2": "الأستاذ حمزة شعيب",
+  "rows": [
+    {"objective": "", "duration_h": "", "content": [], "activity": "", "assessment": ""},
+    {"objective": "", "duration_h": "", "content": [], "activity": "", "assessment": ""},
+    {"objective": "", "duration_h": "", "content": [], "activity": "", "assessment": ""},
+    {"objective": "", "duration_h": "", "content": [], "activity": "", "assessment": ""},
+    {"objective": "", "duration_h": "", "content": [], "activity": "", "assessment": ""},
+    {"objective": "", "duration_h": "", "content": [], "activity": "", "assessment": ""}
+  ]
+}

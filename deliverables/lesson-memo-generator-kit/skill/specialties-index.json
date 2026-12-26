@@ -1,0 +1,736 @@
+{
+  "generatedAt": "2026-12-10 (batch THC*)",
+  "description": "فهرس التخصصات التي سبق توليدها/نشرها في منصة دروسي. يُستعمل لتجاوز البرامج المكررة قبل أي توليد جديد.",
+  "sources": {
+    "db": "specialties.other_links + files_count",
+    "work": "skills/lesson-memo-generator/work/<CODE>/out",
+    "localLessons": "public/lessons/<CODE>",
+    "archive": "s3.us.archive.org item=<lowercase code>",
+    "background": "public/backgrounds/<CODE>.webp"
+  },
+  "codes": {
+    "ELE0701": {
+      "idx": 1,
+      "links": 38,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "AGR0703": {
+      "idx": 2,
+      "links": 60,
+      "folders": [
+        "المخططات"
+      ],
+      "localLessons": true,
+      "work": true,
+      "outPdfs": 60,
+      "background": true,
+      "fullThreeOutputs": true
+    },
+    "AGR0713": {
+      "idx": 3,
+      "links": 52,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "AGR0716": {
+      "idx": 4,
+      "links": 60,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "AGR09Q": {
+      "idx": 5,
+      "links": 12,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "AGR33Q": {
+      "idx": 6,
+      "links": 12,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ART0702": {
+      "idx": 7,
+      "links": 30,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ART0711": {
+      "idx": 8,
+      "links": 76,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "BTP0701": {
+      "idx": 9,
+      "links": 54,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "BTP0703": {
+      "idx": 10,
+      "links": 39,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "BTP0705": {
+      "idx": 11,
+      "links": 48,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "BTP0715": {
+      "idx": 12,
+      "links": 57,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "BTP0722": {
+      "idx": 13,
+      "links": 81,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "BTP1214": {
+      "idx": 14,
+      "links": 30,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "CIP1201": {
+      "idx": 15,
+      "links": 66,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "CML0701": {
+      "idx": 16,
+      "links": 45,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "CML0704": {
+      "idx": 17,
+      "links": 54,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ELE01Q": {
+      "idx": 18,
+      "links": 30,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ELE0702": {
+      "idx": 19,
+      "links": 33,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ELE0703": {
+      "idx": 20,
+      "links": 66,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ELE0704": {
+      "idx": 21,
+      "links": 53,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ELE0705": {
+      "idx": 22,
+      "links": 66,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "ELE0713": {
+      "idx": 23,
+      "links": 66,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "HRT0701": {
+      "idx": 24,
+      "links": 42,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "HRT0702": {
+      "idx": 25,
+      "links": 36,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "HRT0704": {
+      "idx": 26,
+      "links": 51,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "HRT0708": {
+      "idx": 27,
+      "links": 33,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "IAA0713": {
+      "idx": 28,
+      "links": 57,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "INT0701": {
+      "idx": 29,
+      "links": 60,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "INT0701P": {
+      "idx": 30,
+      "links": 28,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "INT0703": {
+      "idx": 31,
+      "links": 66,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "INT1202": {
+      "idx": 32,
+      "links": 54,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "MEE0708": {
+      "idx": 33,
+      "links": 81,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "MES01Q": {
+      "idx": 34,
+      "links": 21,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "MES0701": {
+      "idx": 35,
+      "links": 42,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "MES0702": {
+      "idx": 36,
+      "links": 33,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "MME0703": {
+      "idx": 37,
+      "links": 81,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "MME0709": {
+      "idx": 38,
+      "links": 69,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0701": {
+      "idx": 39,
+      "links": 48,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0702": {
+      "idx": 40,
+      "links": 33,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0704": {
+      "idx": 41,
+      "links": 48,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0705": {
+      "idx": 42,
+      "links": 39,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0709": {
+      "idx": 43,
+      "links": 75,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0710": {
+      "idx": 44,
+      "links": 48,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0711": {
+      "idx": 45,
+      "links": 66,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0713": {
+      "idx": 46,
+      "links": 78,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0714": {
+      "idx": 47,
+      "links": 75,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG0717": {
+      "idx": 48,
+      "links": 69,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG1205": {
+      "idx": 49,
+      "links": 54,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG1206": {
+      "idx": 50,
+      "links": 9,
+      "folders": [
+        "المذكرات",
+        "المخططات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAG1801": {
+      "idx": 51,
+      "links": 58,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAV06Q": {
+      "idx": 52,
+      "links": 28,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "TAV0701": {
+      "idx": 53,
+      "links": 64,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "THC0701": {
+      "idx": 54,
+      "links": 52,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "THC0702": {
+      "idx": 55,
+      "links": 28,
+      "folders": [
+        "المخططات",
+        "المذكرات"
+      ],
+      "localLessons": true,
+      "background": true,
+      "fullThreeOutputs": false
+    },
+    "HRT04Q": {
+      "idx": 56,
+      "links": 32,
+      "folders": [
+        "المذكرات",
+        "مخططات الدروس",
+        "مخططات المقاييس"
+      ],
+      "localLessons": false,
+      "background": true,
+      "fullThreeOutputs": true
+    },
+    "AGR0701": {
+      "idx": 57,
+      "links": 60,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 60,
+      "background": true,
+      "fullThreeOutputs": true
+    },
+    "AGR0702": {
+      "idx": 58,
+      "links": 60,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 60,
+      "background": true,
+      "fullThreeOutputs": true
+    },
+    "AGR0703PEAPP": {
+      "idx": 59,
+      "links": 60,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 60,
+      "background": true,
+      "fullThreeOutputs": true
+    },
+    "INT0703P": {
+      "idx": 60,
+      "links": 56,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 56,
+      "background": true,
+      "fullThreeOutputs": true
+    },
+    "THC1204PEAPP": {
+      "idx": null,
+      "links": 45,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 45,
+      "background": false,
+      "fullThreeOutputs": true
+    },
+    "THC1202PEAPP": {
+      "idx": null,
+      "links": 45,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 45,
+      "background": false,
+      "fullThreeOutputs": true
+    },
+    "THC0707PE": {
+      "idx": null,
+      "links": 120,
+      "folders": [
+        "المذكرات",
+        "مخططات المقاييس",
+        "مخططات الدروس"
+      ],
+      "localLessons": false,
+      "work": true,
+      "outPdfs": 120,
+      "background": false,
+      "fullThreeOutputs": true
+    }
+  },
+  "notes": [
+    "AGR0703 (idx 2) هو التخصص الأصلي؛ AGR0703PEAPP (idx 59) رمز مستقل لا يُكتب فوق الأصل.",
+    "الحقول fullThreeOutputs=true تعني أن التخصص يملك المخرجات الثلاثة: مذكرات + مخططات مقاييس + مخططات دروس.",
+    "التخصصات ذات fullThreeOutputs=false تمتلك مخرجات قديمة بمجلدات 'المخططات'/'المذكرات' فقط؛ لا تُعاد كتابتها دون قرار المستخدم.",
+    "قواعد التسمية: رمز التخصص يُستمد من اسم ملف البرنامج المرفوع (مثال: XXX.pdf ⇒ XXX).",
+    "البحث بالبادئة فقط: split_part(upper(code),' ',1) = <CODE>"
+  ]
+}

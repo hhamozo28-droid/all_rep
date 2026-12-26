@@ -1,0 +1,30 @@
+{
+  "id": "lesson_memo",
+  "title_ar": "مذكرة الدرس (مقاربة بالكفاءات)",
+  "plan_type": "memo",
+  "html": "template.html",
+  "output": { "format": "pdf", "page": "A4", "orientation": "landscape", "rtl": true },
+  "fonts": { "body": "Amiri", "bold": "Amiri-Bold", "dir": "../fonts/" },
+  "signature": ["منصة دروسي", "الأستاذ : حمزة شعيب"],
+  "signature_line": "منصة دروسي / الأستاذ : حمزة شعيب",
+  "fields": [
+    { "key": "DOC_TITLE", "label_ar": "العنوان", "default": "مذكرة الدرس (مقاربة بالكفاءات)" },
+    { "key": "MODULE_CODE_TITLE", "label_ar": "رقم وعنوان المقياس", "required": true },
+    { "key": "LESSON_NUMBER", "label_ar": "رقم الدرس" },
+    { "key": "LESSON_TITLE", "label_ar": "عنوان الدرس", "required": true },
+    { "key": "TARGET_COMPETENCE", "label_ar": "الكفاءة المستهدفة", "required": true },
+    { "key": "INTERMEDIATE_OBJECTIVE", "label_ar": "الغرض الوسيط" }
+  ],
+  "section_fields": [
+    { "key": "title", "label_ar": "القسم" },
+    { "key": "content", "label_ar": "المحتوى", "type": "string[]" },
+    { "key": "diagram", "label_ar": "رسم توضيحي", "type": "svg" }
+  ],
+  "sections_required": ["التهيئة والسياق", "الشرح المفصّل", "التطبيق العملي", "التقويم", "الاختبار والامتداد"],
+  "validation": {
+    "content_from_lesson_activities": true,
+    "diagram_per_lesson": true,
+    "diagrams_marked_illustrative": true,
+    "measurements_require_source_and_clarity": true
+  }
+}
