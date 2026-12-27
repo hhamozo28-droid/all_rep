@@ -30,7 +30,7 @@ function LoginForm() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/public-stats", { cache: "no-store" })
+    fetch("/api/public-stats")
       .then((res) => {
         if (!res.ok) throw new Error("stats");
         return res.json() as Promise<PublicStats>;

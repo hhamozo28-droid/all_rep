@@ -21,24 +21,20 @@ export async function GET() {
     await ensureWelcomeColumn();
     await ensureSpecialtyDownloadsTable();
 
-    // 1. Total downloads across all accounts.
-    const [totalRow] = await db
-      .select({ total: sql<number>`coalesce(sum(${profiles.downloads}), 0)::int` })
-      .from(profiles);
+    // Parallelize independent profiles queries to reduce latency.
+    const profilesResults = await Promise.all([
+      db.select({ total: sql<number>`coalesce(sum(${profiles.downloads}), 0)::int` }).from(profiles),
+      db.select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL), 0)::int` }).from(profiles),
+      db.select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL AND ${profiles.blocked}), 0)::int` }).from(profiles),
+      db.select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL AND ${profiles.blocked} = false AND ${profiles.downloadLimit} IS NOT NULL AND ${profiles.downloads} >= ${profiles.downloadLimit}), 0)::int` }).from(profiles),
+      db.select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL AND ${profiles.blocked} = false AND (${profiles.downloadLimit} IS NULL OR ${profiles.downloads} < ${profiles.downloadLimit})), 0)::int` }).from(profiles),
+    ]);
 
-    // 2. Account counters.
-    const [totalAccounts] = await db
-      .select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL), 0)::int` })
-      .from(profiles);
-    const [blockedCount] = await db
-      .select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL AND ${profiles.blocked}), 0)::int` })
-      .from(profiles);
-    const [exhaustedCount] = await db
-      .select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL AND ${profiles.blocked} = false AND ${profiles.downloadLimit} IS NOT NULL AND ${profiles.downloads} >= ${profiles.downloadLimit}), 0)::int` })
-      .from(profiles);
-    const [activeCount] = await db
-      .select({ count: sql<number>`coalesce(count(*) FILTER (WHERE ${profiles.deletedAt} IS NULL AND ${profiles.blocked} = false AND (${profiles.downloadLimit} IS NULL OR ${profiles.downloads} < ${profiles.downloadLimit})), 0)::int` })
-      .from(profiles);
+    const total = profilesResults[0][0]?.total ?? 0;
+    const totalAccounts = profilesResults[1][0]?.count ?? 0;
+    const blockedCount = profilesResults[2][0]?.count ?? 0;
+    const exhaustedCount = profilesResults[3][0]?.count ?? 0;
+    const activeCount = profilesResults[4][0]?.count ?? 0;
 
     // 2. The specialty with the most download operations overall.
     const topSpecialtyRows = await db
@@ -74,11 +70,11 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: true,
-        total: totalRow?.total ?? 0,
-        totalAccounts: totalAccounts?.count ?? 0,
-        blockedCount: blockedCount?.count ?? 0,
-        exhaustedCount: exhaustedCount?.count ?? 0,
-        activeCount: activeCount?.count ?? 0,
+        total,
+        totalAccounts,
+        blockedCount,
+        exhaustedCount,
+        activeCount,
         topSpecialty,
         topAccount: topAccountRows[0] ?? null,
       },

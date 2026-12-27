@@ -5,7 +5,7 @@ import Home from "@/components/Home";
 import { getSessionState } from "@/lib/auth";
 import { ADMIN_COOKIE, isAuthorizedAdmin } from "@/lib/admin-auth";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default async function HomePage({
   searchParams,
