@@ -12,7 +12,14 @@ const APK = "/downloads/dordoc-1.7.0.apk";
 
 export default function DownloadPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-10">
+    <div className="relative min-h-dvh overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/ui-backgrounds/download.webp')" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/70" />
+      <main className="relative z-10 mx-auto w-full max-w-2xl px-4 py-10">
       <Link href="/" className="text-sm font-semibold text-primary hover:underline">
         ← العودة إلى المنصة
       </Link>
@@ -90,6 +97,7 @@ export default function DownloadPage() {
       <footer className="mt-10 border-t border-line pt-4 text-xs text-soft">
         حقوق التصميم و النشر والمشاركة للأستاذ حمزة شعيب
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AdminLink from "@/components/AdminLink";
+import { BrandBackdrop, BrandMark } from "@/components/BrandBackdrop";
 import { useI18n } from "@/lib/i18n";
 
 export default function RegisterPage() {
@@ -57,7 +58,9 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-8">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-10">
+      <BrandBackdrop src="/ui-backgrounds/register.webp" />
+      <div className="relative z-10 w-full max-w-sm">
       <div className="mb-5 flex items-center justify-between">
         <Link href="/" className="text-lg font-bold text-ink">{t("appName")}</Link>
         <LanguageSwitcher />
@@ -65,7 +68,7 @@ export default function RegisterPage() {
       {notFound && (
         <p className="mb-3 rounded-md bg-danger-soft p-3 text-sm text-danger" role="alert">{t("accountNotFound")}</p>
       )}
-      <section className="rounded-lg border border-line bg-white p-5">
+      <section className="rounded-2xl border border-white/80 bg-white/90 p-5 shadow-2xl backdrop-blur-md">
         {sent ? (
           <>
             <h1 className="text-xl font-bold text-ink" dir="auto">
@@ -101,11 +104,12 @@ export default function RegisterPage() {
           {t("login")}
         </Link>
       </section>
-      <footer className="mt-6 text-center text-xs text-soft" dir="auto">
+      <footer className="mt-6 text-center text-xs text-[#1d4d6b]" dir="auto">
         {t("footerByline")}
       </footer>
       <div className="mt-3 flex justify-center">
         <AdminLink compact />
+      </div>
       </div>
     </main>
   );

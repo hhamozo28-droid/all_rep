@@ -2,13 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import SpecialtyCard from "./SpecialtyCard";
 import GuideTab from "./GuideTab";
 import CompetenciesTab from "./CompetenciesTab";
 import ContactTab from "./ContactTab";
+import { BrandBackdrop } from "./BrandBackdrop";
 import { IconSearch } from "./icons";
-import { useInstall } from "./InstallContext";
 import { ApiError, apiWithOffline, formatDate } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { TRACK_KEYS, TRACK_META, normalizeTrack, trackFromCode, type TrackKey } from "@/lib/specialtyTrack";
@@ -27,10 +26,17 @@ const sectorOf = (code: string) => (code.match(/^[A-Za-z]+/) || [])[0] || "";
 const trackOf = (item: { code: string; track?: string | null }): TrackKey =>
   normalizeTrack(item.track) ?? trackFromCode(item.code) ?? "pe";
 
+// Per-tab full-bleed backgrounds (specialty card/detail images stay untouched).
+const TAB_BACKDROPS: Record<string, string> = {
+  specialties: "/ui-backgrounds/home.webp",
+  guides: "/ui-backgrounds/guides.webp",
+  programs: "/ui-backgrounds/programs.webp",
+  contact: "/ui-backgrounds/contact.webp",
+};
+
 export default function Home({ published = false, isAdmin = false }: { published?: boolean; isAdmin?: boolean }) {
   const router = useRouter();
   const { t, locale } = useI18n();
-  const { promptDesktopInstall, installHint } = useInstall();
   const [state, setState] = useState<State>({ status: "loading" });
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState<string | null>(null);
@@ -126,37 +132,12 @@ export default function Home({ published = false, isAdmin = false }: { published
 
   return (
     <div className="relative min-h-screen">
-      {/* Decorative accent blob */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-24 h-64 w-64 rounded-full bg-primary-soft blur-[80px] opacity-60 sm:-top-40 sm:-left-32"
-      />
+      <BrandBackdrop src={TAB_BACKDROPS[tab] ?? TAB_BACKDROPS.specialties} />
 
       {/* Header / hero section */}
-      <header className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
+      <header className="relative z-10 mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex-1">
-            <section className="rounded-2xl border border-line bg-white/85 p-5 shadow-sm backdrop-blur-sm">
-              <h1 className="text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                {t("install")}
-              </h1>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link
-                  href="/download"
-                  className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-deep"
-                >
-                  {t("installPhone")}
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => void promptDesktopInstall()}
-                  className="rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary-deep hover:bg-primary-soft"
-                >
-                  {t("installDesktop")}
-                </button>
-              </div>
-              {installHint && <p className="mt-2 text-xs text-soft">{installHint}</p>}
-            </section>
             <p
               dir="rtl"
               lang="ar"
@@ -195,7 +176,7 @@ export default function Home({ published = false, isAdmin = false }: { published
         </section>
       )}
 
-      <main className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <main className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Search + filters */}
         {tab !== "contact" && (
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">

@@ -13,7 +13,14 @@ const body = "mt-2 space-y-2 text-sm leading-7 text-soft";
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-10">
+    <div className="relative min-h-dvh overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/ui-backgrounds/privacy.webp')" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/78" />
+      <main className="relative z-10 mx-auto w-full max-w-2xl px-4 py-10">
       <Link href="/" className="text-sm font-semibold text-primary hover:underline">
         ← العودة إلى المنصة
       </Link>
@@ -156,6 +163,7 @@ export default function PrivacyPage() {
       <footer className="mt-12 border-t border-line pt-4 text-xs text-soft">
         حقوق التصميم و النشر والمشاركة للأستاذ حمزة شعيب
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

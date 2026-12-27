@@ -85,7 +85,7 @@ function LoginForm() {
 
   return (
     <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-10">
-      <BrandBackdrop />
+      <BrandBackdrop src="/ui-backgrounds/login.webp" />
       <div className="absolute left-4 top-4 z-20">
         <LanguageSwitcher />
       </div>

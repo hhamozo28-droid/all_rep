@@ -3,16 +3,27 @@
 import { useI18n } from "@/lib/i18n";
 
 /** Full-bleed brand backdrop used by the login and home screens. */
-export function BrandBackdrop() {
+export function BrandBackdrop({ src }: { src?: string }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(52% 56% at 50% 40%, rgba(255,255,255,0.95), rgba(255,255,255,0) 74%), linear-gradient(125deg, #cfe9f4 0%, #9bd4e2 24%, #63b4cc 50%, #7cc9b1 72%, #f4c79a 100%)",
-        }}
-      />
+      {src ? (
+        <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(52% 56% at 50% 40%, rgba(255,255,255,0.95), rgba(255,255,255,0) 74%), linear-gradient(125deg, #cfe9f4 0%, #9bd4e2 24%, #63b4cc 50%, #7cc9b1 72%, #f4c79a 100%)",
+          }}
+        />
+      )}
+      {/* Light veil so text on top keeps WCAG contrast over the image. */}
+      {src && (
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.62))" }}
+        />
+      )}
       <span className="absolute -left-20 -top-28 h-80 w-80 rounded-full bg-[#8fd3c8] opacity-40" />
       <span className="absolute -bottom-28 -right-20 h-72 w-72 rounded-full bg-[#f7c89a] opacity-40" />
       <span className="absolute right-[6%] top-1/4 h-52 w-52 rounded-full bg-[#9fc9ef] opacity-25" />

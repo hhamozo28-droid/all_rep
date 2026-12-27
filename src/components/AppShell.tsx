@@ -7,7 +7,6 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import AdminLink from "./AdminLink";
 import IdleLogout from "./IdleLogout";
 import LoginDialog from "./LoginDialog";
-import { BrandBackdrop } from "./BrandBackdrop";
 import { InstallProvider } from "./InstallContext";
 import { isLocale, useI18n, type Locale } from "@/lib/i18n";
 import { IconHome, IconLogout, IconMail, IconTrash, IconX } from "./icons";
@@ -184,8 +183,7 @@ export default function AppShell({ children, user }: Props) {
       initial={{ downloads: user?.downloads ?? 0, downloadLimit: user?.downloadLimit ?? null }}
     >
     <InstallProvider value={installState}>
-    <div className={`min-h-dvh ${isHome ? "relative" : ""}`}>
-      {isHome && <BrandBackdrop />}
+    <div className="min-h-dvh">
       <IdleLogout />
       <LoginDialog />
       <header className={isHome ? "relative bg-transparent" : "bg-paper"}>
