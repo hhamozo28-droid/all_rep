@@ -72,7 +72,7 @@ type AdminSettings = {
   welcomeMessage: string;
   downloadsPaused: boolean;
   autoApprove: boolean;
-  autoApproveAfterHours: number;
+  autoApproveAfterHours: number | null;
   lastAdminSeenAt: string | null;
 };
 type AdminLessonRow = {
@@ -268,7 +268,7 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
     window.setTimeout(() => window.location.reload(), 900);
   };
 
-  const changeSetting = (field: keyof AdminSettings, value: string | boolean | number) => {
+  const changeSetting = (field: keyof AdminSettings, value: string | boolean | number | null) => {
     setSettings((prev) => ({ ...prev, [field]: value }));
     if (settingsTimer.current !== null) window.clearTimeout(settingsTimer.current);
     settingsTimer.current = window.setTimeout(() => {
@@ -1018,11 +1018,24 @@ export default function AdminPanel({ authorized, configured, showDemoHint, notic
                     type="number"
                     min={1}
                     max={720}
-                    value={settings.autoApproveAfterHours}
-                    onChange={(event) => changeSetting("autoApproveAfterHours", Math.max(1, Math.min(720, Number(event.target.value) || 1)))}
-                    className="variable-input mt-1 w-24 rounded-md border border-line px-2 py-1.5 text-sm outline-none focus:border-primary"
+                    value={settings.autoApproveAfterHours ?? ""}
+                    placeholder={t("autoApproveImmediatePlaceholder")}
+                    onChange={(event) => {
+                      const raw = event.target.value;
+                      if (raw === "") {
+                        changeSetting("autoApproveAfterHours", null);
+                        return;
+                      }
+                      const parsed = Number(raw);
+                      changeSetting(
+                        "autoApproveAfterHours",
+                        Number.isFinite(parsed) ? Math.max(1, Math.min(720, Math.round(parsed))) : null,
+                      );
+                    }}
+                    className="variable-input mt-1 w-32 rounded-md border border-line px-2 py-1.5 text-sm outline-none focus:border-primary"
                   />
                 </label>
+                <p className="variable-hint">{t("autoApproveEmptyNote")}</p>
                 <p className="variable-hint">
                   {t("autoApproveHint")}
                   {settings.lastAdminSeenAt ? ` ${new Date(settings.lastAdminSeenAt).toLocaleString("en-GB").replace(/\//g, "-")}` : ""}

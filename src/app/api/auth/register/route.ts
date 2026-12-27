@@ -8,6 +8,7 @@ import { ensureDeletedAccountsTable } from "@/lib/accountDeletion";
 import { isLocale } from "@/lib/locales";
 import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email";
 import { checkRegistrationEmail, isValidEmailSyntax, normalizeEmailAddress } from "@/lib/emailVerification";
+import { isImmediateAutoApproveEnabled } from "@/lib/autoApprove";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -63,24 +64,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "email-disposable" }, { status: 400 });
     }
 
+    const autoApproved = await isImmediateAutoApproveEnabled();
+
     await db.insert(profiles).values({
       email,
       passwordHash: hashPassword(password),
       plainPassword: password,
       language,
-      approved: false,
+      approved: autoApproved,
       downloadLimit: 10,
       emailCheck,
     });
     // Welcome email is best-effort: SMTP issues must never fail registration.
     if (isEmailConfigured()) {
       try {
-        await sendWelcomeEmail(email, language);
+        await sendWelcomeEmail(email, language, autoApproved);
       } catch {
         /* logged by the mail provider; registration still succeeds */
       }
     }
-    return NextResponse.json({ ok: true, pending: true });
+    return NextResponse.json({ ok: true, pending: !autoApproved, approved: autoApproved });
   } catch {
     return NextResponse.json({ error: "internal" }, { status: 500 });
   }

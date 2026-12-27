@@ -12,7 +12,7 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<"pending" | "approved" | null>(null);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function RegisterPage() {
               : code === "password-min" ? t("passwordMin") : t("error"));
         return;
       }
-      setSent(true);
+      setSent(body?.pending === false ? "approved" : "pending");
     } catch {
       setError(t("error"));
     } finally {
@@ -68,8 +68,12 @@ export default function RegisterPage() {
       <section className="rounded-lg border border-line bg-white p-5">
         {sent ? (
           <>
-            <h1 className="text-xl font-bold text-ink" dir="auto">{t("registrationPending")}</h1>
-            <p className="mt-2 text-sm leading-7 text-soft" dir="auto">{t("registrationPendingBody")}</p>
+            <h1 className="text-xl font-bold text-ink" dir="auto">
+              {sent === "approved" ? t("registrationApproved") : t("registrationPending")}
+            </h1>
+            <p className="mt-2 text-sm leading-7 text-soft" dir="auto">
+              {sent === "approved" ? t("registrationApprovedBody") : t("registrationPendingBody")}
+            </p>
           </>
         ) : (
           <>
@@ -97,10 +101,12 @@ export default function RegisterPage() {
           {t("login")}
         </Link>
       </section>
-      <AdminLink className="mt-4 self-center" />
       <footer className="mt-6 text-center text-xs text-soft" dir="auto">
         {t("footerByline")}
       </footer>
+      <div className="mt-3 flex justify-center">
+        <AdminLink compact />
+      </div>
     </main>
   );
 }

@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 export default async function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ published?: string; welcome?: string }>;
+  searchParams: Promise<{ published?: string }>;
 }) {
-  const { published, welcome } = await searchParams;
+  const { published } = await searchParams;
   const s = await getSessionState();
   if (s.status === "none") redirect("/login");
   if (s.status === "other-device") redirect("/login?kicked=1");
@@ -27,7 +27,7 @@ export default async function HomePage({
         downloadLimit: s.user.downloadLimit,
       }}
     >
-      <Home published={published === "1"} welcome={welcome === "1"} isAdmin={isAdmin} />
+      <Home published={published === "1"} isAdmin={isAdmin} />
     </AppShell>
   );
 }

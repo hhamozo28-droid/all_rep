@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { meta } from "@/db/schema";
 import { FONT_STYLES, THEMES, isFontStyle, isTheme } from "@/lib/appSettings";
 import { ensureWelcomeColumn } from "@/lib/ensureWelcomeColumn";
+import { parseAutoApproveHours } from "@/lib/autoApprove";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export async function GET() {
       welcomeMessage: msgRow[0]?.value ?? "",
       downloadsPaused: pauseRow[0]?.value === "1",
       autoApprove: autoRow[0]?.value === "1",
-      autoApproveAfterHours: Number(hoursRow[0]?.value ?? 24) || 24,
+      autoApproveAfterHours: parseAutoApproveHours(hoursRow[0]?.value),
       lastAdminSeenAt: lastAdminRow[0]?.value ?? null,
     },
     { headers: adminResponseHeaders },
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
     welcomeMessage?: string;
     downloadsPaused?: boolean;
     autoApprove?: boolean;
-    autoApproveAfterHours?: number;
+    autoApproveAfterHours?: number | null;
   } | null;
 
   if (body?.theme !== undefined && !isTheme(body.theme)) {
@@ -77,7 +78,9 @@ export async function POST(request: Request) {
   }
   if (
     body?.autoApproveAfterHours !== undefined &&
-    (!Number.isInteger(body.autoApproveAfterHours) ||
+    body.autoApproveAfterHours !== null &&
+    (typeof body.autoApproveAfterHours !== "number" ||
+      !Number.isInteger(body.autoApproveAfterHours) ||
       body.autoApproveAfterHours < 1 ||
       body.autoApproveAfterHours > 720)
   ) {
@@ -94,7 +97,10 @@ export async function POST(request: Request) {
   if (typeof body?.autoApprove === "boolean") {
     updates.push(["autoApprove", body.autoApprove ? "1" : "0"]);
   }
-  if (typeof body?.autoApproveAfterHours === "number") {
+  if (body?.autoApproveAfterHours === null) {
+    // Empty field: approve registrations immediately at sign-up.
+    updates.push(["autoApproveAfterHours", ""]);
+  } else if (typeof body?.autoApproveAfterHours === "number") {
     updates.push(["autoApproveAfterHours", String(body.autoApproveAfterHours)]);
   }
   if (updates.length > 0) {

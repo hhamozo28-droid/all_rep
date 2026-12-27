@@ -1,13 +1,20 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AdminLink from "@/components/AdminLink";
 import { BrandBackdrop, BrandMark } from "@/components/BrandBackdrop";
 import { useI18n } from "@/lib/i18n";
-import { ApiError, api, getDeviceId } from "@/lib/client";
+import { ApiError, api, formatDate, getDeviceId } from "@/lib/client";
+
+type PublicStats = {
+  specialtiesCount: number;
+  totalDownloads: number;
+  publishedAt: string | null;
+  version: number;
+};
 
 function LoginForm() {
   const router = useRouter();
@@ -18,6 +25,34 @@ function LoginForm() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [stats, setStats] = useState<PublicStats | null>(null);
+  const [statsError, setStatsError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public-stats", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("stats");
+        return res.json() as Promise<PublicStats>;
+      })
+      .then((data) => {
+        if (active && typeof data?.specialtiesCount === "number") setStats(data);
+      })
+      .catch(() => {
+        if (active) setStatsError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const numberFormat = (value: number) => new Intl.NumberFormat(locale).format(value);
+  const statValue = (value: string) => (statsError ? "—" : stats ? value : "…");
+  const statsDate = stats
+    ? stats.publishedAt
+      ? formatDate(stats.publishedAt, locale) || stats.publishedAt
+      : t("never")
+    : statValue("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -106,7 +141,7 @@ function LoginForm() {
               </button>
             </span>
           </label>
-          {error && <p className="text-sm text-danger">{error}</p>}
+          {error && <p className="text-sm text-danger" role="alert">{error}</p>}
           <button
             type="submit"
             disabled={busy}
@@ -119,8 +154,31 @@ function LoginForm() {
           {t("noAccount")} {" "}
           <Link href="/register" className="font-semibold text-primary hover:underline">{t("register")}</Link>
         </p>
+        <dl className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4" aria-live="polite">
+          <div className="rounded-lg border border-line bg-paper p-2 text-center">
+            <dt className="text-[11px] leading-4 text-soft">{t("loginStatsSpecialties")}</dt>
+            <dd className="mt-1 text-sm font-bold text-ink">
+              {statValue(stats ? numberFormat(stats.specialtiesCount) : "")}
+            </dd>
+          </div>
+          <div className="rounded-lg border border-line bg-paper p-2 text-center">
+            <dt className="text-[11px] leading-4 text-soft">{t("loginStatsDownloads")}</dt>
+            <dd className="mt-1 text-sm font-bold text-ink">
+              {statValue(stats ? numberFormat(stats.totalDownloads) : "")}
+            </dd>
+          </div>
+          <div className="rounded-lg border border-line bg-paper p-2 text-center">
+            <dt className="text-[11px] leading-4 text-soft">{t("loginStatsLastUpdate")}</dt>
+            <dd className="mt-1 text-xs font-bold leading-5 text-ink">{statsDate}</dd>
+          </div>
+          <div className="rounded-lg border border-line bg-paper p-2 text-center">
+            <dt className="text-[11px] leading-4 text-soft">{t("loginStatsVersion")}</dt>
+            <dd className="mt-1 text-sm font-bold text-ink">
+              {statValue(stats ? numberFormat(stats.version) : "")}
+            </dd>
+          </div>
+        </dl>
       </section>
-      <AdminLink className="mt-4 self-center" />
       <footer className="mt-6 text-center text-xs text-[#1d4d6b]" dir="auto">
         <div className="mb-2 rounded-md bg-primary-soft px-3 py-2 text-xs font-bold text-primary-deep">
           {t("appPrompt")} {" "}
@@ -135,6 +193,9 @@ function LoginForm() {
         </div>
         <div>{t("footerByline")}</div>
       </footer>
+      <div className="mt-3 flex justify-center">
+        <AdminLink compact />
+      </div>
       </div>
     </main>
   );

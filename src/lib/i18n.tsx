@@ -62,6 +62,10 @@ const ar: Record<string, string> = {
   loginTitle: "أهلا بك زميلي",
   loginBody:
     "سجّل الدخول لعرض التخصصات وروابط التحميل.\n يُسمح بجلسة واحدة لكل حساب. \nإذا لم تجد ملفاتك يمكنك التواصل معنا لتوفيرها على صفحتكم دروسي .",
+  loginStatsSpecialties: "عدد التخصصات المتوفرة على الصفحة",
+  loginStatsDownloads: "عدد التحميلات على المنصة",
+  loginStatsLastUpdate: "تاريخ آخر تحديث للمنصة",
+  loginStatsVersion: "رقم النسخة",
   registerTitle: "حساب جديد",
   registerBody: "أنشئ حسابك بالبريد وكلمة المرور — تحصل على 10 تحميلات مجانية بعد موافقة المسؤول.",
   noAccount: "ليس لديك حساب؟",
@@ -282,6 +286,8 @@ const ar: Record<string, string> = {
   pendingApproval: "بانتظار موافقة المسؤول",
   registrationPending: "تم إرسال طلب التسجيل",
   registrationPendingBody: "سيتم تفعيل حسابك بعد موافقة المسؤول.",
+  registrationApproved: "تم إنشاء الحساب بنجاح",
+  registrationApprovedBody: "تمت الموافقة على حسابك تلقائيًا، يمكنك تسجيل الدخول الآن.",
   notifications: "الإشعارات",
   sendNotification: "إرسال إشعار",
   notificationPlaceholder: "اكتب نص الإشعار للمستخدمين",
@@ -318,6 +324,8 @@ const ar: Record<string, string> = {
   autoApproveLabel: "الموافقة التلقائية عند غياب المسؤول",
   autoApproveHours: "ساعات الغياب قبل الموافقة التلقائية",
   autoApproveHint: "آخر دخول للمسؤول:",
+  autoApproveImmediatePlaceholder: "فوري عند التسجيل",
+  autoApproveEmptyNote: "إذا تركت الخانة فارغة تتم الموافقة التلقائية مباشرة عند التسجيل.",
   variableHint: "المتغيرات المتاحة",
   pauseDownloads: "إيقاف التحميل للتحديثات",
   maintenanceMessage: "المنصة قيد التحديث اعذرونا ...",
@@ -340,6 +348,15 @@ const ar: Record<string, string> = {
   trackError: "تعذر حفظ الصنف",
   trackCode: "الرمز",
   trackCurrent: "الصنف الحالي",
+  contactTab: "تواصل معنا",
+  contactIntro: "يمكنكم التواصل معنا عبر الوسائل التالية:",
+  contactPhone: "الهاتف",
+  contactFacebookPage: "صفحة فيسبوك",
+  contactFacebookPersonal: "حساب فيسبوك الشخصي",
+  contactTelegram: "تلغرام",
+  contactOpen: "فتح الرابط",
+  quranVerse:
+    "﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ۖ وَسَتُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُمْ بِمَا كُنْتُمْ تَعْمَلُونَ﴾",
 };
 
 const en: Record<string, string> = {
@@ -390,6 +407,10 @@ const en: Record<string, string> = {
   loginTitle: "Welcome, I hope you find what you want",
   loginBody:
     "Sign in to browse specialties and download links. One active session per account. If you can't find your files, contact us so we can provide them.",
+  loginStatsSpecialties: "Specialties available on the page",
+  loginStatsDownloads: "Downloads on the platform",
+  loginStatsLastUpdate: "Last platform update",
+  loginStatsVersion: "Version number",
   registerTitle: "New account",
   registerBody: "Create your account with email and password — you get 10 free downloads after admin approval.",
   noAccount: "No account yet?",
@@ -611,6 +632,8 @@ const en: Record<string, string> = {
   pendingApproval: "Awaiting admin approval",
   registrationPending: "Registration request sent",
   registrationPendingBody: "Your account will be activated after admin approval.",
+  registrationApproved: "Account created successfully",
+  registrationApprovedBody: "Your account was approved automatically. You can sign in now.",
   notifications: "Notifications",
   sendNotification: "Send notification",
   notificationPlaceholder: "Write the notification message for users",
@@ -647,6 +670,8 @@ const en: Record<string, string> = {
   autoApproveLabel: "Auto-approve registrations when the admin is away",
   autoApproveHours: "Absence hours before auto-approval",
   autoApproveHint: "Last admin sign-in:",
+  autoApproveImmediatePlaceholder: "Immediate at sign-up",
+  autoApproveEmptyNote: "If you leave this field empty, auto-approval happens immediately at registration.",
   variableHint: "Available variables",
   pauseDownloads: "Pause downloads for maintenance",
   maintenanceMessage: "The platform is under maintenance, sorry ...",
@@ -669,6 +694,15 @@ const en: Record<string, string> = {
   trackError: "Could not save category",
   trackCode: "Code",
   trackCurrent: "Current category",
+  contactTab: "Contact us",
+  contactIntro: "You can reach us through the following:",
+  contactPhone: "Phone",
+  contactFacebookPage: "Facebook page",
+  contactFacebookPersonal: "Personal Facebook account",
+  contactTelegram: "Telegram",
+  contactOpen: "Open link",
+  quranVerse:
+    "﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ۖ وَسَتُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُمْ بِمَا كُنْتُمْ تَعْمَلُونَ﴾",
 };
 
 const fr: Record<string, string> = {
@@ -719,6 +753,10 @@ const fr: Record<string, string> = {
   loginTitle: "Bienvenue, j'espère que tu Profit",
   loginBody:
     "Connectez-vous pour parcourir les spécialités et les liens de téléchargement. Une seule session active par compte. Si vous ne trouvez pas vos fichiers, contactez-nous pour nous les fournir.",
+  loginStatsSpecialties: "Spécialités disponibles sur la page",
+  loginStatsDownloads: "Téléchargements sur la plateforme",
+  loginStatsLastUpdate: "Dernière mise à jour de la plateforme",
+  loginStatsVersion: "Numéro de version",
   registerTitle: "Nouveau compte",
   registerBody:
     "Créez votre compte avec e-mail et mot de passe — vous recevez 10 téléchargements gratuits après approbation.",
@@ -942,6 +980,8 @@ const fr: Record<string, string> = {
   pendingApproval: "En attente d'approbation",
   registrationPending: "Demande d'inscription envoyée",
   registrationPendingBody: "Votre compte sera activé après approbation de l'administrateur.",
+  registrationApproved: "Compte créé avec succès",
+  registrationApprovedBody: "Votre compte a été approuvé automatiquement. Vous pouvez vous connecter maintenant.",
   notifications: "Notifications",
   sendNotification: "Envoyer une notification",
   notificationPlaceholder: "Écrivez le message de notification pour les utilisateurs",
@@ -978,6 +1018,8 @@ const fr: Record<string, string> = {
   autoApproveLabel: "Approbation automatique en l'absence de l'administrateur",
   autoApproveHours: "Heures d'absence avant approbation automatique",
   autoApproveHint: "Dernière connexion de l'administrateur :",
+  autoApproveImmediatePlaceholder: "Immédiat à l'inscription",
+  autoApproveEmptyNote: "Si vous laissez ce champ vide, l'approbation automatique se fait immédiatement lors de l'inscription.",
   variableHint: "Variables disponibles",
   pauseDownloads: "Suspendre les téléchargements pour maintenance",
   maintenanceMessage: "La plateforme est en cours de mise à jour, désolés ...",
@@ -1000,6 +1042,15 @@ const fr: Record<string, string> = {
   trackError: "Impossible d'enregistrer la catégorie",
   trackCode: "Code",
   trackCurrent: "Catégorie actuelle",
+  contactTab: "Contactez-nous",
+  contactIntro: "Vous pouvez nous joindre via :",
+  contactPhone: "Téléphone",
+  contactFacebookPage: "Page Facebook",
+  contactFacebookPersonal: "Compte Facebook personnel",
+  contactTelegram: "Telegram",
+  contactOpen: "Ouvrir le lien",
+  quranVerse:
+    "﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ۖ وَسَتُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُمْ بِمَا كُنْتُمْ تَعْمَلُونَ﴾",
 };
 
 const DICTS: Record<Locale, Record<string, string>> = { ar, en, fr };
