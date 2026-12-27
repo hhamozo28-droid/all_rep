@@ -11,8 +11,11 @@ import path from "node:path";
  * remote storage (S3 / GitHub / Archive.org) by the sync worker.
  */
 
+// Turbopack treats dynamic filesystem access as tracing the whole project.
+// The local fallback directory is resolved at runtime (and is unused on Vercel),
+// so opt these calls out of static whole-project tracing.
 function resolveFromCwd(value: string): string {
-  return path.isAbsolute(value) ? value : path.resolve(process.cwd(), value);
+  return path.isAbsolute(value) ? value : path.resolve(/*turbopackIgnore: true*/ process.cwd(), value);
 }
 
 export function localDataDir(): string {
@@ -43,9 +46,9 @@ export function localFilePath(relPath: string): string | null {
 
 export function countLocalFileSize(relPath: string): number | null {
   const full = localFilePath(relPath);
-  if (!full || !existsSync(full)) return null;
+  if (!full || !existsSync(/*turbopackIgnore: true*/ full)) return null;
   try {
-    return statSync(full).size;
+    return statSync(/*turbopackIgnore: true*/ full).size;
   } catch {
     return null;
   }
@@ -54,16 +57,16 @@ export function countLocalFileSize(relPath: string): number | null {
 export function saveLocalFile(relPath: string, buffer: Buffer): string {
   const full = localFilePath(relPath);
   if (!full) throw new Error("bad-local-path");
-  mkdirSync(path.dirname(full), { recursive: true });
-  writeFileSync(full, buffer);
+  mkdirSync(/*turbopackIgnore: true*/ path.dirname(full), { recursive: true });
+  writeFileSync(/*turbopackIgnore: true*/ full, buffer);
   return full;
 }
 
 export function readLocalFile(relPath: string): Buffer | null {
   const full = localFilePath(relPath);
-  if (!full || !existsSync(full)) return null;
+  if (!full || !existsSync(/*turbopackIgnore: true*/ full)) return null;
   try {
-    return readFileSync(full);
+    return readFileSync(/*turbopackIgnore: true*/ full);
   } catch {
     return null;
   }
@@ -73,7 +76,7 @@ export function deleteLocalFile(relPath: string): void {
   const full = localFilePath(relPath);
   if (!full) return;
   try {
-    rmSync(full, { force: true });
+    rmSync(/*turbopackIgnore: true*/ full, { force: true });
   } catch {
     // Best effort only.
   }
